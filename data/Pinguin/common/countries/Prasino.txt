@@ -1,0 +1,94 @@
+#Country Name: Please see filename.
+
+graphical_culture = easterngfx
+
+color = { 20 60 120 }
+revolutionary_colors = { 5 0 5 }
+
+historical_idea_groups = {
+	economic_ideas
+	defensive_ideas
+	trade_ideas
+	religious_ideas
+	offensive_ideas
+	maritime_ideas
+	spy_ideas
+	quantity_ideas
+}
+
+historical_units = {
+	eastern_medieval_infantry
+	eastern_knights
+	slavic_stradioti
+	eastern_militia
+	ottoman_spahi
+	ottoman_sekban
+	ottoman_reformed_spahi
+	ottoman_reformed_janissary
+	ottoman_toprakli_hit_and_run
+	ottoman_nizami_cedid
+	ottoman_toprakli_dragoon
+	eastern_skirmisher
+	eastern_uhlan
+	eastern_carabinier
+	ottoman_new_model
+	ottoman_lancer
+}
+
+monarch_names = {
+	"Atlas #1" = 30
+	"Poseidon #1" = 25
+	"Neptolemos #1" = 20
+	"Triton #1" = 20
+	"Helios #1" = 15
+	"Hyperion #1" = 15
+	"Oceanos #1" = 15
+	"Nereus #1" = 10
+	"Kadmos #1" = 10
+	"Minos #1" = 10
+	"Aegeus #1" = 10
+	"Glaukos #1" = 10
+	"Orion #1" = 10
+	"Lykomedes #1" = 5
+	"Proteus #1" = 5
+	"Endymion #1" = 5
+	"Deukalion #1" = 5
+	"Pelagos #1" = 5
+	"Zagreus #1" = 5
+	"Krateros #1" = 5
+	"Anaximandros #1" = 5
+	"Aristokles #1" = 5
+	"Xenon #1" = 5
+	"Platon #1" = 5
+
+	"Cleito #1" = -10
+	"Metis #1" = -10
+	"Thalassa #1" = -10
+	"Amphitrite #1" = -10
+	"Galateia #1" = -5
+	"Nausithoe #1" = -5
+	"Eurybia #1" = -5
+	"Dione #1" = -5
+	"Rhode #1" = -5
+}
+
+leader_names = {
+	Atlas Poseidon Triton Helios Hyperion Oceanos Nereus Kadmos Minos Aegeus Glaukos Orion Lykomedes Proteus Endymion
+	Deukalion Pelagos Zagreus Krateros Anaximandros Aristokles Xenon Platon
+}
+
+ship_names = {
+	Atlantis Poseidonia Tritonis Helios Hyperion Oceanis Nereis Kadmeia Minoa Aigeia Glauke Orionis Proteia Deukalion Pelagia
+	Zagreia Krateria Anaximandreia Aristokleia Xenonis Platoneia
+}
+
+army_names = {
+	"Tagma Atlantos" "Tagma Poseidonos" "Tagma Tritonos" "Tagma Hēliou" "Tagma Hyperiōnos"
+	"Tagma Okeanou" "Tagma Nēreōs" "Tagma Kadmou" "Tagma Minōos" "Tagma Aigeōs"
+	"Tagma Glaukou" "Tagma Oriōnos" "Tagma Proteōs" "Tagma Deukaliōnos" "Tagma Pelagou"
+}
+
+fleet_names = {
+	"Naftikon Poseidonos" "Naftikon Atlantos" "Naftikon Tritonos" "Naftikon Hyperiōnos"
+	"Naftikon Hēliou" "Naftikon Okeanou" "Naftikon Glaukou" "Naftikon Nēreōs"
+}

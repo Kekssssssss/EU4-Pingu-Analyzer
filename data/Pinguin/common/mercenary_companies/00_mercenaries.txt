@@ -1,0 +1,1205 @@
+# Lombard Free Company
+merc_lombard_free_company = {
+    regiments_per_development = 0.04
+    home_province = 4728 # Pavia
+	cavalry_weight = 0.2
+	cavalry_cap = 4
+	sprites = { dlc056_mlo_sprite_pack sav_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		custom_trigger_tooltip = {
+			tooltip = italian_wars_flag_tt
+			has_global_flag = italian_wars_global_flag
+		}
+		religion_group = christian
+		capital_scope = {
+			continent = europe
+		}
+		OR = {
+			AND = {
+				NOT = {
+					capital_scope = {
+						region = italy_region
+					}
+				}
+				any_country = {
+					war_with = root
+					capital_scope = {
+						region = italy_region
+					}
+				}
+			}
+			capital_scope = {
+				region = italy_region
+			}
+		}
+	}
+	modifier = { 
+		infantry_power = 0.05
+	}
+}
+
+# Tuscan Free Company
+merc_tuscan_free_company = {
+    regiments_per_development = 0.04
+    home_province = 2980 # Lucca
+	cavalry_weight = 0.2
+	cavalry_cap = 4
+	sprites = { dlc056_lan_sprite_pack sav_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		custom_trigger_tooltip = {
+			tooltip = italian_wars_flag_tt
+			has_global_flag = italian_wars_global_flag
+		}
+		religion_group = christian
+		capital_scope = {
+			continent = europe
+		}
+		OR = {
+			AND = {
+				NOT = {
+					capital_scope = {
+						region = italy_region
+					}
+				}
+				any_country = {
+					war_with = root
+					capital_scope = {
+						region = italy_region
+					}
+				}
+			}
+			capital_scope = {
+				region = italy_region
+			}
+		}
+	}
+	modifier = { 
+		infantry_power = 0.05
+	}
+}
+
+# Black Army (Hungary)
+merc_black_army = {
+	regiments_per_development = 0.04
+	cavalry_weight = 0.2
+    artillery_weight = 0.4
+	cavalry_cap = 4
+	home_province = 153
+	sprites = { dlc102_hun_sprite_pack easterngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		OR = {
+			custom_trigger_tooltip = {
+				tooltip = MERCENARY_SPECIAL_REWARD
+				has_country_flag = hab_black_army_unlocked
+			}
+			has_country_modifier = hun_black_army
+			has_reform = black_army_reform
+			has_reform = expanded_black_army_reform
+		}
+	}
+	cost_modifier = 0.75
+	modifier = {
+		discipline = 0.05
+		shock_damage = 0.10
+	}
+}
+
+
+# Black Army Reserves (Hungary)
+merc_black_army_2 = {
+	regiments_per_development = 0.04
+	cavalry_weight = 0.2
+    artillery_weight = 0.4
+	cavalry_cap = 4
+	home_province = 153
+	sprites = { dlc102_hun_sprite_pack easterngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		OR = {
+			has_reform = black_army_reform
+			has_reform = expanded_black_army_reform
+		}
+	}
+	cost_modifier = 0.75
+	modifier = {
+		discipline = 0.05
+		shock_damage = 0.10
+	}
+}
+
+merc_swiss_canton_mercenaries = {
+    regiments_per_development = 0.05
+
+	home_province = 165
+	sprites = {  dlc103_swi_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		tag = SWI
+		mission_completed = emp_swi_mercenaries
+	}
+	cost_modifier = 0.75
+	modifier = {
+		discipline = 0.05
+		shock_damage = 0.1
+	}
+}
+
+merc_zim_butua_warriors = {
+	regiments_per_development = 0.03
+    home_province = 1185
+	cost_modifier = 0.75
+	sprites = { dlc098_nav_sprite_pack dlc020_ara_sprite_pack dlc029_spa_sprite_pack dlc049_SPA_sprite_pack dlc053_spa_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		OR = {
+			is_or_was_tag = {
+				tag = RZW
+			}
+			has_country_flag = zim_enabled_butua_warriors
+		}
+	}
+    modifier = {
+		discipline = 0.05
+		infantry_power = 0.1
+	}
+}
+
+merc_hakkapeliita_cavalry = {
+    regiments_per_development = 0.02
+	cost_modifier = 0.25
+	cavalry_weight = 1
+    home_province = 28 # Nyland
+	sprites = { dlc116_FIN_sprite_pack dlc054_swe_sprite_pack dlc028_swe_sprite_pack swe_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		OR = {
+			has_country_modifier = rus_grand_duke_of_finland
+			has_unlocked_merc_company = {
+				merc_company = merc_hakkapeliita_cavalry
+			}
+		}
+	}
+    modifier = {
+		cavalry_shock = 1 
+		cav_to_inf_ratio = 1 
+		movement_speed = 0.25
+		shock_damage = 0.05
+	}
+}
+
+merc_large_hakkapeliita_cavalry = {
+    regiments_per_development = 0.05
+	cost_modifier = 0.25
+	cavalry_weight = 1
+    home_province = 28 # Nyland
+	sprites = { dlc116_FIN_sprite_pack dlc054_swe_sprite_pack dlc028_swe_sprite_pack swe_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_unlocked_merc_company = {
+			merc_company = merc_large_hakkapeliita_cavalry
+		}
+	}
+    modifier = {
+		cav_to_inf_ratio = 1
+		cavalry_shock = 1 
+		movement_speed = 0.25
+		shock_damage = 0.05
+	}
+}
+
+merc_guerilla_hakkapeliita_cavalry = {
+    regiments_per_development = 0.02
+	cost_modifier = 0.25
+	cavalry_weight = 1
+    home_province = 28 # Nyland
+	sprites = { dlc116_FIN_sprite_pack dlc054_swe_sprite_pack dlc028_swe_sprite_pack swe_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_unlocked_merc_company = {
+			merc_company = merc_guerilla_hakkapeliita_cavalry
+		}
+	}
+    modifier = {
+		cav_to_inf_ratio = 1
+		cavalry_shock = 1 
+		movement_speed = 0.33
+		shock_damage = 0.05
+	}
+}
+
+merc_elite_hakkapeliita_cavalry = {
+    regiments_per_development = 0.005
+	cost_modifier = 0.25
+	cavalry_weight = 1
+    home_province = 28 # Nyland
+	sprites = { swe_base_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_unlocked_merc_company = {
+			merc_company = merc_elite_hakkapeliita_cavalry
+		}
+	}
+    modifier = {
+		cav_to_inf_ratio = 1
+		cavalry_shock = 1 
+		cavalry_fire = 1
+		movement_speed = 0.25
+		shock_damage = 0.05
+	}
+}
+
+merc_tatar_vanguard = {
+    regiments_per_development = 0.05
+	cost_modifier = 0.25
+	cavalry_weight = 1
+	artillery_weight = 0
+	sprites = { dlc048_tim_sprite_pack muslimgfx_sprite_pack }
+    trigger = { 
+		or = {
+			has_unlocked_merc_company = { merc_company = merc_tatar_vanguard }
+			AND = {
+				is_allowed_to_recruit_mercenaries = yes
+				has_country_flag = unlocked_merc_tatar_vanguard
+			}
+		}
+	}
+	modifier = {
+		cavalry_shock = 0.5
+		loot_amount = 0.5
+		cav_to_inf_ratio = 1
+		shock_damage = 0.05
+	}
+	min_size = 4
+	max_size = 20
+	manpower_pool = 50
+}
+
+merc_gavras_house_guards = {
+    regiments_per_development = 0.08
+	cavalry_weight = 0 #Pure infantry
+	cavalry_cap = 0 
+	sprites = { dlc006_byz_sprite_pack easterngfx_sprite_pack } #Could be changed to Russian
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = unlocked_gavras_house_guards
+	}
+	modifier = { 
+		shock_damage_received = -0.1
+		shock_damage = 0.05
+		fire_damage_received = -0.1
+		morale_damage_received = -0.1
+	}
+}
+
+merc_ita_lost_legions = {
+    regiments_per_development = 0.04
+    home_province = 2972 # Paderborn
+	cavalry_weight = 0.1
+	cavalry_cap = 0 
+	sprites = { dlc006_byz_sprite_pack easterngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = ITA_lost_legions_flag
+	}
+	modifier = { 
+		infantry_power = 0.1
+		morale_damage_received = -0.15 
+		shock_damage_received = -0.15
+		fire_damage_received = 0.1
+	}
+}
+
+merc_inc_big_ears = {
+    regiments_per_development = 0.04
+	cavalry_weight = 0
+	cavalry_cap = 0 
+	sprites = { dlc034_inc_sprite_pack southamericagfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		#has_country_flag = INC_big_ears_merc_company
+		mission_completed = INC_big_ears
+	}
+	modifier = { 
+		morale_damage_received = -0.25
+		shock_damage_received = -0.25
+	}
+}
+
+merc_inc_chanka = {
+    regiments_per_development = 0.05
+	cavalry_weight = 0
+	cavalry_cap = 0 
+	max_size = 6
+	mercenary_desc_key = FREE_OF_FORCELIMIT_COST
+	cost_modifier = 1.25
+	counts_towards_force_limit = no 
+    home_province = 807
+	sprites = { dlc034_inc_sprite_pack southamericagfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		mission_completed = CSU_chanka
+	}
+	modifier = { 
+		morale_damage_received = 0.1
+	}
+}
+
+merc_may_chontals = {
+    regiments_per_development = 0.05
+	cavalry_weight = 0
+	cavalry_cap = 0 
+	max_size = 10
+	mercenary_desc_key = FREE_OF_FORCELIMIT_COST
+	counts_towards_force_limit = no 
+	cost_modifier = 1.33
+	sprites = { dlc034_inc_sprite_pack southamericagfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		mission_completed = MAY_hegemonic_ambitions
+	}
+	modifier = { 
+		morale_damage = 0.1
+		prestige_from_land = 1
+	}
+}
+
+merc_lisowczyk = {
+    regiments_per_development = 0.05
+	cavalry_weight = 0.75
+	mercenary_desc_key = FREE_OF_FORCELIMIT_COST
+	cost_modifier = 1.25
+	counts_towards_force_limit = no
+	sprites = { dlc034_inc_sprite_pack southamericagfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = lisowczyk_flag
+	}
+	modifier = { 
+		cavalry_power = 0.1
+		shock_damage = 0.1
+	}
+}
+
+merc_mug_elite_gurkhas = {
+    regiments_per_development = 0.025
+    home_province = 4485
+    cost_modifier = 1.5
+	sprites = { dlc091_npl_sprite_pack indiangfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = MUG_unlock_gurkhas_flag
+	}
+	modifier = {
+        infantry_power = 0.2
+		shock_damage_received = -0.1
+		fire_damage_received = -0.1
+
+	}
+}
+
+merc_keshig = {
+    regiments_per_development = 0.05
+	cavalry_weight = 0.75
+	mercenary_desc_key = FREE_OF_FORCELIMIT_COST
+	cost_modifier = 1
+	counts_towards_force_limit = no
+	sprites = { dlc034_inc_sprite_pack southamericagfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = keshig_mercenary_company_flag
+	}
+	modifier = { 
+		cavalry_fire = 0.5
+		fire_damage_received = 0.15
+	}
+}
+
+merc_militant_order_of_saint_joan = {
+    regiments_per_development = 0.025
+    cavalry_weight = 0.1
+    artillery_weight = 0.2
+	cavalry_cap = 2
+    home_province = 184
+	cost_modifier = 0.5
+	sprites = { dlc120_CHP_sprite_pack dlc001_orl_sprite_pack dlc049_FRA_sprite_pack dlc028_fra_sprite_pack dlc054_fra_sprite_pack fra_base_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		has_country_flag = militant_order_of_saint_joan
+	}
+    modifier = {
+        may_recruit_female_generals = yes
+        female_advisor_chance = 1.0
+        fire_damage = 0.2
+		discipline = 0.05
+		shock_damage = 0.05
+    }
+}
+
+merc_eth_musketeers_company = {
+    regiments_per_development = 0.02
+    home_province = 1224
+	cost_modifier = 0.25
+	sprites = { dlc098_nav_sprite_pack dlc020_ara_sprite_pack dlc029_spa_sprite_pack dlc049_SPA_sprite_pack dlc053_spa_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		tag = ETH
+		exists = POR
+		has_global_flag = eth_portugese_company_available
+	}
+    modifier = {
+		discipline = 0.05
+		infantry_power = 0.1
+	}
+}
+
+merc_aju_mamluk_soldiers = {
+	regiments_per_development = 0.03
+	cost_modifier = 0.75
+	cavalry_weight = 0.25
+	sprites = { dlc098_nav_sprite_pack dlc020_ara_sprite_pack dlc029_spa_sprite_pack dlc049_SPA_sprite_pack dlc053_spa_sprite_pack westerngfx_sprite_pack }
+    trigger = {
+		is_allowed_to_recruit_mercenaries = yes
+		OR = {
+			AND = {
+				is_or_was_tag = {
+					tag = AJU
+				}
+				exists = MAM
+				MAM = {
+					NOT = {
+						war_with = ROOT
+					}
+				}
+			}
+			has_country_flag = ada_mamluk_mercs
+		}
+	}
+    modifier = {
+		cavalry_power = 0.1
+	}
+}
+
+
+rnw_modifier_weights = {
+	shock_damage = {
+		min = 0.05
+		max = 0.1
+		weight = 2
+		cost_modifier = 0.3
+	}
+	shock_damage_received = {
+		min = -0.05
+		max = -0.1
+		weight = 1.5
+		cost_modifier = 0.3
+	}
+	fire_damage = {
+		min = 0.05
+		max = 0.1
+		weight = 2
+		cost_modifier = 0.3
+	}
+	fire_damage_received = {
+		min = -0.05
+		max = -0.1
+		weight = 1.5
+		cost_modifier = 0.3
+	}
+	discipline = {
+		min = -0.05
+		max = 0.05
+		weight = 2
+		cost_modifier = 0.3
+	}
+	infantry_power = {
+		min = 0.05
+		max = 0.1
+		weight = 1
+		cost_modifier = 0.2
+		sub_unit = infantry
+	}
+	infantry_fire = {
+		min = 0.05
+		max = 0.2
+		weight = 0.5
+		cost_modifier = 0.1
+		sub_unit = infantry
+	}
+	infantry_shock = {
+		min = 0.05
+		max = 0.2
+		weight = 0.5
+		cost_modifier = 0.1
+		sub_unit = infantry
+	}
+	cavalry_power = {
+		min = 0.05
+		max = 0.1
+		weight = 1
+		cost_modifier = 0.2
+		sub_unit = cavalry
+	}
+	cavalry_fire = {
+		min = 0.05
+		max = 0.2
+		weight = 0.5
+		cost_modifier = 0.1
+		sub_unit = cavalry
+	}
+	cavalry_shock = {
+		min = 0.05
+		max = 0.2
+		weight = 0.5
+		cost_modifier = 0.1
+		sub_unit = cavalry
+	}
+	cavalry_flanking = {
+		min = 0.33
+		max = 1
+		weight = 0.5
+		cost_modifier = 0.1
+		sub_unit = cavalry
+	}
+	artillery_power = {
+		min = 0.05
+		max = 0.1
+		weight = 0.5
+		cost_modifier = 0.2
+		sub_unit = artillery
+	}
+	artillery_fire = {
+		min = 0.05
+		max = 0.2
+		weight = 0.25
+		cost_modifier = 0.1
+		sub_unit = artillery
+	}
+	artillery_shock = {
+		min = 0.05
+		max = 0.2
+		weight = 0.25
+		cost_modifier = 0.1
+		sub_unit = artillery
+	}
+	land_morale = {
+		min = 0.05
+		max = 0.1
+		weight = 2
+		cost_modifier = 0.2
+	}
+	reinforce_speed = {
+		min = -0.2
+		max = 0.2
+		weight = 0.7
+		cost_modifier = 0.1
+	}
+	movement_speed = {
+		min = 0.1
+		max = 0.2
+		weight = 1
+		cost_modifier = 0.1
+	}
+	land_attrition = {
+		min = -0.1
+		max = -0.3
+		weight = 0.5
+		cost_modifier = 0.1
+	}
+	prestige_from_land = {
+		min = 0.1
+		max = 0.3
+		weight = 0.2
+		cost_modifier = 0.15
+	}
+}
+
+pinguin_company_22_1_infantry = { #22 inf a tech 5-8
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 5
+        NOT = { mil_tech = 9 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 22
+    max_size = min_size
+}
+
+pinguin_company_22_2_infantry = { #22 inf b tech 5-8
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 5
+        NOT = { mil_tech = 9 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 22
+    max_size = min_size
+}
+
+pinguin_company_22_3_infantry = { #22 inf c tech 5-8
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 5
+        NOT = { mil_tech = 9 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 22
+    max_size = min_size
+}
+
+pinguin_company_25_1_infantry = { #25 inf a tech 9-13
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 9
+        NOT = { mil_tech = 14 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 25
+    max_size = min_size
+}
+
+pinguin_company_25_2_infantry = { #25 inf b tech 9-13
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 9
+        NOT = { mil_tech = 14 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 25
+    max_size = min_size
+}
+
+pinguin_company_25_3_infantry = { #25 inf c tech 9-13
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 9
+        NOT = { mil_tech = 14 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 25
+    max_size = min_size
+}
+
+pinguin_company_30_1_infantry = { #30 inf a tech 14-17
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_30_2_infantry = { #30 inf b tech 14-17
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_30_3_infantry = { #30 inf c tech 14-17
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_35_1_infantry = { #35 inf a tech 18-25
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_35_2_infantry = { #35 inf b tech 18-25
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_35_3_infantry = { #35 inf c tech 18-25
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_40_1_infantry = { #40 inf a ab 26
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_40_2_infantry = { #40 inf b ab 26
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_40_3_infantry = { #40 inf c ab 26
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+        NOT = {
+            has_global_modifier_value = {
+                which = cav_to_inf_ratio
+                value = 0.85
+            }
+        }
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_22_1_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 5
+        NOT = { mil_tech = 9 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 22
+    max_size = min_size
+}
+
+pinguin_company_22_2_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 5
+        NOT = { mil_tech = 9 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 22
+    max_size = min_size
+}
+
+pinguin_company_25_1_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 9
+        NOT = { mil_tech = 14 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 25
+    max_size = min_size
+}
+
+pinguin_company_25_2_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 9
+        NOT = { mil_tech = 14 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 25
+    max_size = min_size
+}
+
+pinguin_company_30_1_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_30_2_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_35_1_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_35_2_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_40_1_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_40_2_cavalry = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 1
+    artillery_weight = 0
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+        has_global_modifier_value = {
+            which = cav_to_inf_ratio
+            value = 0.85
+        }
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_30_1_artillery = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 1
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 30
+    max_size = min_size
+}
+
+pinguin_company_35_1_artillery = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 1
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 35
+    max_size = min_size
+}
+
+pinguin_company_40_1_artillery = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 1
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 40
+    max_size = min_size
+}
+
+pinguin_company_60_1_combat = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0.5
+    trigger = {
+        mil_tech = 14
+        NOT = { mil_tech = 18 }
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 60
+    max_size = min_size
+}
+
+pinguin_company_70_1_combat = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0.5
+    trigger = {
+        mil_tech = 18
+        NOT = { mil_tech = 26 }
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 70
+    max_size = min_size
+}
+
+pinguin_company_80_1_combat = {
+    mercenary_desc_key = FREE_OF_ARMY_PROFESSIONALISM_COST
+    regiments_per_development = 0
+    cost_modifier = 0.75
+    cavalry_weight = 0
+    artillery_weight = 0.5
+    trigger = {
+        mil_tech = 26
+        is_allowed_to_recruit_mercenaries = yes
+    }
+    min_size = 80
+    max_size = min_size
+}

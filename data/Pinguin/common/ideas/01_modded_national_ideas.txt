@@ -1,0 +1,3697 @@
+MGH_ideas = {
+	start = {
+		land_morale = 0.10
+        galley_power = 0.2
+	}
+	
+	bonus = {
+		naval_forcelimit_modifier = 0.33
+	}
+	
+	trigger = {
+		tag = MGH
+	}
+	free = yes
+	
+	MGH_1 = {
+		republican_tradition = 0.25
+		advisor_cost = -0.15
+	}
+	MGH_2 = {
+		global_trade_power = 0.2
+        light_ship_cost = -0.33
+	}
+	MGH_3 = {
+		manpower_in_culture_group_provinces = 0.2
+		global_autonomy = -0.05
+	}
+	MGH_6 = {
+		infantry_power = 0.1
+		infantry_shock = 0.1
+	}
+	MGH_5 = {
+		monthly_piety_accelerator = 0.001
+		development_cost = -0.1
+	}
+	MGH_4 = {
+		tolerance_heathen = 3
+		global_allowed_num_of_buildings = 1
+	}
+	MGH_7 = {
+		global_tax_modifier = 0.1
+		production_efficiency = 0.1
+	}
+}
+
+YUE_ideas = {
+	start = {
+		land_morale = 0.1
+		core_creation = -0.2
+	}
+	bonus = {
+		trade_efficiency = 0.2
+	}
+	trigger = {
+		tag = YUE
+		
+	}
+	free = yes
+	YUE_1 = {
+		province_warscore_cost = -0.15
+	}
+	YUE_2 = {
+		reform_progress_growth = 0.2
+		advisor_cost = -0.1
+	}
+	YUE_3 = {
+		prestige = 1
+		fire_damage = 0.1
+	}
+	YUE_4 = {
+		native_uprising_chance = -1
+		colonists = 1
+	}
+	YUE_5 = {
+		diplomats = 1
+		envoy_travel_time = -0.33
+	}
+	YUE_6 = {
+		fire_damage_received = -0.05
+	}
+	YUE_7 = {
+		ship_durability = 0.15
+		naval_morale = 0.1
+	}
+}
+
+KAK_ideas = {
+	start = {
+		infantry_power = 0.1
+		trade_efficiency = 0.1
+	}
+	bonus = {
+		caravan_power = 0.2
+	}
+	trigger = {
+		tag = KAK
+		
+	}
+	free = yes
+	KAK_1 = {
+		republican_tradition = 0.2
+		devotion = 1
+	}
+	KAK_2 = {
+		advisor_pool = 1
+		no_religion_penalty = yes
+	}
+	KAK_3 = {
+		global_manpower_modifier = 0.2
+	}
+	KAK_4 = {
+		development_cost = -0.1
+		build_time = -0.15
+	}
+	KAK_5 = {
+		placed_merchant_power = 5
+		advisor_cost = -0.15
+	}
+	KAK_6 = {
+		reelection_cost = -0.2
+		female_advisor_chance = 0.5
+		may_recruit_female_generals = yes
+		all_estate_loyalty_equilibrium = 0.1
+	}
+	KAK_7 = {
+		fire_damage = 0.1
+		merchants = 1
+	}
+}
+
+KON_ideas = {
+	start = {
+		infantry_power = 0.15
+		global_manpower_modifier = 0.3
+	}
+
+	bonus = {
+		land_attrition = -0.20
+	}
+
+	trigger = {	
+		OR = {
+			tag = KON
+			tag = LOA
+			tag = NDO
+		}
+	}
+	free = yes		#will be added at load.
+	
+
+
+	imported_european_weaponry = {
+		technology_cost = -0.1
+	}
+	election_of_manikongos = {
+		heir_chance = 1
+		reelection_cost = -0.15
+	}
+	defend_against_the_colonists = {
+		discipline = 0.05
+	}
+	triangle_trade = {
+		global_prov_trade_power_modifier = 0.2
+		trade_steering = 0.15
+	}
+	foreign_demand_for_slaves = {
+		production_efficiency = 0.10
+	}
+	kongolese_tax_exchange = {
+		trade_efficiency = 0.25
+	}
+	diplomacy_with_european_monarchs = {
+		diplomatic_reputation = 1
+		improve_relation_modifier = 0.3
+	}
+}
+
+ARB_ideas = {
+	start = {
+		land_morale = 0.15
+		years_of_nationalism = -10
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+
+	trigger = {
+		tag = ARB
+	}
+	free = yes
+
+	ARB_arabian_pincers = {
+		cav_to_inf_ratio = 0.35
+		cavalry_power = 0.25
+	}
+	ARB_pact_of_umar = {
+		all_estate_loyalty_equilibrium = 0.1
+		global_tax_modifier = 0.2
+	}
+	ARB_engage_in_indian_ocean_trade = {
+		trade_steering = 0.2	
+		caravan_power = 0.15
+	}
+	ARB_conversion = {
+		global_missionary_strength = 0.03
+		cavalry_cost = -0.1
+	}
+	ARB_jihad = {
+		warscore_cost_vs_other_religion = -0.1
+		global_manpower_modifier = 0.15
+	}
+	ARB_new_caliphate_rising = {
+		missionaries = 2
+		tolerance_own = 2
+	}
+	ARB_mubarizun = {
+		army_tradition_decay = -0.01
+	}
+}
+
+CRB_ideas = { 
+	start = {
+		num_accepted_cultures = 1
+		core_creation = -0.20
+	}
+	bonus = {
+		global_ship_trade_power = 0.2
+	}
+	trigger = {
+		tag = CRB
+	}
+	free = yes
+	crb_negara_gede = { 
+		yearly_absolutism = 1
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	crb_tari_topeng = { 
+		same_culture_advisor_cost = -0.25
+	}
+	crb_alis_panther = { 
+		land_morale = 0.15
+	}
+	crb_mount_ciremai = { 
+		fire_damage = 0.1
+	}
+	crb_islamic_schools = { 
+		global_missionary_strength = 0.02
+	}
+	crb_batik_textiles = {
+		production_efficiency = 0.1
+	}
+	crb_royal_lineage = {
+		global_unrest = -1
+		culture_conversion_cost = -0.2
+	}
+}
+
+BEI_ideas = {
+	start = {
+		land_morale = 0.1
+		global_tax_modifier = 0.2
+	}
+	bonus = {
+		ship_durability = 0.1
+	}
+	trigger = {
+		tag = BEI
+	}
+	free = yes
+	bei_galleys = {
+		galley_power = 0.2
+		global_ship_cost = -0.1
+	}
+	bei_sea_nomads = {
+		global_sailors_modifier = 0.2
+	}
+	settle_the_islands = { # same as malay ideas
+		global_colonial_growth = 20
+	}
+	bei_vassals = {
+		reduced_liberty_desire = 10
+	}
+	bei_naval_prowess = {
+		naval_morale = 0.15
+	}
+	bei_trade = {
+		trade_efficiency = 0.1
+	}
+	bei_diplomacy = {
+		land_forcelimit_modifier = 0.15
+	}
+}
+
+irish_ideas = {
+	start = {
+		land_morale = 0.15
+		trade_efficiency = 0.1
+	}
+	
+	bonus = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	
+	trigger = {
+		tag = IRE
+	}
+	free = yes
+	
+	irish_endurance = {
+		shock_damage_received = -0.15
+	}
+	the_clanns = {
+		same_culture_advisor_cost = -0.2
+        culture_conversion_cost = -0.2
+	}
+	more_than_irish = {
+		global_unrest = -2
+	}
+	loyal_catholics = {
+		global_missionary_strength = 0.03
+        province_warscore_cost = -0.1
+	}
+	ire_abundant_harvests = {
+		global_trade_goods_size_modifier = 0.15
+	}
+	unconquerable_ireland = {
+		war_exhaustion = -0.02
+ 	}
+	ire_gallowglasses = {
+		discipline = 0.05
+	}
+}
+
+#Atlantis 
+ZJQ_ideas = {
+    start = {
+        technology_cost = -0.05
+        naval_morale = 0.1
+    }
+
+    bonus = {
+        naval_forcelimit_modifier = 0.1
+    }
+
+    trigger = {
+            OR = {
+                tag = ZJQ
+                tag = KQZ
+                tag = XJK
+                tag = QXV
+                tag = VQX
+            }
+        }
+
+    ZJQ_1 = {
+        global_colonial_growth = 20
+    }
+
+    ZJQ_2 = {
+        global_trade_power = 0.2
+    }
+
+    ZJQ_3 = {
+        country_admin_power = 1
+    }
+
+    ZJQ_4 = {
+        infantry_power = 0.1
+    }
+
+    ZJQ_5 = {
+        monthly_reform_progress_modifier = 0.2
+    }
+
+    ZJQ_6 = {
+        global_sailors_modifier = 0.25
+    }
+
+    ZJQ_7 = {
+        global_tax_modifier = 0.1
+    }
+
+    free = yes
+}
+
+CRE_ideas = {
+    start = {
+        unjustified_demands = -0.25
+        land_morale = 0.1
+    }
+
+    bonus = {
+        global_tax_modifier = 0.15
+    }
+
+    trigger = {
+        tag = CRE
+    }
+
+    moundbilders_legacy_CRE = {
+        build_cost = -0.1
+    }
+
+    creek_caste_system = {
+        stability_cost_modifier = -0.1
+    }
+
+    green_corn_celebration = {
+        production_efficiency = 0.1
+    }
+
+    four_mother_towns = {
+        prestige = 1
+    }
+
+    micos_leadership = {
+        global_manpower_modifier = 0.15
+    }
+
+    muscogee_neutrality = {
+        diplomatic_reputation = 1
+    }
+
+    red_sticks = {
+        global_spy_defence = 0.1
+    }
+
+    free = yes
+}
+
+ZXV_ideas = {
+    start = {
+        global_colonial_growth = 20
+        shock_damage = 0.1
+    }
+
+    bonus = {
+        global_sailors_modifier = 0.2
+    }
+
+    trigger = {
+        OR = {
+            tag = ZXV
+            tag = VZX
+            tag = KZX
+            tag = JZX
+            tag = XKV
+            tag = QKV
+            tag = ZKV
+            tag = XQV
+        }
+    }
+
+    ZXV_1 = {
+        shock_damage_received = -0.05
+    }
+
+    ZXV_2 = {
+        global_trade_goods_size_modifier = 0.1
+    }
+
+    ZXV_3 = {
+        monthly_reform_progress_modifier = 0.2
+    }
+
+    ZXV_4 = {
+        land_morale = 0.1
+    }
+
+    ZXV_5 = {
+        core_creation = -0.1
+    }
+
+    ZXV_6 = {
+        missionaries = 1
+    }
+
+    ZXV_7 = {
+        global_tax_modifier = 0.15
+    }
+
+    free = yes
+}
+
+KAD_ideas = {
+    start = {
+        siege_ability = 0.2
+        global_colonial_growth = 40
+    }
+
+    bonus = {
+        build_cost = -0.1
+    }
+
+    trigger = {
+        tag = KAD
+    }
+
+    KAD_1 = {
+        shock_damage_received = -0.1
+    }
+
+    KAD_2 = {
+        trade_efficiency = 0.1
+    }
+
+    KAD_3 = {
+        free_policy = 1
+    }
+
+    KAD_4 = {
+        fire_damage = 0.1
+        global_manpower_modifier = 0.15
+    }
+
+    KAD_5 = {
+        production_efficiency = 0.2
+    }
+
+    KAD_6 = {
+        leader_land_fire = 1
+        artillery_bonus_vs_fort = 1
+    }
+
+    KAD_7 = {
+        global_trade_power = 0.2
+    }
+
+    free = yes
+}
+
+XQZ_ideas = {
+    start = {
+        land_morale = 0.1
+        global_tax_modifier = 0.2
+    }
+
+    bonus = {
+        prestige_decay = -0.01
+    }
+
+    trigger = {
+            OR = {
+                tag = XQZ
+                tag = QZX
+                tag = JQX
+            }
+        }
+
+    XQZ_1 = {
+        global_unrest = -2
+    }
+
+    XQZ_2 = {
+        governing_capacity_modifier = 0.1
+    }
+
+    XQZ_3 = {
+        trade_efficiency = 0.1
+    }
+
+    XQZ_4 = {
+        legitimacy = 1
+    }
+
+    XQZ_5 = {
+        advisor_cost = -0.1
+    }
+
+    XQZ_6 = {
+        heir_chance = 1
+    }
+
+    XQZ_7 = {
+        production_efficiency = 0.2
+    }
+
+    free = yes
+}
+
+ZQX_ideas = {
+    start = {
+        global_colonial_growth = 20
+        land_morale = 0.1
+    }
+
+    bonus = {
+        global_trade_goods_size_modifier = 0.1
+    }
+
+    trigger = {
+        tag = ZQX
+    }
+
+    ZQX_1 = {
+        colonists = 1
+    }
+
+    ZQX_2 = {
+        shock_damage = 0.05
+    }
+
+    ZQX_3 = {
+        colony_development_boost = 1
+    }
+
+    ZQX_4 = {
+        num_accepted_cultures = 3
+    }
+
+    ZQX_5 = {
+        infantry_power = 0.1
+    }
+
+    ZQX_6 = {
+        discipline = 0.05
+    }
+
+    ZQX_7 = {
+        production_efficiency = 0.15
+    }
+
+    free = yes
+}
+
+AZT_ideas = {
+    start = {
+        infantry_power = 0.1
+        idea_cost = -0.1
+    }
+
+    bonus = {
+        global_manpower_modifier = 0.25
+    }
+
+    trigger = {
+        tag = AZT
+    }
+
+    flower_wars = {
+        war_exhaustion = -0.03
+    }
+
+    sustaining_the_gods = {
+        tolerance_own = 1
+        legitimacy = 1
+        devotion = 1
+        republican_tradition = 0.3
+        meritocracy = 1
+        horde_unity = 1
+    }
+
+    telpochcalli = {
+        manpower_recovery_speed = 0.2
+    }
+
+    eagles_and_jaguars = {
+        land_morale = 0.10
+    }
+
+    imperial_tribute = {
+        num_accepted_cultures = 2
+        reduced_liberty_desire = 10
+    }
+
+    floating_gardens = {
+        production_efficiency = 0.1
+    }
+
+    pochtecayotl = {
+        spy_offence = 0.33
+        burghers_loyalty_modifier = 0.1
+    }
+
+    free = yes
+}
+
+JXV_ideas = {
+    start = {
+        colonists = 1
+        core_creation = -0.1
+    }
+
+    bonus = {
+        movement_speed = 0.1
+    }
+
+    trigger = {
+        OR = {
+            tag = JXV
+            tag = KXV
+            tag = VXZ
+            tag = QXJ
+            tag = QXK
+            tag = ZXJ
+            tag = ZXK
+            tag = VXQ
+        }
+    }
+
+    JXV_1 = {
+        global_trade_goods_size_modifier = 0.15
+    }
+
+    JXV_2 = {
+        global_tax_modifier = 0.2
+    }
+
+    JXV_3 = {
+        land_morale = 0.1
+    }
+
+    JXV_4 = {
+        prestige_decay = -0.02
+    }
+
+    JXV_5 = {
+        build_cost = -0.1
+        build_time = -0.2
+    }
+
+    JXV_6 = {
+        discipline = 0.025
+    }
+
+    JXV_7 = {
+        infantry_power = 0.10
+    }
+
+    free = yes
+}
+
+mayan_ideas = {
+    start = {
+        land_morale = 0.2
+        defensiveness = 0.15
+    }
+
+    bonus = {
+        infantry_power = 0.1
+    }
+
+    trigger = {
+        religion = mesoamerican_religion
+    }
+
+    mayan_sacred_cenote = {
+        stability_cost_modifier = -0.1
+    }
+
+    mayan_building_traditions = {
+        development_cost = -0.1
+    }
+
+    mayan_ancient_feuds = {
+        leader_land_fire = 1
+        max_general_fire = 1
+    }
+
+    mayan_shipwreck_survivors = {
+        technology_cost = -0.1
+    }
+
+    mayan_kuchkabal = {
+        global_tax_modifier = 0.2
+    }
+
+    mayan_remote_isolation = {
+        hostile_attrition = 1.0
+    }
+
+    mayan_caste_war = {
+        global_unrest = -2
+    }
+
+    free = yes
+}
+
+INC_ideas = {
+    start = {
+        idea_cost = -0.1
+        land_forcelimit_modifier = 0.2
+    }
+
+    bonus = {
+        max_hostile_attrition = 1
+    }
+
+    trigger = {
+        OR = {
+            tag = INC
+            tag = CSU
+        }
+    }
+
+    machu_picchu = {
+        prestige = 1
+        great_project_upgrade_cost = -0.1
+    }
+
+    mitma = {
+        development_cost = -0.1
+    }
+
+    quipu = {
+        global_tax_modifier = 0.15
+        adm_tech_cost_modifier = -0.1
+    }
+
+    drafted_hatun_runas = {
+        discipline = 0.05
+        global_manpower_modifier = 0.15
+    }
+
+    mita_system = {
+        build_cost = -0.15
+    }
+
+    llama_michis = {
+        production_efficiency = 0.1
+    }
+
+    tambo = {
+        land_attrition = -0.10
+    }
+
+    free = yes
+}
+
+KUE_ideas = {
+    start = {
+        land_attrition = -0.2
+        infantry_power = 0.1
+    }
+
+    bonus = {
+        build_cost = -0.15
+    }
+
+    trigger = {
+        tag = KUE
+    }
+
+    KUE_1 = {
+        land_morale = 0.1
+    }
+
+    KUE_2 = {
+        core_creation = -0.1
+    }
+
+    KUE_3 = {
+        trade_efficiency = 0.1
+    }
+
+    KUE_4 = {
+        artillery_power = 0.10
+    }
+
+    KUE_5 = {
+        production_efficiency = 0.2
+    }
+
+    KUE_6 = {
+        prestige_decay = -0.01
+    }
+
+    KUE_7 = {
+        global_tax_modifier = 0.15
+    }
+
+    free = yes
+}
+
+ZVX_ideas = {
+    start = {
+        core_creation = -0.10
+        global_unrest = -2
+    }
+
+    bonus = {
+        global_manpower_modifier = 0.15
+    }
+
+    trigger = {
+        OR = {
+            tag = ZVX
+            tag = XZV
+            tag = QJZ
+            tag = QXZ
+            tag = XZQ
+        }
+    }
+
+    ZVX_1 = {
+        movement_speed = 0.2
+        leader_land_shock = 1
+    }
+
+    ZVX_2 = {
+        production_efficiency = 0.2
+    }
+
+    ZVX_3 = {
+        spy_offence = 0.25
+    }
+
+    ZVX_4 = {
+        cavalry_power = 0.2
+    }
+
+    ZVX_5 = {
+        build_cost = -0.1
+    }
+
+    ZVX_6 = {
+        heir_chance = 0.5
+    }
+
+    ZVX_7 = {
+        trade_efficiency = 0.1
+    }
+
+    free = yes
+}
+
+ATL_ideas = {
+    start = {
+        technology_cost = -0.1
+        naval_morale = 0.1
+    }
+
+    bonus = {
+        naval_forcelimit_modifier = 0.2
+    }
+
+    trigger = {
+        tag = ATL
+    }
+
+    ATL_1 = {
+        discipline = 0.05
+    }
+
+    ATL_2 = {
+        global_trade_power = 0.2
+    }
+
+    ATL_3 = {
+        country_admin_power = 1
+    }
+
+    ATL_4 = {
+        infantry_power = 0.15
+    }
+
+    ATL_5 = {
+        monthly_reform_progress_modifier = 0.2
+    }
+
+    ATL_6 = {
+        global_sailors_modifier = 0.25
+    }
+
+    ATL_7 = {
+        global_manpower_modifier = 0.15
+    }
+
+    free = yes
+}
+
+ELU_ideas = {
+    start = {
+        global_colonial_growth = 30
+        artillery_power = 0.15
+    }
+
+    bonus = {
+        defensiveness = 0.25
+    }
+
+    trigger = {
+        tag = ELU
+    }
+
+    ELU_1 = {
+        fire_damage_received = -0.1
+        recover_army_morale_speed = 0.15
+    }
+
+    ELU_2 = {
+        global_trade_goods_size_modifier = 0.15
+    }
+
+    ELU_3 = {
+        all_estate_loyalty_equilibrium = 0.1
+    }
+
+    ELU_4 = {
+        fire_damage = 0.1
+        reinforce_speed = 0.15
+    }
+
+    ELU_5 = {
+        inflation_action_cost = -0.5
+    }
+
+    ELU_6 = {
+        land_forcelimit_modifier = 0.2
+    }
+
+    ELU_7 = {
+        build_cost = -0.1
+    }
+
+    free = yes
+}
+
+VLD_ideas = {
+    start = {
+        naval_forcelimit_modifier = 0.2
+        shock_damage = 0.1
+    }
+
+    bonus = {
+        global_sailors_modifier = 0.2
+    }
+
+    trigger = {
+        tag = VLD
+    }
+
+    VLD_5 = {
+        core_creation = -0.1
+    }
+
+    VLD_2 = {
+        global_trade_goods_size_modifier = 0.1
+    }
+
+    VLD_3 = {
+        monthly_reform_progress_modifier = 0.2
+    }
+
+    VLD_4 = {
+        land_morale = 0.2
+    }
+
+    VLD_1 = {
+        discipline = 0.05
+    }
+
+    VLD_6 = {
+        global_regiment_cost = -0.15
+    }
+
+    VLD_7 = {
+        global_tax_modifier = 0.15
+    }
+
+    free = yes
+}
+
+WUJ_ideas = {
+    start = {
+        harmonization_speed = 0.2
+        mercenary_discipline = 0.075
+    }
+
+    bonus = {
+        monarch_power_tribute = 1
+    }
+
+    trigger = {
+        tag = WUJ
+    }
+
+    WUJ_1 = {
+        land_morale = 0.15
+    }
+
+    WUJ_2 = {
+        liberty_desire_from_subject_development = -0.25
+    }
+
+    WUJ_3 = {
+        build_cost = -0.15
+    }
+
+    WUJ_4 = {
+        global_institution_spread = 1
+    }
+
+    WUJ_5 = {
+        global_trade_power = 0.2
+    }
+
+    WUJ_6 = {
+        manpower_recovery_speed = 0.2
+        global_manpower_modifier = 0.2
+    }
+
+    WUJ_7 = {
+        yearly_absolutism = 1
+        max_absolutism = 15
+    }
+
+    free = yes
+}
+
+SOP_ideas = {
+    start = {
+        core_creation = -0.1
+        land_morale = 0.1
+    }
+
+    bonus = {
+        global_trade_goods_size_modifier = 0.1
+    }
+
+    trigger = {
+        tag = SOP
+    }
+
+    SOP_1 = {
+        colonists = 1
+    }
+
+    SOP_2 = {
+        shock_damage = 0.1
+        leader_land_shock = 1
+    }
+
+    SOP_3 = {
+        siege_ability = 0.2
+    }
+
+    SOP_4 = {
+        num_accepted_cultures = 3
+    }
+
+    SOP_5 = {
+        infantry_power = 0.1
+    }
+
+    SOP_6 = {
+        discipline = 0.05
+    }
+
+    SOP_7 = {
+        production_efficiency = 0.15
+    }
+
+    free = yes
+}
+
+KEM_ideas = {
+    start = {
+        culture_conversion_cost = -0.2
+        global_missionary_strength = 0.03
+    }
+
+    bonus = {
+        backrow_artillery_damage = 0.15
+    }
+
+    trigger = {
+        tag = KEM
+    }
+
+    KEM_1 = {
+        global_trade_goods_size_modifier = 0.15
+    }
+
+    KEM_2 = {
+        global_tax_modifier = 0.2
+        global_tax_income = 80
+    }
+
+    KEM_3 = {
+        cavalry_cost = -0.15
+        cavalry_power = 0.10
+    }
+
+    KEM_4 = {
+        prestige_decay = -0.02
+    }
+
+    KEM_5 = {
+        build_cost = -0.15
+        build_time = -0.2
+    }
+
+    KEM_6 = {
+        global_manpower_modifier = 0.25
+        land_forcelimit_modifier = 0.15
+    }
+
+    KEM_7 = {
+        infantry_power = 0.10
+    }
+
+    free = yes
+}
+
+NIT_ideas = {
+    start = {
+        land_forcelimit_modifier = 0.1
+        global_tax_modifier = 0.2
+    }
+
+    bonus = {
+        fire_damage_received = -0.1
+    }
+
+    trigger = {
+        tag = NIT
+    }
+
+    NIT_1 = {
+        culture_conversion_cost = -0.2
+    }
+
+    NIT_2 = {
+        trade_efficiency = 0.1
+    }
+
+    NIT_3 = {
+        spy_offence = 0.25
+    }
+
+    NIT_4 = {
+        discipline = 0.05
+        yearly_army_professionalism = 0.01
+    }
+
+    NIT_5 = {
+        land_attrition = -0.2
+        regiment_manpower_usage = -0.1
+    }
+
+    NIT_6 = {
+        global_supply_limit_modifier = 0.20
+    }
+
+    NIT_7 = {
+        global_trade_goods_size_modifier = 0.15
+    }
+
+    free = yes
+}
+
+AMZ_ideas = {
+    start = {
+        global_trade_power = 0.2
+        governing_capacity_modifier = 0.1
+    }
+
+    bonus = {
+        global_manpower_modifier = 0.2
+    }
+
+    trigger = {
+        tag = AMZ
+    }
+
+    AMZ_1 = {
+        cavalry_power = 0.2
+        cav_to_inf_ratio = 0.2
+    }
+
+    AMZ_2 = {
+        production_efficiency = 0.2
+    }
+
+    AMZ_3 = {
+        spy_offence = 0.25
+    }
+
+    AMZ_4 = {
+        discipline = 0.025
+        leader_cost = -0.33
+    }
+
+    AMZ_5 = {
+        global_regiment_cost = -0.15
+    }
+
+    AMZ_6 = {
+        fire_damage_received = -0.1
+    }
+
+    AMZ_7 = {
+        trade_efficiency = 0.1
+    }
+
+    free = yes
+}
+
+EOR_ideas = {
+	start = {
+		colonists = 1
+		global_colonial_growth = 15
+	}
+
+	bonus = {
+		num_accepted_cultures = 2
+	}
+	
+	trigger = {
+		tag = EOR
+	}
+	free = yes
+	
+	EOR_lifestyle = {
+		naval_morale = 0.15
+	}
+	EOR_bands = {
+		state_maintenance_modifier = -0.25
+	}
+	EOR_enduring = {
+		religious_unity = 0.25
+		tolerance_heathen = 1
+	}
+	EOR_pemulwuy = {
+		land_morale = 0.15
+	}
+	EOR_protect = {
+		manpower_recovery_speed = 0.1
+		global_sailors_modifier = 0.1
+	}
+	EOR_sacred = {
+		global_tax_modifier = 0.15
+	}
+	
+	EOR_berewaldal = {
+		merchants = 1
+		global_foreign_trade_power = 0.1
+	}
+}
+
+AUS_ideas = {
+	start = {	
+		improve_relation_modifier = 0.15
+		land_morale = 0.1
+	}
+	bonus = {
+		development_cost = -0.1
+	}
+	trigger = {
+		tag = AUS
+	}
+	free = yes
+	AUS_outback_stations = {
+		colonists = 1
+		#effect = { remove_temporary_colonist = yes }
+	}
+	AUS_land_down_under = {
+		naval_morale = 0.15
+		hostile_attrition = 1
+	}
+	AUS_eureka_rebellion = {
+		global_sailors_modifier = 0.25
+	}
+	AUS_sandpaper_and_cheating = {
+		infantry_power = 0.1
+		allowed_marine_fraction = 0.6
+	}
+	AUS_royal_navy = {
+		global_ship_cost = -0.1
+		disengagement_chance = 0.05
+	}
+	AUS_bushrangers = {
+		military_tactics = 0.075
+	}
+	AUS_waltzing_matilda = {
+		build_cost = -0.1
+	}
+}
+
+YUK_ideas = {
+    start = {
+        colonists = 1
+        hostile_attrition = 2
+    }
+
+    bonus = {
+        fire_damage_received = -0.10
+    }
+
+    trigger = {
+        tag = YUK
+    }
+    free = yes
+
+    YUK_1 = {
+        global_colonial_growth = 20
+    }
+    YUK_2 = {
+        discipline = 0.05
+    }
+    YUK_3 = {
+        defensiveness = 0.2
+        fort_maintenance_modifier = -0.2
+    }
+    
+    YUK_4 = {
+        global_trade_goods_size_modifier = 0.2
+    }
+    YUK_5 = {
+        adm_tech_cost_modifier = -0.10
+        global_institution_spread = 0.5
+    }
+    YUK_6 = {
+        global_manpower_modifier = 0.20
+    }
+    YUK_7 = {
+        development_cost = -0.10
+    }
+}
+
+MSA_ideas = {
+	start = {
+		global_trade_power = 0.15
+		land_morale = 0.1
+	}
+	bonus = {
+		ship_durability = 0.1
+	}
+	trigger = {
+		tag = MSA
+	}
+	free = yes
+	settle_the_islands = { # same as malay ideas
+		global_colonial_growth = 20
+	}
+	msa_advanced_galley_warfare = {
+		galley_power = 0.25
+	}
+	msa_expert_haggling = {
+		trade_efficiency = 0.15
+		development_cost = -0.075
+	}
+	msa_chart_the_seas = {
+		#own_coast_naval_combat_bonus = 1
+		naval_morale = 0.2
+	}
+	msa_in_every_port = {
+		merchants = 1
+		ship_power_propagation = 0.2
+	}
+	msa_sea_nomads_steering = {
+		trade_steering = 0.25
+	}
+	msa_spice_kings = {
+		global_trade_goods_size_modifier = 0.1
+	}
+}
+
+PLC_ideas = {
+	start = {
+		nobles_loyalty_modifier = 0.1
+		num_accepted_cultures = 2 
+	}
+	
+	bonus = {
+		tolerance_heretic = 3
+	}
+	
+	trigger = {
+		tag = PLC
+		NOT = { has_country_flag = is_LPC_flag }
+	}
+	free = yes
+	
+	plc_prosperous_folwarks = { #Same for all of them
+		global_trade_goods_size_modifier = 0.10
+	}
+	pol_jagiellonian_university = {
+		idea_cost = -0.10
+	}
+	plc_the_obrona_potoczna = { #Same for all of them
+		drill_gain_modifier = 0.25
+		army_tradition = 1
+	}
+	winged_hussars = { 
+		cavalry_power = 0.3
+		can_recruit_hussars = yes
+	}
+	plc_refine_our_golden_liberty = { #Same for all of them
+		country_admin_power = 1 
+	}
+	pol_royal_guards = {
+		infantry_power = 0.2
+        cav_to_inf_ratio = -0.4
+	}
+	plc_tempered_by_neighbors = { #Same for all of them
+		discipline = 0.05
+	}
+}
+
+POL_ideas = {
+	start = {
+		cavalry_cost = -0.1
+		num_accepted_cultures = 1
+	}
+	
+	bonus = {
+	 	tolerance_heretic = 3
+	}
+	
+	trigger = {
+		tag = POL
+	}
+	free = yes		#will be added at load.
+	
+	folwark_system = {
+		production_efficiency = 0.1
+	}
+	nihil_novi = {
+		stability_cost_modifier = -0.1
+		war_exhaustion = -0.02
+	}
+	peichota_wybraniecka = {
+		global_manpower_modifier = 0.2
+	}
+	winged_hussars = {
+		cavalry_power = 0.3
+		can_recruit_hussars = yes
+	}
+	wojsko_komputoe = {
+		global_regiment_cost = -0.10
+	}
+	foreign_section = {
+		infantry_power = 0.1
+        cav_to_inf_ratio = 0.25
+	}
+	focus_on_field_defences = {
+		land_morale = 0.05
+	}
+}
+
+DMS_ideas = {
+	start = {  
+		garrison_size = 0.25  
+		infantry_power = 0.15
+	}
+  
+	bonus = {
+		defensiveness = 0.15
+	}
+  
+	trigger = {
+		tag = DMS
+	}
+	free = yes
+  
+	dms_the_land_of_castles = {
+		build_cost = -0.1  
+	}
+	dms_cadet_lines = {
+		stability_cost_modifier = -0.1
+	}
+	dms_gaelic_bastion = {
+		land_morale = 0.1	  
+	}
+	dms_the_munster_ambition = {
+		province_warscore_cost = -0.1
+		core_creation = -0.1
+	}
+	dms_fierce_independence = {
+		diplomatic_upkeep = 1  
+	}
+	dms_promote_the_clture_of_service = {
+		war_exhaustion = -0.02
+		prestige_from_land = 0.25  
+	}
+	dms_inner_perfection = {
+		adm_tech_cost_modifier = -0.1
+	}
+}
+
+GRA_ideas = {
+	start = {
+		global_missionary_strength = 0.02
+		infantry_shock = 0.2
+	}
+	
+	bonus = {
+		idea_cost = -0.1
+	}
+	
+	trigger = {
+		tag = GRA
+	}
+	free = yes
+	
+    recover_al_andalus = {
+		core_creation = -0.15
+	}
+	people_of_the_book = {
+		tolerance_heathen = 3
+	}
+	beacon_of_learning = {
+		global_institution_spread = 0.1
+	}
+	strait_of_gibraltar = {
+		global_own_trade_power = 0.1
+		trade_steering = 0.1
+	}
+	alhambra = {
+		build_cost = -0.1
+	}
+	moors = {
+		global_manpower_modifier = 0.1
+	}
+	successor_caliphate_cordoba = {
+		prestige = 1
+	}
+}
+
+BOH_ideas = {
+	start = {
+		culture_conversion_cost = -0.1
+		advisor_cost = -0.1
+	}
+	
+	bonus = {
+		leader_land_fire = 1
+	}
+	
+	trigger = {
+		tag = BOH
+	}
+	free = yes
+	
+	compacta_of_prague = {
+		tolerance_heretic = 3
+	}
+	boh_elective_monarchy = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1	#For completion's sake
+		horde_unity = 1
+	}
+	wagenburg = {
+		infantry_power = 0.10
+		shock_damage_received = -0.05
+	}
+	letter_of_majesty = {
+		global_unrest = -2
+	}
+	hussite_legacy = {
+		technology_cost = -0.1
+	}
+	kutnohorian_deal = {
+		stability_cost_modifier = -0.10
+	}
+	czech_nationalism = {
+		same_culture_advisor_cost = -0.25
+	}
+}
+
+BOH2_ideas = {
+	start = {
+		culture_conversion_cost = -0.1
+		advisor_cost = -0.1
+	}
+	
+	bonus = {
+		leader_land_fire = 1
+	}
+	
+	trigger = {
+		tag = BOH
+		has_country_flag = boh_empowered_ni
+	}
+	free = yes
+	
+	compacta_of_prague = {
+		tolerance_heretic = 3
+	}
+	boh_elective_monarchy = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1	#For completion's sake
+		horde_unity = 1
+	}
+	wagenburg = {
+		infantry_power = 0.10
+		shock_damage_received = -0.05
+	}
+	letter_of_majesty = {
+		global_unrest = -2
+	}
+	hussite_legacy = {
+		technology_cost = -0.1
+	}
+	kutnohorian_deal = {
+		stability_cost_modifier = -0.10
+	}
+	czech_nationalism2 = {
+		same_culture_advisor_cost = -0.25
+		development_cost_in_primary_culture = -0.05
+	}
+}
+
+ARA_ideas = {
+	start = {
+		galley_power = 0.2
+		trade_efficiency = 0.1
+	}
+	
+	bonus = {
+		artillery_power = 0.15
+	}
+	
+	trigger = {
+		tag = ARA
+	}
+	free = yes
+	
+	mercenary_princes = {
+		merc_maintenance_modifier = -0.25
+        movement_speed = 0.1
+	}
+	protection_of_coastlines = {
+		naval_forcelimit_modifier = 0.15
+		global_sailors_modifier = 0.25
+	}
+	ara_mediterranean_trade = {
+		trade_steering = 0.25
+        trade_efficiency = 0.1
+	}
+	consolidation_of_the_estates = {
+		stability_cost_modifier = -0.1
+        core_creation = -0.1
+	}
+	chartered_merchant_companies = {
+		global_trade_power = 0.20
+	}
+	ara_reformed_admin = {
+		global_autonomy = -0.1
+	}
+	protection_of_the_little_folk = {
+		land_morale = 0.15
+        improve_relation_modifier = 0.33
+	}
+}
+
+KNI_ideas = {
+	start = {
+		discipline = 0.05
+		naval_morale = 0.1
+	}
+	
+	bonus = {
+		papal_influence = 2
+	}
+	
+	trigger = {
+        	tag = KNI
+    }
+	free = yes        #will be added at load.
+	
+	defense_of_the_faith = {
+		defensiveness = 0.25
+	}
+	assistance_to_the_suffering = {
+		manpower_recovery_speed = 0.15
+	}
+	the_tongues_of_knights = {
+		diplomatic_upkeep = 1
+	}
+	reconquista_of_the_sea = {
+		galley_power = 0.2
+		capture_ship_chance = 0.15
+	}
+	ecumenical_defenders_of_christendom = {
+		global_unrest = -2
+	}
+	scourge_of_the_corsairs = {
+		naval_forcelimit_modifier = 0.5
+	}
+	crusader_tradition = {
+		army_tradition = 0.5
+	}
+}
+
+MUG_ideas = {
+	start = {
+		core_creation = -0.2
+        discipline = 0.05
+	}
+	
+	bonus = {
+		technology_cost = -0.05
+	}
+	
+	trigger = {
+		tag = MUG
+	}
+	free = yes
+	#Before you change any of the ideas here, make sure ERANA_ideas are adjusted too, or else they will have empty ideas.
+	control_of_the_ulema = {
+		global_unrest = -1
+	}
+	mughal_ibadat_khana = {
+		idea_cost = -0.1
+	}
+	an_indian_padshah = {
+		free_mil_policy = 1
+	}
+	zabt_system = {
+		global_tax_modifier = 0.15
+	}
+    mansabdari_system = {
+		cavalry_power = 0.20
+        special_unit_forcelimit = 0.2
+	}
+	mughal_architecture = {
+		prestige = 1
+		great_project_upgrade_time = -0.1
+	}
+	fatawa_e_alamgiri = {
+		stability_cost_modifier = -0.10
+	}
+}
+
+NAJ_ideas = {
+	start = {
+		global_missionary_strength = 0.02
+		shock_damage = 0.2
+	}
+	
+	bonus = {
+		missionaries = 1
+	}
+	
+	trigger = {
+		tag = NAJ
+	}
+	free = yes		#will be added at load
+	
+	bedouin_poets = {
+		army_tradition = 0.5
+		movement_speed = 0.15
+	}
+	arabian_horsemanship = {
+		cavalry_flanking = 0.5
+        cavalry_cost = -0.2
+	}
+	hanbali_school_ni = {
+		missionaries = 1
+        global_tax_modifier = 0.2
+	}
+	ships_of_the_desert = {
+		global_trade_power = 0.2
+	}
+	bedouin_raiders = {
+		hostile_attrition = 1.0
+	}
+
+	unite_the_tribes = {
+		land_maintenance_modifier = -0.15
+	}
+	enforce_tawhid = {
+		tolerance_own = 2
+	}
+}
+
+PUN_ideas = {
+	start = {
+		religious_unity = 0.25	#melting pot of religions
+		land_morale = 0.10
+	}
+
+	bonus = {
+		cavalry_power = 0.2
+	}
+	
+	trigger = {
+		tag = PUN
+	}
+	free = yes
+	
+	breadbasket_of_india = {					
+		global_trade_goods_size_modifier = 0.10
+	}
+	punjabi_textile_industry = {			
+		production_efficiency = 0.15
+        development_cost = -0.05
+	}
+	strength_of_the_misls = {
+		cavalry_cost = -0.10
+		cav_to_inf_ratio = 0.5
+	}
+	foundation_of_the_khalsa = { 							
+		global_manpower_modifier = 0.2
+	}
+	gurmukhi_script = {
+		stability_cost_modifier = -0.1
+	}
+	reforming_the_punjabi_army = {
+		discipline = 0.05
+	}
+	encourage_indo_persian_trade = {				
+		trade_efficiency = 0.1
+	}
+}
+
+YUA_ideas = {
+	start = {
+		global_manpower_modifier = 0.25
+		cavalry_power = 0.20
+	}
+	bonus = {
+		governing_capacity_modifier = 0.1
+	}
+	trigger = {
+		tag = YUA
+	}
+	free = yes
+	
+	yua_da_zai_qian_yuan = {
+		core_creation = -0.25
+	}
+	yua_a_savage_kingdom_holy_and_enchanted = {
+		land_morale = 0.1
+	}
+	yua_the_three_teachings_and_nine_schools_respected = {
+		technology_cost = -0.1
+	}
+	yua_keshik_and_weijun = {
+		shock_damage = 0.1
+	}
+	yua_a_thousand_miles_as_if_at_home = {
+		movement_speed = 0.15
+		envoy_travel_time = -0.1
+	}
+	yua_sino_mongol_administration = {
+		administrative_efficiency = 0.05
+	}
+	yua_pax_mongolica = {
+		global_trade_goods_size_modifier = 0.1
+		artillery_power = 0.05
+	}
+}
+
+norse_ideas = {
+	start = {
+		land_morale = 0.15	
+		reform_progress_growth = 0.15
+	}
+	
+	bonus = {
+		infantry_power = 0.15
+	}
+	
+	trigger = {
+		has_country_flag = accepted_norse_ideas_flag
+		NOT = { has_country_flag = refused_norse_ideas }
+	}
+	free = yes
+	
+	norse_ideas_eternal_struggle = {
+		manpower_recovery_speed = 0.15
+		war_exhaustion = -0.03
+	}
+	norse_ideas_norse_seamen = {
+		#own_coast_naval_combat_bonus = 1
+		naval_morale = 0.15	
+	}
+	norse_ideas_ancestral_faith = {
+		tolerance_own = 2
+		global_tax_modifier = 0.2
+	}
+	norse_ideas_norse_artisans = {
+		development_cost = -0.1
+		global_allowed_num_of_buildings = 1
+	}
+	norse_ideas_berserkir = {
+		shock_damage_received = -0.2
+	}
+	norse_ideas_leifs_legacy = {
+		may_explore = yes
+		colonists = 1
+		effect = { remove_temporary_colonist = yes }
+	}
+	norse_ideas_a_wall_of_shields_for_the_king = {
+		leader_land_shock = 1
+		leader_naval_shock = 1
+	}
+
+}
+
+GBR_ideas = {
+	start = {
+		naval_morale = 0.10
+		heavy_ship_power = 0.15
+	}
+
+	bonus = {
+		navy_tradition = 1
+	}
+	
+	trigger = {
+		tag = GBR
+	}
+	free = yes		#will be added at load.
+
+	gbr_acts_of_union = {
+		diplomatic_annexation_cost = -0.15
+		governing_capacity_modifier = 0.1
+	}
+	city_upon_a_hill = {
+		global_colonial_growth = 20
+		global_tariffs = 0.15
+	}
+	the_british_parliament = {
+		global_unrest = -1
+		num_of_parliament_issues = 1
+	}
+	#british_merchant_navy = {
+	#	global_tariffs = 0.15
+	#}
+	gbr_the_royal_society = {
+		technology_cost = -0.05
+	}
+	reform_of_comission_buying = {
+		discipline = 0.05
+	}
+	british_industrialization = {
+		global_trade_goods_size_modifier = 0.2
+	}
+	britanna_rules_the_waves = {
+		leader_naval_manuever = 1
+		blockade_efficiency = 0.33
+		allowed_marine_fraction = 0.50
+	}
+}
+
+SWE_ideas = {
+	start = {
+		infantry_power = 0.2
+		merc_maintenance_modifier = -0.15
+	}
+
+	bonus = {
+		leader_land_shock = 1
+	}
+	
+	trigger = {
+		tag = SWE
+	}
+	free = yes		#will be added at load.
+
+	kung_och_riksdag = {
+		stability_cost_modifier = -0.1
+		possible_policy = 1
+	}
+	swedish_steel = {
+		discipline = 0.05
+	}
+	hakkapelitta = {
+		cavalry_cost = -0.1
+	}
+	indelningsverket = {
+		manpower_recovery_speed = 0.2
+	}
+	swedish_absolutism = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1	#For completion's sake
+		horde_unity = 1
+		yearly_absolutism = 1
+	}
+	produktplakatet = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	union_and_security_act = {
+		global_manpower_modifier = 0.20
+	}
+}
+
+SCA_ideas = {
+	start = {
+		discipline = 0.05
+		global_trade_goods_size_modifier = 0.15
+	}
+	
+	bonus = {
+		global_manpower_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = SCA
+		NOT = { has_country_flag = accepted_norse_ideas_flag_pinguin }
+	}
+	free = yes
+	
+	sca_united_craftsman = {
+		global_allowed_num_of_buildings = 1
+		build_cost = -0.05
+	}
+	sca_unified_scandinavian = {
+		possible_policy = 1
+		administrative_efficiency = 0.05
+	}
+	sca_danish_baltic_fleet = {
+		trade_efficiency = 0.1
+		ship_durability = 0.05
+	}
+	sca_norwegian_marines = {
+		naval_morale = 0.2
+	}
+	sca_finnish_hakkapeliita = {
+		cavalry_fire = 0.5
+		cavalry_cost = -0.15
+	}
+	sca_swedish_carolean = {
+		infantry_power = 0.2
+	}
+	sca_empire_of_the_north = {
+		max_absolutism = 10
+		yearly_absolutism = 1
+	}
+}
+
+PRU_ideas = {
+	start = {
+		army_tradition = 0.5
+		ae_impact = -0.10
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = PRU
+	}
+	free = yes		#will be added at load.
+	
+	teutonic_legacy = {
+		tolerance_own = 1
+		stability_cost_modifier = -0.1
+	}
+	soldier_king = {
+		army_tradition_decay = -0.01
+	}
+	army_professionalism = {
+		land_morale = 0.1
+	}	
+	noble_cadets = {
+		nobles_loyalty_modifier = 0.10
+	}
+	goose_step = {
+		infantry_power = 0.20
+	}
+	regimental_cantons = {
+		global_manpower_modifier = 0.25
+		global_regiment_recruit_speed = -0.10
+	}
+	religious_toleration = {
+		development_cost = -0.05
+		tolerance_heretic = 1
+	}
+}
+
+
+PER_ideas = {
+	start = {
+		land_morale = 0.075
+		cavalry_power = 0.15 
+	}
+	
+	bonus = {
+		recover_army_morale_speed = 0.10
+	}
+	
+	trigger = {
+		tag = PER
+	}
+	free = yes
+	the_qizilbash = {
+		global_manpower_modifier = 0.15
+		qizilbash_privilege_slots = 1
+	}
+	persian_rug_production = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	the_ghulams = {
+		discipline = 0.05
+		ghulams_privilege_slots = 1
+	}
+	improved_silk_road = {
+		caravan_power = 0.2
+	}
+	encouraged_art = {
+		prestige = 1
+		production_efficiency = 0.1
+	}
+	promotion_of_irrigation = {
+		manpower_recovery_speed = 0.15
+		development_cost = -0.05
+	}
+	increased_crown_lands = {
+		global_tax_modifier = 0.15
+	}
+}
+
+ERANSHAHR_ideas = {
+	start = {
+		land_morale = 0.15
+		diplomatic_reputation = 2
+	}
+	
+	bonus = {
+		overextension_impact_modifier = -0.2
+	}
+	
+	trigger = {
+		tag = ERS
+	}
+	free = yes
+	ers_guardians_of_the_sacred_fire = {
+		tolerance_own = 2
+		yearly_government_power = 1
+	}
+	ers_restore_the_academy_of_gondishapur = {
+		technology_cost = -0.05
+	}
+	ers_wuzurg_framadar = {
+		same_religion_advisor_cost = -0.2
+	}
+	ers_reform_the_savaran_cavalry = {
+		cavalry_power = 0.2
+	}
+	improved_silk_road = {
+		#same as in PER_ideas
+		#caravan_power = 0.2
+	}
+	ers_rebuild_the_caspian_gates = {
+		defensiveness = 0.2
+		garrison_size = 0.2
+	}
+	ers_sasanian_siege_warfare = {
+		artillery_level_modifier = 0.5
+	}
+}
+
+ITA_ideas = {
+	start = {
+		global_trade_power = 0.20
+		core_creation = -0.25
+	}
+	
+	bonus = {
+		defensiveness = 0.20
+	}
+	
+	trigger = {
+		tag = ITA
+	}
+	free = yes
+	
+	no_a_geographical_construct = {
+		land_morale = 0.1
+	}
+	tradition_of_the_legion = {
+		infantry_power = 0.15
+	}
+	mare_nostrum = {
+		galley_cost = -0.15
+		galley_power = 0.20
+	}
+	office_of_censor = {
+		global_manpower_modifier = 0.33
+	}
+	italian_tax_reform = {
+		garrison_damage = 0.2
+		garrison_size = 0.15
+	}
+	heir_to_the_empire = {
+		prestige = 1
+	}
+	path_to_citizenship = {
+		artillery_power = 0.1
+	}
+}
+
+NOV_ideas = {
+	start = {
+		morale_damage = 0.15
+		diplomatic_reputation = 2
+	}
+	
+	bonus = {
+		defensiveness = 0.2
+	}
+	
+	trigger = {
+		tag = NOV
+	}
+	free = yes		#will be added at load.
+	
+	northern_center_of_arts = {
+		prestige = 1
+	}
+	city_of_churches = {
+		global_missionary_strength = 0.01
+	}
+	ivans_hundred = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	control_of_the_hanseatic_kontor = {
+		merchants = 1
+		global_trade_power = 0.05
+	}
+	grand_dukes_army = {
+		global_manpower_modifier = 0.20
+	}
+	exploration_tradition = {
+		navy_tradition = 1
+		privateer_efficiency = 0.15
+	}
+	baltic_shipyard = {
+		light_ship_cost = -0.20
+	}
+}
+
+ETH_ideas = {
+	start = {
+		global_autonomy = -0.1
+		land_attrition = -0.10
+	}
+	
+	bonus = {
+		diplomatic_reputation = 1
+	}
+	
+	trigger = {
+		tag = ETH
+	}
+	free = yes		#will be added at load.
+	
+	eth_expansionist_policy = {
+		core_creation = -0.15
+	}
+	nagusa_negast = {
+		heir_chance = 0.5
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	hostile_borders = {
+		defensiveness = 0.20
+		war_exhaustion = -0.03
+	}
+	diplomatic_demeanor = {
+		discipline = 0.05
+	}
+	the_ark_of_the_covenant = {
+		missionaries = 1
+	}
+	solomonid_claim = {
+		prestige = 1
+	}
+	eth_reformed_armies = {
+		army_tradition = 0.5
+	}
+}
+
+TAU_ideas = {
+	start = {
+		army_tradition = 0.5
+		core_creation = -0.15
+	}
+	
+	bonus = {
+		land_forcelimit_modifier = 0.2
+	}
+	
+	trigger = {
+		OR = {
+			tag = TAU
+			tag = BPR
+		}
+	}
+	free = yes
+	
+	mandala_system = {
+		global_manpower_modifier = 0.25
+	}
+	tau_elephant_battles = {
+		#cavalry_power = 0.20
+		shock_damage_received = -0.15
+	}
+	nat_worship = {
+		global_tax_modifier = 0.3
+	}
+	the_hluttaw = {
+		global_unrest = -2
+		development_cost = -0.05
+	}
+	chakravartin = {
+		discipline = 0.025
+		global_regiment_cost = -0.1
+	}
+	tau_organized_campaigns = {
+		land_attrition = -0.15
+		morale_damage_received = -0.2
+	}
+	bayingyi = {
+		yearly_army_professionalism = 0.003
+		general_cost = -0.1
+	}
+}
+
+NPL_ideas = {
+	start = {
+		land_forcelimit_modifier = 0.25
+		manpower_recovery_speed = 0.1		
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = NPL
+	}
+	free = yes        #will be added at load.
+	
+	divya_upadesh = {
+		diplomatic_reputation = 1
+		development_cost = -0.05
+	}
+	land_of_peaks = {
+		defensiveness = 0.15
+	}
+	valleys_united = {
+		global_manpower_modifier = 0.15
+	}
+	rajput_refugees = {
+		army_tradition = 0.5
+	}    
+	royal_kumari = {
+		land_morale = 0.10
+	}
+	gurkha_recruits = {
+		infantry_power = 0.1
+	}
+	envelopment_and_blockade = {
+		leader_siege = 1
+	}
+}
+
+FEO_ideas = {
+	start = {
+		global_trade_power = 0.15
+		infantry_power = 0.1
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = FEO
+	}
+	free = yes		#will be added at load.
+
+	principate_guard = {
+		merc_maintenance_modifier = -0.5
+	}
+	komnin_paleolog_gavras = {
+		heir_chance = 0.5
+		cavalry_power = 0.2		
+	}
+	aristocracy_in_moskovia = {
+		diplomatic_reputation = 1
+		development_cost = -0.1
+	}
+	avlita_port = {
+		trade_efficiency = 0.1
+	}
+	mangup_kalamita = {
+		defensiveness = 0.25
+	}
+	turms = {
+		global_tax_modifier = 0.1
+	}
+	cave_monasteries = {
+		tolerance_own = 1
+	}
+}
+
+BOS_ideas = {
+	start = {	
+		religious_unity = 0.25
+		tolerance_heretic = 4	
+	}
+	
+	bonus = {
+		core_creation = -0.15
+	}
+	
+	trigger = {
+		tag = BOS
+	}
+	free = yes
+	
+	heretic_teachings = {
+		technology_cost = -0.05
+	}
+	per_aspera_ad_astra = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	empower_bosnian_nobility = {
+		global_manpower_modifier = 0.1
+	}
+	italian_connections = {
+		diplomatic_upkeep = 1
+	}
+	land_of_princes = {
+		#vassal_forcelimit_bonus = 1
+		vassal_income = 0.25
+	}
+	flexible_diplomacy = {
+		diplomats = 1
+	}
+	over_hills_through_woods = {
+		hostile_attrition = 1
+		defensiveness = 0.15
+	}
+}
+
+fulani_jihad_ideas = {
+	start = {
+		recover_army_morale_speed = 0.15
+		global_manpower_modifier = 0.2
+	}
+	
+	bonus = {
+		army_tradition_from_battle = 1
+	}
+	
+	trigger = {
+		OR = {
+			TAG = SOK
+			has_country_flag = fulani_jihad_state
+		}
+	}
+	
+	free = yes		#will be added at load.
+	
+	wandering_scholars = {
+		global_trade_power = 0.2
+		infantry_power = 0.1
+	}
+	
+	unrighteous_kings = { 
+		land_forcelimit_modifier = 0.15
+	}
+	
+	fulani_jihads = {
+		manpower_recovery_speed = 0.15
+	}
+	
+	imams_and_emirs = { 
+		land_morale = 0.2
+	}
+	
+	islamic_scholarship = {
+		gold_depletion_chance_modifier = -0.15
+		culture_conversion_cost = -0.2
+	}
+	
+	community_of_the_faithful = {
+		inflation_reduction = 0.1
+		build_cost = -0.15
+	}
+
+	caliph_in_africa = {
+		global_prosperity_growth = 0.1
+		global_autonomy = -0.05
+	}
+	
+}
+
+RMN_ideas = {
+	start = {
+		discipline = 0.05
+		tolerance_own = 2
+	}
+
+	bonus = {
+		infantry_power = 0.1
+	}
+
+	trigger = {
+		tag = RMN
+	}
+
+	free = yes # will be added at load
+
+	flexible_recruiting = {
+		manpower_recovery_speed = 0.2
+	}
+	skilled_commanders = {
+		leader_land_manuever = 1
+	}
+	scorch_the_land_and_poison_the_wells = {
+		hostile_attrition = 1
+	}
+	latin_island = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	rom_peasant_soldiers = {
+		infantry_cost = -0.1
+		global_manpower_modifier = 0.1
+	}
+	phanariote_traders = {
+		global_trade_power = 0.15
+	}
+	phanariote_taxes = {
+		global_trade_goods_size_modifier = 0.2
+	}
+}
+
+hausa_ideas = {
+	start = {
+		core_creation = -0.15
+		land_morale = 0.1
+	}
+	
+	bonus = {
+		development_cost = -0.1
+	}
+	
+	trigger = {
+		OR = {
+			TAG = KTS
+			TAG = KAN
+			TAG = ZZZ
+			TAG = HAU
+		}
+	}
+	
+	free = yes		#will be added at load.
+	
+	heirs_of_bayajida = {
+		years_of_nationalism = -5
+	}
+	
+	regnal_chronicles = { 
+		prestige = 1
+	}
+	
+	sarakunan_babba = {
+		production_efficiency = 0.1
+	}
+	
+	sarakunan_kasuwa = {
+		caravan_power = 0.2
+	}
+	
+	sarkin_yaki = {
+		shock_damage_received = -0.1
+	}
+
+	sarkin_bayi = {
+		build_cost = -0.1
+	}
+	
+	borno_refugees = { 
+		global_institution_spread = 0.1
+	}
+	
+}
+
+LXA_ideas = {
+	start = {
+		tolerance_own = 2
+		cav_to_inf_ratio = 0.2
+	}
+	
+	bonus = {
+		land_forcelimit_modifier = 0.2
+	}
+	
+	trigger = {
+		tag = LXA
+	}
+	free = yes
+	
+	lao_ethnic_diversity = {
+		num_accepted_cultures = 2
+	}	
+	lxa_elephant_cavalry = {
+		cavalry_power = 0.15
+	}	
+	court_history_of_lang_xang = {
+		ae_impact = -0.1
+		improve_relation_modifier = 0.15		
+	}
+	lxa_white_elephant = {
+		global_unrest = -2
+	}
+	flowering_of_culture = {
+		stability_cost_modifier = -0.15
+	}
+	merchants_of_vientiane = {
+		defensiveness = 0.15
+	}
+	renaissance_of_lan_xang = {
+		discipline = 0.05
+	}
+}
+
+BUK_ideas = {
+	start = {
+		cavalry_power = 0.20
+		development_cost = -0.1
+	}
+	bonus = {
+		build_cost = -0.15
+	}
+	trigger = {
+		tag = BUK
+	}
+	free = yes
+	
+	buk_jochid_patrimony = {
+		core_creation = -0.2
+		legitimacy = 0.5
+		devotion = 0.5
+		republican_tradition = 0.15
+		meritocracy = 0.5
+		horde_unity = 0.5
+	}
+	buk_naqshbandi_patronage = {
+		monthly_piety_accelerator = 0.001
+		global_institution_spread = 0.15
+	}
+	buk_mahalla_schools = {
+		technology_cost = -0.05
+	}
+	buk_the_jews_of_bukhara = {
+		tolerance_of_heathens_capacity = 1
+		dhimmi_loyalty_modifier = 0.05
+	}
+	buk_the_ark = {
+		fort_maintenance_modifier = -0.25
+		global_trade_goods_size_modifier = 0.1
+	}
+	buk_the_tower_of_death = {
+		global_unrest = -2
+	}
+	buk_sahih_al-bukhari = {
+		tolerance_own = 1
+		global_heretic_missionary_strength = 0.02
+	}
+}
+
+ASK_ideas = {
+	start = {
+		heir_chance = 0.5
+		war_exhaustion = -0.02
+	}
+	
+	bonus = {
+		army_tradition = 0.5
+	}
+
+	trigger = {
+		tag = ASK
+	}
+	free = yes
+	
+	ask_head_of_the_genji = {
+		prestige_from_land = 1
+	}
+	
+	ask_defender_of_the_imperial_court = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+
+	higashiyama_culture = {
+		prestige = 1
+	}
+	
+	tosen_bugyo = {
+		global_own_trade_power = 0.25
+	}
+	
+	ask_bugyoshu_and_hokushu = {
+		advisor_cost = -0.15
+	}
+	
+	bakufu_chokkatsuchi = {
+		global_tax_modifier = 0.15
+	}
+	
+	ask_reform_shogun_shugo_system = {
+		#vassal_forcelimit_bonus = 1
+		vassal_income = 0.25
+	}
+}
+
+RZW_ideas = {
+	start = {  
+		land_morale = 0.1
+		shock_damage_received = -0.1
+	}
+  
+	bonus = {
+		infantry_cost = -0.1
+	}
+  
+	trigger = {
+		OR = {
+			tag = RZI
+			tag = RZW
+		}
+	}
+	free = yes
+  
+	rzw_legacy_of_zimbabwe = {
+		build_cost = -0.1
+	}
+	rzw_strict_gold_regulations = {
+		inflation_reduction = 0.2
+	}
+	rzw_empowering_the_rozwi = {
+		infantry_power = 0.15
+	}
+	rzw_hierarchical_tax_organization = {
+		global_tax_modifier = 0.25
+	}
+	rzw_discipline_and_traning = {
+		discipline = 0.05
+	}
+	rzw_mwari_cult = {
+		global_unrest = -3
+	}
+	rzw_vashambadzi = {
+		trade_efficiency = 0.2
+	}
+}
+
+CEB_ideas = {
+	start = {
+		land_morale = 0.1
+		galley_power = 0.2
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = CEB
+	}
+	
+	free = yes
+	
+	ceb_lumayas_ambition = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	ceb_chola_legacy = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+		global_colonial_growth = 30
+	}
+	ceb_protect_against_the_magalos = {
+		navy_tradition = 1
+		colonists = 1
+	}
+	ceb_pacify_the_islands = {
+		global_regiment_cost = -0.20
+	}
+	ceb_place_for_trading = {
+		trade_efficiency = 0.15
+	}
+	ceb_befriend_the_europeans = {
+		global_institution_spread = 1
+	}
+	ceb_expansion_of_the_capital = {
+		development_cost = -0.15
+	}
+}
+
+RJP_ideas = {
+	start = {
+		tolerance_own = 2
+		land_morale = 0.1
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = MER
+	}
+	free = yes
+	
+	rjp_imperial_legacy = {
+		core_creation = -0.15
+	}
+	rjp_land_of_petty_princes = {
+		global_manpower_modifier = 0.15
+	}
+	marwari_horses = {
+		cavalry_power = 0.15
+		movement_speed = 0.1
+	}
+	rjp_purbia_legacy = {
+		fire_damage = 0.1
+	}
+	rjp_protectors_of_the_dharma = {
+		free_mil_policy = 1
+		global_trade_goods_size = 0.2
+	}
+	rjp_expanded_artillery_arm = {
+		artillery_cost = -0.15
+	}
+	rjp_monumental_architecture = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+}
+
+MER_ideas = {
+	start = {	
+		infantry_power = 0.1
+		infantry_cost = -0.2
+	}
+	bonus = {
+		war_exhaustion = -0.03		
+	}
+	trigger = {
+		tag = RJP
+	}
+	free = yes
+	
+	mer_rajput_heartland = {
+		army_tradition_decay = -0.01
+	}
+	mer_victory_tower = {
+		prestige = 1
+	}
+	mer_kumbhalgarh = {
+		defensiveness = 0.15
+	}
+	mer_city_of_lakes = {
+		development_cost = -0.1
+	}
+	mer_recall_purbias = {
+		global_manpower_modifier = 0.15
+	}
+	mer_firearm_drilling = {
+		fire_damage = 0.1
+	}
+	mer_reorganized_rajput_regiments = {
+		discipline = 0.05
+	}
+}
+
+MYS_ideas = {
+	start = {
+		land_morale = 0.1
+		leader_cost = -0.10
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = MYS
+	}
+	free = yes #will be added at load.
+	
+	mys_unification_of_mysore = {
+		core_creation = -0.1
+	}
+	mys_patronize_kannada_literature = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	mys_religious_tolerance = {
+		tolerance_heathen = 2
+		all_estate_loyalty_equilibrium = 0.1
+	}
+	mys_reform_silk_industry = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	mys_rockets = {
+		fire_damage = 0.1
+	}
+	mys_reform_mysorean_army = {
+		free_mil_policy = 1
+	}
+	mys_dynamic_diplomacy = {
+		diplomatic_reputation = 1
+		heavy_ship_power = 0.2
+	}
+}
+
+TUN_ideas = {
+	start = {
+		core_creation = -0.2
+		galley_power = 0.2		
+	}
+	bonus = {
+		naval_forcelimit_modifier = 0.25
+	}
+	trigger = {
+		tag = TUN
+	}
+	free = yes
+	tun_catalan_guard = {
+		mercenary_discipline = 0.05
+		infantry_power = 0.05
+	}
+	dual_diplomacy = {
+		diplomatic_upkeep = 1
+	}
+	corsairs = {
+		navy_tradition = 1
+		privateer_efficiency = 0.10
+	}
+	tun_attract_foreign_pirates = {
+		global_sailors_modifier = 0.25
+	}
+	tun_board_of_captains = {
+		leader_naval_fire = 1
+	}
+	tun_export_monopolies = {
+		global_own_trade_power = 0.2
+		trade_efficiency = 0.05
+	}
+	tun_caliphate = {
+		tolerance_own = 1
+		monthly_piety = 0.001
+	}
+}
+
+ADU_ideas = {
+	start = {
+		land_morale = 0.15 
+		global_ship_trade_power = 0.25 
+	}
+
+	bonus = {
+		global_trade_goods_size_modifier = 0.1
+	}
+    
+	trigger = {
+		tag = ADU
+	}
+	free = yes        #will be added at load.
+    
+	adu_jund_settlements = {
+		global_manpower_modifier = 0.20
+		core_creation = -0.15
+	}
+	adu_taifa_adminstration_pinguin_mod = {
+		morale_damage_received = -0.25
+		is_tercio_modifier = yes
+    }
+	adu_ahl_uhl_dhimma = {
+		heavy_ship_power = 0.1
+		naval_forcelimit_modifier = 0.25
+    }
+	adu_legacy_of_ibn_arabi = {
+		idea_cost = -0.1
+		tolerance_heathen = 3
+	}
+	adu_stand_against_the_reconquista = {
+		fire_damage_received = -0.15
+	}
+	adu_expeditionary_sentiment = {
+		colonists = 1
+		effect = { remove_temporary_colonist = yes }
+	}
+	adu_al_awasim = {
+		defensiveness = 0.1
+		rival_border_fort_maintenance = -0.25
+	}
+}
+
+LAE_ideas = {
+	start = {
+        discipline = 0.05
+        global_heretic_missionary_strength = 0.03
+	}
+	
+	bonus = {
+		missionaries = 1
+	}
+	
+	trigger = {
+		tag = LAE
+	}
+	free = yes
+    
+    lae_emperor_constantinople = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+        #vassal_forcelimit_bonus = 1
+    }
+    lae_latin_patriarch = {
+        papal_influence = 2
+        curia_powers_cost = -0.1
+    }
+    lae_byzantine_bureaucracy = {
+        advisor_cost = -0.1
+        stability_cost_modifier = -0.1
+    }
+    lae_guilds_pera = {
+        global_trade_power = 0.1
+        galley_power = 0.1
+    }
+    epi_latin_knights = {
+        #cavalry_power = 0.15 same as Epirus
+    }
+    lae_partitio_graeci = {
+        warscore_cost_vs_other_religion = -0.1
+        unjustified_demands = -0.25
+    }
+    lae_frankokratia = {
+        diplomatic_reputation = 1
+        manpower_in_true_faith_provinces = 0.15
+    }
+}
+
+MAJ_ideas = {
+	start = {
+		ae_impact = -0.15
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	
+	bonus = {
+		diplomatic_annexation_cost = -0.15
+	}
+	
+	free = yes		#will be added at load.
+	
+	trigger = {
+		tag = MAJ
+	}
+	maj_nusantara_tributaries = {
+		#vassal_forcelimit_bonus = 1
+		reduced_liberty_desire = 10
+	}
+	maj_restore_candi = {
+		global_missionary_strength = 0.02
+	}
+	maj_maritime_silk_road = {
+		trade_efficiency = 0.1
+	}
+	maj_nusa_tenggara = {
+		colonists = 1
+		effect = { remove_temporary_colonist = yes }
+	}
+	maj_gajah_madas_oath = {
+		land_morale = 0.1
+	}
+	maj_majapahit_armada = {
+		heavy_ship_power = 0.1
+		navy_tradition = 1
+	}
+	maj_reformed_bhattara_saptaprabhu = {
+		advisor_cost = -0.15
+	}
+}
+
+BAN_ideas = { 
+	start = {
+		global_manpower_modifier = 0.2
+		fire_damage_received = -0.15
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		tag = BAN
+	}
+	free = yes
+	ban_struck_down_by_diamonds = {
+		tolerance_own = 2
+		core_creation = -0.20
+	}
+	ban_surrounded_by_stars = {
+		global_trade_goods_size_modifier = 0.2
+		monthly_piety_accelerator = 0.002
+	}
+	ban_from_east_to_west = {
+		trade_efficiency = 0.15
+	}
+	ban_rebuttal = {
+		fort_maintenance_modifier = -0.33
+	}
+	ban_fertile_lands = {
+		land_attrition = -0.15
+	}
+	ban_by_the_river = {
+		development_cost = -0.1
+	}
+	ban_cultural_richness = {
+		num_accepted_cultures = 3
+		tolerance_heathen = 3
+	}
+}
+
+tongan_ideas = { #Credit to James Beaumont
+	start = {
+		liberty_desire_from_subject_development = -0.25
+		diplomatic_reputation = 2
+	}
+
+	bonus = {
+		diplomatic_upkeep = 2
+	}
+	
+	trigger = { 
+		tag = TOG
+	}
+	free = yes		#will be added at load.
+	
+	tonga_tangaloa = {
+		prestige = 1
+	}
+	tonga_pulotu = {
+		vassal_income = 0.30
+		#vassal_forcelimit_bonus = 0.30
+	}
+	tonga_maui = {
+		development_cost = -0.15
+	}
+	tonga_polynesian = {
+		culture_conversion_cost = -0.1
+		core_creation = -0.1
+	}
+	tonga_tongatapu = {
+		tolerance_own = 2
+		build_cost = -0.1
+	}
+	tonga_craftsman = {
+		naval_maintenance_modifier = -0.2
+	}
+	tonga_oceanic_empire = {
+		may_explore = yes
+		global_colonial_growth = 15
+	}
+}
+
+AKS_ideas = {
+	start = {
+		governing_capacity_modifier = 0.15
+		discipline = 0.05
+	}
+	
+	bonus = {
+		global_manpower_modifier = 0.25
+	}
+	
+	trigger = {
+		tag = AKS
+	}
+	free = yes
+	
+	aks_stellae_builders = {
+		prestige = 1
+	}
+	
+	aks_legacy_of_king_kaleb = {
+		ae_impact = -0.15
+		infantry_power = 0.2
+	}
+	
+	aks_persian_revenge = {
+		warscore_cost_vs_other_religion = -0.15
+	}
+	
+	aks_christianity_stronghold = {
+		tolerance_own = 2
+	}
+	
+	aks_mediterranean_contacts = {
+		technology_cost = -0.05
+		development_cost = -0.1
+	}
+	
+	aks_trade_hub = {
+		trade_efficiency = 0.15
+	}
+	
+	aks_coin_minting = {
+		inflation_reduction = 0.1
+	}
+}
+
+UKR_ideas = {
+	start = {
+		manpower_recovery_speed = 0.2
+		morale_damage_received = -0.1
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+ 
+	trigger = {
+		tag = UKR
+	}
+	free = yes
+ 
+	mother_of_russian_cities = { #Mother of Russian States
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+		prestige = 1
+	}
+	international_influences = {
+		culture_conversion_cost = -0.2
+		cavalry_cost = -0.15
+	}
+	zaporizhian_cossacs = {
+		cavalry_power = 0.25
+		cossacks_privilege_slots = 1
+	}
+	east_and_west = {
+		global_trade_power = 0.1
+	}
+	legacy_of_ancient_rus = {
+		stability_cost_modifier = -0.1
+		development_cost = -0.1
+	}
+	reuniting_rus = {
+		core_creation = -0.1
+		years_of_nationalism = -5
+	}
+	birth_of_russian_orthodoxy = {
+		tolerance_own = 2
+		yearly_patriarch_authority = 0.005
+	}
+}
+
+#1.36
+#(Great) Armenia
+ARM1_ideas = {
+	start = {
+		war_exhaustion = -0.05
+		recover_army_morale_speed = 0.10
+	}
+
+	bonus = {
+		hostile_attrition = 1
+	}
+	
+	trigger = {
+		OR = {
+			tag = ARM
+			tag = MLK
+		}
+		has_country_flag = arm_great_armenian_ideas
+	}
+	free = yes		#will be added at load.
+	
+	apostolic_church1 = {
+		global_missionary_strength = 0.02
+		prestige_per_development_from_conversion = 0.25
+	}
+	land_reclamation1 = {
+		development_cost = -0.15
+	}
+	border_nation = {
+		diplomatic_reputation = 1
+	}
+	melikdom_organization1 = {
+		global_tax_modifier = 0.2
+	}
+	sygnakhs = {
+		global_regiment_cost = -0.1
+	}
+	nakharar_titles1 = {
+		army_tradition = 1
+	}
+	end_of_armenian_diaspora1 = {
+		production_efficiency = 0.1
+		manpower_in_own_culture_provinces = 0.2
+	}
+}
+
+EGY_ideas = {
+	start = {
+		trade_efficiency = 0.1
+		administrative_efficiency = 0.05
+	}
+
+	bonus = {
+		free_policy = 1
+	}
+	
+	trigger = {
+		tag = EGY
+	}
+	free = yes		#will be added at load.
+	
+	egy_centralization_works = {
+		development_cost = -0.1
+	}
+	training_missions_in_egypt = {
+		country_military_power = 1
+	}
+	legacy_of_the_karimis = {
+		burghers_loyalty_modifier = 0.1
+	}
+	nile_production = {
+		production_efficiency = 0.10
+	}
+	westernize_the_military = {
+		max_general_fire = 1
+		fire_damage = 0.1
+	}
+	mediterranean_shipwrights = {
+		sea_repair = yes
+		artillery_power = 0.1
+	}
+	crossroads_between_europe_and_africa = {
+		global_trade_power = 0.1
+	}
+}
+
+FRA_ideas = {
+	start = {
+		diplomatic_reputation = 1
+		global_manpower_modifier = 0.2
+	}
+	
+	bonus = {
+		development_cost = -0.1
+	}	
+
+	trigger = {
+		tag = FRA
+		is_revolutionary = no 
+		is_revolution_target = no 
+	}
+	free = yes		#will be added at load.
+	
+	fra_taille = {
+		global_tax_modifier = 0.1
+		war_taxes_cost_modifier = -0.5
+	}
+	lessons_hundred_years_war = {
+		army_tradition = 0.5
+		land_morale = 0.20
+	}
+	estates_general = {
+		reform_progress_growth = 0.1
+		global_unrest = -1 
+	}
+	native_trading_principles = {
+		native_uprising_chance = -0.5
+		native_assimilation = 0.5
+	}
+	divine_right_to_rule = {
+		core_creation = -0.1
+		max_absolutism = 10
+	}
+	europes_first_standing_army = {
+		discipline = 0.05
+	}
+	vauban_fortifications = {
+		defensiveness = 0.15
+		garrison_damage = 0.5
+	}
+}
+
+SPA_ideas = {
+	start = {
+		land_morale = 0.15
+		artillery_power = 0.1
+	}
+	
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = SPA
+	}
+	free = yes		#will be added at load.
+
+	devout_catholisism = {
+		papal_influence = 2
+		church_power_modifier = 0.25
+		monthly_fervor_increase = 0.5
+	}
+	inter_caetera = {
+		idea_claim_colonies = yes
+		colonists = 1
+		effect = { remove_temporary_colonist = yes }
+	}
+	salamanca_scholars = {
+		global_institution_spread = 0.1
+		reform_progress_growth = 0.1
+	}
+	spanish_armada = {
+		heavy_ship_power = 0.1
+		naval_forcelimit_modifier = 0.25
+	}
+	spa_casa_de_contracion = {
+		envoy_travel_time = -0.33
+		global_tariffs = 0.15
+	}
+	siglo_de_oro = {
+		prestige = 1
+		morale_damage_received = -0.1
+	}
+	spa_cortes = { 
+		possible_dip_policy = 1
+		loyalty_change_on_revoked = 0.05
+	}
+}
+
+AYB_ideas = {
+	start = {
+		shock_damage_received = -0.1
+		global_tax_modifier = 0.2
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		tag = HSN
+		has_country_flag = hsn_ayyubid_ideas
+	}
+	free = yes
+
+	hsn2_state_economics = {
+		global_trade_goods_size_modifier = 0.15
+		cavalry_cost = -0.1
+	}
+	hsn2_ayyubid_heritage = {
+		global_manpower_modifier = 0.25
+	}
+	hsn2_righteousness_of_the_faith = {
+		land_morale = 0.1
+	}
+	hsn2_elite_warriors = {
+		cavalry_power = 0.1
+		cav_to_inf_ratio = 0.25
+	}
+	hsn2_rise_of_the_eagle = {
+		core_creation = -0.25
+	}
+	hsn2_strenghten_central_authority = {
+		stability_cost_modifier = -0.1
+	}
+	hsn2_citadels_and_fortesses = {
+		defensiveness = 0.2
+	}
+}
+
+HSN_ideas = {
+	start = {
+		shock_damage_received = -0.1
+		global_tax_modifier = 0.1
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		tag = HSN
+	}
+	free = yes
+	
+	hsn_state_economics = {
+		global_trade_goods_size_modifier = 0.1
+		cavalry_cost = -0.1
+	}
+	hsn_ayyubid_heritage = {
+		global_manpower_modifier = 0.15
+	}
+	hsn_righteousness_of_the_faith = {
+		land_morale = 0.1
+	}
+	hsn_elite_warriors = {
+		cavalry_power = 0.1
+	}
+	hsn_rise_of_the_eagle_idea = {
+		core_creation = -0.15
+	}
+	hsn_strenghten_central_authority = {
+		stability_cost_modifier = -0.1
+	}
+	hsn_citadels_and_fortesses = {
+		defensiveness = 0.2
+	}
+}
+
+PAP_ideas = {
+	start = {
+		diplomatic_reputation = 1
+		religious_unity = 0.25
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+	
+	trigger = {
+		tag = PAP
+	}
+	free = yes		#will be added at load.
+	
+	holy_father = {
+		ae_impact = -0.15
+	}
+
+	ecclesiastical_primacy = {
+		tolerance_own = 2
+	}
+	papal_investiture_and_tithes = {
+		global_tax_modifier = 0.2
+		build_cost = -0.1
+	}
+	glory_of_rome = {
+		prestige_decay = -0.01
+	}
+	donation_of_constantine = {
+		fabricate_claims_cost = -0.25
+		land_morale = 0.05
+	}
+	centralize_the_states = {
+		production_efficiency = 0.1
+	}
+	the_vatican_museums = {
+		free_dip_policy = 1
+	}
+	
+}

@@ -1,0 +1,82 @@
+#Country Name: Please see filename.
+
+graphical_culture = southamericagfx
+
+color = { 93 71 193 }
+revolutionary_colors = { 5 0 5 }
+
+historical_idea_groups = {
+	economic_ideas
+	defensive_ideas
+	trade_ideas
+	religious_ideas
+	offensive_ideas
+	maritime_ideas
+	spy_ideas
+	quantity_ideas
+}
+
+historical_units = {
+	south_american_spearmen
+	south_american_horsemen
+	south_american_warfare
+	inca_mountain_warfare
+	incan_slingshots
+	incan_axemen
+	south_american_gunpowder_warfare
+	south_american_reformed_gunpowder_warfare
+	south_american_arquebusier
+	westernized_incan
+	reformed_westernized_incan
+	incan_guerilla_warfare
+}
+
+leader_names = {
+	Abajino
+	Araucanua
+	Choll-Choll 
+	Lonko
+	Picunche
+	Promaucae
+	Toqui
+	Nguluche
+	Huilliche
+	Lafquenche
+}
+
+monarch_names = {
+	"Ancamilla #0" = 10 
+	"Nampai #0" = 10
+	"Pichiuun #0" = 10
+	"Couoepun #0" = 10
+	"Nahueltripai #0" = 10
+	"Millarapue #0" = 10
+	"Millalelmo #0" = 10
+	"Lautaro #0" = 30
+	"Paillamachu #0" = 30
+	"Huenecura #0" = 30
+	"Aillavilu #0" = 30
+	"Catrileo #0" = 10
+	"uanco #0" = 10
+	"Melun #0" = 10
+	"Caupolicun #0" = 35
+	"Illanguliun #0" = 10
+	"Colipu #0" = 10
+	"Pinolevi #0" = 10
+	"Purrun #0" = 10
+	"Mauil #0" = 10
+	"Quilapun #0" = 10
+	"Pelantaro #0" = 10
+	
+	"Suyai #0" = -1
+	"Yaima #0" = -1
+	"Ailun #0" = -1
+}
+
+
+
+
+
+ship_names = {
+	Purun Biobuo  Curalaba  Loncoche Tucapel Marihueuu Mataquito Chonos Poya Caupolicun
+} 

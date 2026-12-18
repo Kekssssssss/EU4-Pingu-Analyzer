@@ -1,0 +1,2003 @@
+colonial_venture = {
+	global_colonial_growth = 55
+	colonists = 1
+}
+
+colonist_venture = {
+	range = 5
+	may_explore = yes
+}
+
+deving_replacement = {
+	development_cost = -0.1
+}
+
+more_condottieri = {
+	possible_condottieri = 0.5
+}
+
+even_more_condottieri = {
+	possible_condottieri = 0.5
+}
+
+maghreb_mod_1 = {
+	global_heretic_missionary_strength = 0.05
+	missionary_maintenance_cost = -0.5
+	missionaries = 1
+	development_cost = -0.075
+}
+maghreb_mod_2 = {
+	land_morale = 0.15
+}
+maghreb_mod_3 = {
+	galley_power = 0.25
+}
+maghreb_mod_4 = {
+	colonists = 1
+	global_colonial_growth = 20
+}
+maghreb_mod_5 = {
+	global_autonomy = -0.1
+}
+maghreb_mod_6 = {
+	liberty_desire_from_subject_development = -0.2
+	global_trade_goods_size_modifier = 0.1
+}
+maghreb_mod_7 = {
+	local_manpower_modifier = 0.5
+	regiment_recruit_speed = -0.5
+	supply_limit_modifier = 1
+}
+maghreb_mod_8 = {
+	development_cost = -0.1
+}
+maghreb_mod_9 = {
+	global_trade_goods_size_modifier = 0.1
+}
+estate_burghers_hydraulic_rights_mountain = {
+	local_development_cost = -0.3
+}
+estate_burghers_hydraulic_rights_arctic = {
+	local_development_cost = -0.5
+}
+delay_navigator = {}
+delay_grand_captain = {}
+delay_army_organiser = {}
+delay_commandant = {}
+delay_quartermaster = {}
+delay_recruitmaster = {}
+delay_fortification_expert = {}
+delay_inquisitor = {}
+delay_philosopher = {}
+delay_natural_scientist = {}
+delay_army_reformer = {}
+delay_naval_reformer = {}
+delay_artist = {}
+delay_treasurer = {}
+delay_theologian = {}
+delay_statesman = {}
+delay_colonial_governor = {}
+
+spymaster = {}
+diplomat = {}
+trader = {}
+master_of_mint = {}
+navigator = {}
+grand_captain = {}
+army_organiser = {}
+commandant = {}
+quartermaster = {}
+recruitmaster = {}
+fortification_expert = {}
+inquisitor = {}
+philosopher = {}
+natural_scientist = {}
+army_reformer = {}
+naval_reformer = {}
+artist = {}
+treasurer = {}
+theologian = {}
+statesman = {}
+colonial_governor = {}
+
+modded_piety_bav = {
+	land_morale = 0.1
+	global_tax_modifier = 0.2
+}
+
+maghrebs_prospers = {
+	local_development_cost = -0.1
+	local_manpower_modifier = 0.2
+}
+
+independence_warrior = {
+	defensiveness = 0.33
+	siege_ability = 0.33
+	ae_impact = -0.1
+	global_tax_income = 24
+}
+
+independence_warrior_2 = {
+	ae_impact = -0.1
+	core_creation = -0.2
+	improve_relation_modifier = 0.2
+	administrative_efficiency = 0.05
+}
+
+independence_warrior_3 = {
+	local_tax_modifier = 0.05
+}
+
+eth_mod_1 = {
+	global_missionary_strength = 0.03
+	missionaries = 1
+}
+
+tau_mod_recov = {
+	reinforce_speed = 0.10
+}
+
+liberated_ulm = {
+	local_development_cost = -0.3
+}
+
+mysore_mod_1 = {
+	trade_efficiency = 0.15
+}
+
+mysore_mod_2 = {
+	build_cost = -0.1
+	global_ship_recruit_speed = -0.33
+}
+
+mysore_mod_3 = {
+	development_cost = -0.1
+}
+
+mysore_mod_4 = {
+	culture_conversion_cost = -0.25
+	female_advisor_chance = 0.5
+	advisor_pool = 2
+}
+
+kak_mod_1 = {
+	shock_damage_received = -0.2
+	manpower_recovery_speed = 0.2
+	morale_damage = 0.1
+}
+
+kak_people = {
+	local_development_cost = -0.4
+	local_manpower_modifier = 1
+}
+
+kak_mod_2 = {
+	trade_goods_size = 3
+}
+
+kak_mod_3 = {
+	local_hostile_movement_speed = 0.5
+	local_garrison_damage = 0.5
+	defensiveness = 0.33
+}
+kak_mod_4 = {
+	manpower_recovery_speed = 0.1
+	trade_efficiency = 0.1
+}
+
+kak_mod_5 = {
+	local_garrison_size = 0.4
+	local_defensiveness = 0.4
+}
+
+kak_mod_6 = {
+	land_forcelimit = 5
+	global_manpower = 5
+}
+
+kak_mod_deity_1 = {
+	monarch_lifespan = 0.3
+}
+
+kak_mod_deity_2 = {
+	leader_land_fire = 1
+}
+
+kak_mod_deity_3 = {
+	build_cost = -0.1
+}
+
+kak_mod_deity_4 = {
+	naval_morale = 0.2
+}
+
+kak_mod_deity_5 = {
+	enforce_religion_cost = -5
+}
+
+kak_mod_deity_6 = {
+	global_tax_modifier = 0.2
+}
+
+Ehrenmann = {
+	global_tax_income = 24
+}
+
+pe3_maghreb_conversion = {
+	global_missionary_strength = 0.03
+	missionaries = 2
+}
+
+pe3_tunis_conquest_of_rome = {
+	land_morale = 0.1
+	morale_damage = 0.15
+}
+
+pe3_tunis_conquest_of_toskana = {
+	development_cost = -0.1
+}
+
+conversion_zeal_norse = {
+	global_missionary_strength = 0.1
+	missionaries = 1
+}
+
+norse_festival_trigger_modifier = {
+	global_tax_modifier = 0.01
+}
+
+odin_modifier = {
+	colonists = 1
+	global_colonial_growth = 40
+	native_uprising_chance = -0.5
+}
+
+tor_modifier = {
+	global_unrest = -2
+	ae_impact = -0.15
+	improve_relation_modifier = 0.2
+}
+
+tyr_modifier = {
+	shock_damage = 0.1
+	morale_damage_received = -0.05
+	land_forcelimit_modifier = 0.15
+}
+
+snotra_modifier = {
+	trade_efficiency = 0.15
+	global_trade_goods_size_modifier = 0.05
+	build_cost = -0.1
+}
+
+freya_modifier = {
+	war_exhaustion = -0.2
+	manpower_recovery_speed = 0.1
+	global_missionary_strength = 0.02
+}
+
+freya_modifier_2 = {
+	monarch_lifespan = 0.33
+}
+
+njord_modifier = {
+	hull_size_modifier = 0.1
+	naval_forcelimit_modifier = 0.1
+	movement_speed_in_fleet_modifier = 1
+}
+
+Ire_navy_construction = {
+    global_ship_recruit_speed = -0.15
+    global_ship_repair = 0.1
+}
+
+Ire_navy_establishment = {
+    navy_tradition = 2
+    naval_maintenance_modifier = -0.15
+}
+
+Ire_naval_supremacy = {
+    naval_morale = 0.15
+    allowed_marine_fraction = 0.15
+    has_man_of_war = yes
+    allowed_man_of_war_fraction = 0.2
+}
+
+Ire_happy_people = {
+    build_cost = -0.2
+    build_time = -0.25
+    interest = -1
+}
+
+Ire_happy_people_2 = {
+	all_estate_loyalty_equilibrium = 0.15
+	all_power_cost = -0.03
+}
+
+Ire_No_enemys = {
+    #fire_damage = 0.15
+    fire_damage_received = -0.10
+    manpower_recovery_speed = 0.10
+}
+
+Ire_Prestigous_conquest = {
+    add_prestige = 50
+    prestige_decay = -0.03
+    legitimacy = 1
+    republican_tradition = 0.5
+    devotion = 1
+}
+
+modded_irish_1 = {
+	land_forcelimit = 8
+	war_exhaustion = -0.1
+}
+
+ire_legi_rule = {
+	province_warscore_cost = -0.2
+	core_creation = -0.15
+}
+
+irish_whiskey_production = {
+	global_unrest = -2
+	production_efficiency = 0.15
+}
+
+
+pe3_faithful_defender_modifier = {
+	land_morale = 0.05
+	manpower_in_true_faith_provinces = 0.05
+}
+
+pe3_workaround_modifier_1 = {
+	interest = -5
+	land_morale = 0.5
+	naval_morale = 0.5
+	reinforce_speed = 0.25
+	bureaucrats_influence = -0.25
+	mr_guilds_influence = -0.25
+	manpower_recovery_speed = 1.0
+	sailors_recovery_speed = 1.0
+	advisor_cost = -0.5
+	monthly_fervor_increase = 1
+	global_autonomy = -0.05
+	global_institution_spread = 0.50
+	monthly_militarized_society = 0.5
+	monthly_prussian_militarized_society_1 = -0.02
+	monthly_prussian_militarized_society_2 = -0.05
+	monthly_prussian_militarized_society_3 = -0.075
+	yearly_absolutism = 2.0
+	technology_cost = -0.5
+	idea_cost = -0.5
+	imperial_mandate = 0.1
+	great_project_upgrade_cost = -0.5
+	monthly_russian_modernization = 1
+	monthly_authority_power = -0.25
+}
+
+pe3_workaround_modifier_2 = {
+	province_warscore_cost = -0.1
+	core_creation = -0.1
+	manpower_recovery_speed = 0.2
+	global_tax_income = 48
+}
+
+pe3_workaround_modifier_3 = {
+	global_unrest = -4
+	global_autonomy = -0.1
+}
+
+pe3_workaround_modifier_4 = {
+	land_morale = 0.2
+	manpower_recovery_speed = 0.2
+}
+
+pe3_romanian_romania = {
+	defensiveness = 0.2
+	culture_conversion_cost = -0.1
+	infantry_power = 0.1
+	culture_conversion_time = -0.1
+}
+
+#pe3_watered_steppe = {
+#	local_development_cost = -0.1
+#}
+
+#pe3_burning_farms = {
+#	local_development_cost = 0.1
+#}
+
+#pe3_african_mountain = {
+#	local_development_cost = -0.25
+#}
+
+#pe3_african_highland = {
+#	local_development_cost = -0.1
+#}
+
+#pe3_african_hills = {
+#	local_development_cost = -0.15
+#}
+
+#pe3_african_desert = {
+#	local_development_cost = -0.35
+#}
+
+#pe3_african_coastal = {
+#	local_development_cost = -0.30
+#}
+
+#pe3_african_jungle = {
+#	local_development_cost = -0.25
+#}
+
+#pe3_african_savannah = {
+#	local_development_cost = -0.1
+#}
+
+pe3_dev_renaissance = {
+	local_development_cost = -0.2
+}
+pe3_dev_renaissance_capital = {
+	move_capital_cost_modifier = 1
+}
+
+pe3_filipino_conquer_luzon = {
+	all_power_cost = -0.1
+}
+
+was_nuked = {
+	local_colonial_growth = -1000
+}
+
+ATL_mod_1 = {
+	land_morale = 0.1
+	core_creation = -0.1
+} #Tlaxcala
+ATL_mod_2 = {
+	prestige_decay = -0.02
+	development_cost = -0.05
+} #dev cost for capital
+ATL_perma_mod_1 = {
+	naval_maintenance_modifier = -0.1
+	naval_morale = 0.05
+} #Navy
+ATL_mod_3 = {
+	landing_penalty = -1
+	regiment_disembark_speed = 0.2
+} #prepare invasion
+ATL_mod_4 = {
+	production_efficiency = 0.2
+} #production
+ATL_perma_mod_2 = {
+	discipline = 0.05
+} #Mil!
+ATL_perma_mod_3 = {
+	max_absolutism = 10
+} #absolutism
+ATL_perma_mod_4 = {
+	administrative_efficiency = 0.1
+	movement_speed = 0.2
+	artillery_power = 0.10
+} #Won
+ATL_mod_5 = {
+	technology_cost = -0.05
+	innovativeness_gain = 0.25
+}
+plain_estuary_modifier = {
+	province_trade_power_value = 10
+}
+
+kem_perma_mod_1 = {
+	shock_damage_received = -0.1
+} #conquest of egypt
+kem_perma_mod_2 = {
+	land_morale = 0.1
+} #is egypt
+KEM_perma_mod_3 = {
+	ae_impact = -0.15
+	movement_speed = 0.1
+	move_capital_cost_modifier = -0.33
+} #conquered fayyum
+kem_perma_mod_4 = {
+	global_unrest = -1
+	core_creation = -0.1
+} #converted cultures
+kem_perma_mod_5 = {
+	fire_damage = 0.05
+	cavalry_power = 0.2
+} #camalry
+kem_mod_1 = {
+	advisor_cost = -0.15
+	advisor_pool = 1
+} #advisor cost/pool #general
+kem_mod_2 = {
+	build_cost = -0.1
+	development_cost = -0.05
+} #saved mana   #general
+kem_mod_3 = {
+	global_autonomy = -0.1
+} #conquered home are #general
+kem_mod_4 = {
+	mercantilism_cost = -0.2
+	trade_efficiency = 0.15
+} #trade hubs #general
+kem_mod_5 = {
+	global_trade_goods_size_modifier = 0.2
+} #prod eff for cathedrals
+
+amz_perma_mod_5 = {
+	cav_to_inf_ratio = 0.1
+	shock_damage = 0.1
+} #allied horde
+amz_perma_mod_4 = {
+	global_trade_goods_size_modifier = 0.1
+} #like kem_perma_mod_4
+amz_perma_mod_3 = {
+	administrative_efficiency = 0.05
+} #hold caffa
+amz_perma_mod_2 = {
+	cavalry_power = 0.05
+	discipline = 0.025
+} #formed amazon
+amz_perma_mod_1 = {
+	cavalry_power = 0.1
+	cav_to_inf_ratio = 0.10
+} #invaded crimea
+
+vld_perma_mod_1 = {
+    infantry_power = 0.1
+	land_forcelimit_modifier = 0.1
+}
+vld_perma_mod_2 = {
+	global_missionary_strength = 0.02
+	global_unrest = -1
+}
+vld_perma_mod_3 = {
+    naval_forcelimit_modifier = 0.1
+	trade_efficiency = 0.15
+}
+vld_perma_mod_4 = {
+    core_creation = -0.1
+	development_cost_in_primary_culture = -0.05
+}
+vld_perma_mod_5 = {
+    fire_damage_received = -0.1
+}
+
+elu_mod_1 = {
+	global_colonial_growth = 40
+	colony_development_boost = 1                # "Colonize the Woodlands" (colonial expansion)
+}
+
+elu_local_perma_mod_1 = {
+	local_defensiveness = 0.5
+	local_manpower_modifier = 0.5    # "Hill Fortifications" (totemist forts)
+}
+
+elu_local_perma_mod_2 = {
+	allowed_num_of_manufactories = 1
+	allowed_num_of_buildings = 1
+	local_defensiveness = 0.5
+	local_hostile_movement_speed = -0.5
+	local_defender_dice_roll_bonus = 1    # "Uncrossable Pass" (southern fort)
+}
+
+elu_local_perma_mod_3 = {
+	local_defender_dice_roll_bonus = 2
+	local_hostile_movement_speed = -0.5    # "Savannah Trap" (savannah trap)
+}
+
+elu_local_perma_mod_4 = {
+	allowed_num_of_manufactories = 1
+	allowed_num_of_buildings = 1
+	trade_goods_size_modifier = 0.2    # "American Harbors" (coastal defences)
+}
+
+elu_local_perma_mod_5 = {
+	allowed_num_of_manufactories = 1
+	allowed_num_of_buildings = 1
+	local_defensiveness = 0.5
+	local_hostile_movement_speed = -0.5
+	local_defender_dice_roll_bonus = 1    # "Manitu Hill" (northern fort)
+}
+
+elu_perma_mod_1 = {
+	movement_speed = 0.15
+	infantry_power = 0.1          # "Frontier Pushed" (new york colonized)
+}
+
+elu_perma_mod_2 = {
+	land_morale = 0.1          # "United Tribes"
+}
+
+elu_perma_mod_4 = {
+	prestige = 1
+	global_tax_modifier = 0.2          # "Attractive Cities"
+}
+
+kue_mod_1 = {
+	global_colonial_growth = 40
+	colony_development_boost = 1                # "Colonize the Woodlands" (colonial expansion)
+}
+
+kue_local_perma_mod_3 = {
+	local_defender_dice_roll_bonus = 2
+	local_hostile_movement_speed = -0.5    # "Savannah Trap" (savannah trap)
+}
+wuj_perma_mod_1 = {
+	fire_damage = 0.05
+	fire_damage_received = -0.05
+} #conquered china
+
+wuj_perma_mod_2 = {
+    max_absolutism_effect = 0.1
+	harmonization_speed = 0.2
+} #formed Yuanzheng  
+
+wuj_perma_mod_3 = {
+    technology_cost = -0.05
+	innovativeness_gain = 0.2
+	imperial_mandate = 0.1
+} #took beijing or canton
+
+wuj_perma_mod_4 = {
+    advisor_cost = -0.15
+	advisor_pool = 1
+	female_advisor_chance = 0.5
+} #harmonized religions
+
+wuj_perma_mod_5 = {
+    global_manpower_modifier = 0.2
+	global_tax_modifier = 0.25
+} #conquest of Japan/Korea etc
+
+ZQX_perma_mod_1 = {
+	discipline = 0.025
+	infantry_power = 0.05
+}
+
+ZQX_perma_mod_2 = {
+    manpower_recovery_speed = 0.1
+	land_attrition = -0.10
+}
+
+ZQX_perma_mod_3 = {
+	movement_speed = 0.1
+}
+
+ZQX_perma_mod_4 = {
+    siege_ability = 0.1
+	global_unrest = -2
+}
+
+ZQX_perma_mod_5 = {
+    trade_efficiency = 0.1
+}
+
+naval_marines = {
+	fire_damage_received = -0.1
+	is_marine_modifier = yes
+}
+
+new_world_movement = {
+	local_friendly_movement_speed = 0.5
+	local_hostile_movement_speed = 0.5
+}
+
+eor_mod_1 = {
+	colony_development_boost = 1
+}
+eor_perma_mod_1 = {
+	morale_damage_received = -0.1
+	movement_speed = 0.1
+}
+YUK_Jackets = {
+    shock_damage_received = -0.1
+}
+
+YUK_hunting = {
+    infantry_power = 0.075
+    fire_damage = 0.05
+}
+
+weihnachtsmod = {
+	core_creation = -0.1
+	ae_impact = -0.1
+	improve_relation_modifier = 0.15
+	global_tax_income = 24
+}
+heathen_rome_temp ={
+	global_missionary_strength = 0.25
+	missionaries = 4
+	tolerance_heretic = 2
+	tolerance_heathen  = 2
+}
+
+heathen_rome_perma = {
+	global_missionary_strength = 0.04
+	missionaries = 2
+	tolerance_own = 2
+	global_manpower_modifier = 0.2
+	manpower_recovery_speed = 0.10
+	land_morale = 0.1
+	culture_conversion_time = -0.2
+}
+
+new_world_dominator = {
+	land_forcelimit = 10
+	land_maintenance_modifier = -0.20
+	defensiveness = 0.33
+}
+
+#New Nationalization
+customisation_modifier_pinguin_a1 = {
+    global_missionary_strength = 0.02
+}
+
+customisation_modifier_pinguin_b1 = {
+    culture_conversion_time = -0.2
+}
+
+customisation_modifier_pinguin_c1 = {
+    num_accepted_cultures = 2
+}
+
+customisation_modifier_pinguin_d1 = {
+    legitimacy = 0.5
+	devotion = 0.5
+	meritocracy = 0.25
+	republican_tradition = 0.2
+}
+
+
+customisation_modifier_pinguin_a2 = {
+    production_efficiency = 0.1
+}
+
+customisation_modifier_pinguin_b2 = {
+    culture_conversion_cost = -0.15
+}
+
+customisation_modifier_pinguin_c2 = {
+    global_trade_power = 0.15
+}
+
+customisation_modifier_pinguin_d2 = {
+    global_trade_goods_size_modifier = 0.1
+}
+
+
+customisation_modifier_pinguin_a3 = {
+    fire_damage = 0.1
+	shock_damage_received = -0.05
+	cav_to_inf_ratio = 0.1
+}
+
+customisation_modifier_pinguin_b3 = {
+    land_morale = 0.05
+	morale_damage = 0.05
+}
+
+customisation_modifier_pinguin_b3_bonus = {
+    land_morale = 0.05
+	morale_damage = 0.05
+}
+
+customisation_modifier_pinguin_c3 = {
+    drill_decay_modifier = -0.125
+	land_attrition = -0.1
+}
+
+customisation_modifier_pinguin_c3_bonus = {
+    drill_decay_modifier = -0.125
+	land_attrition = -0.1
+}
+
+customisation_modifier_pinguin_d3 = {
+    artillery_power = 0.15
+}
+
+customisation_modifier_pinguin_b4 = {
+    build_cost = -0.1
+}
+
+customisation_modifier_pinguin_c4 = {
+    core_creation = -0.1
+}
+
+
+customisation_modifier_pinguin_b5 = {
+    global_manpower_modifier = 0.1
+}
+
+customisation_modifier_pinguin_c5 = {
+    global_tax_modifier = 0.2
+}
+
+
+customisation_modifier_pinguin_b6 = {
+    infantry_power = 0.05
+}
+
+customisation_modifier_pinguin_b6_bonus = {
+    infantry_power = 0.05
+}
+
+customisation_modifier_pinguin_c6 = {
+    discipline = 0.025
+}
+
+customisation_modifier_pinguin_c6_bonus = {
+    shock_damage = 0.1
+}
+
+
+norse_expansion_mod = {
+	administrative_efficiency = 0.05
+	core_creation = -0.1
+}
+
+#Norse deities blessing
+norse_odin_blessing = { #10 Jahre
+    technology_cost = -0.1
+	innovativeness_gain = 1
+}
+
+norse_thor_blessing = { #10 Jahre
+    core_creation = -0.15
+}
+
+norse_freya_blessing = { #15 Jahre
+    diplomatic_annexation_cost = -0.2
+	diplomatic_reputation = 2
+}
+
+norse_tyr_blessing = { #10 Jahre
+    infantry_fire = 0.2
+}
+
+norse_njord_blessing = { #10 Jahre
+    naval_morale = 0.1
+	global_trade_goods_size = 0.2
+}
+
+norse_snotra_blessing = { #10 Jahre
+    great_project_upgrade_cost = -0.25
+	global_monthly_devastation = -0.1
+	global_prosperity_growth = 0.1
+}
+
+hellenistic_zeus_blessing = { #10 years
+	candidate_random_bonus = 1
+	monthly_reform_progress = 0.2
+}
+
+hellenistic_poseidon_blessing = { #10 years
+	global_ship_trade_power = 0.25
+}
+
+hellenistic_hades_blessing = { #10 years
+	discipline = 0.05
+}
+
+hellenistic_artemis_blessing = { #10 years
+	artillery_fire = 0.2
+}
+
+hellenistic_hera_blessing = { #10 years
+	administrative_efficiency = 0.05
+}
+
+hellenistic_hephaistos_blessing = { #10 years
+	all_power_cost = -0.05
+}
+
+kemetism_ra_blessing = { #20 years
+	movement_speed = 0.10
+}
+
+kemetism_osiris_blessing = { #15 years
+	core_creation = -0.2
+	years_of_nationalism = -5
+}
+
+kemetism_isis_blessing = { #20 years
+	global_missionary_strength = 0.03
+}
+
+kemetism_ptah_blessing = { #10 years
+	land_morale = 0.15
+}
+
+kemetism_bastet_blessing = { #10 years
+	global_trade_goods_size_modifier = 0.2
+}
+
+kemetism_sekhmet_blessing = { #10 years
+	manpower_recovery_speed = 0.25
+}
+
+pingu_adu_mod_1 = {
+	ae_impact = -0.15
+	infantry_power = 0.1
+}
+
+pingu_adu_mod_2 = {
+	manpower_recovery_speed = 0.2
+	core_creation = -0.1
+}
+
+pingu_adu_mod_3 = {
+	province_warscore_cost = -0.1
+	administrative_efficiency = 0.05
+}
+
+conquest_of_air = {
+	infantry_fire = 0.2
+}
+
+tun_conquest_of_kanem = {
+	land_morale = 0.1
+	ae_impact = -0.1
+}
+
+ai_byz_rises = {
+	land_forcelimit = 10
+	global_manpower = 15
+	land_morale = 0.10
+}
+
+boh_spread_word_of_hus = {
+	enforce_religion_cost = -0.33
+	country_diplomatic_power = 1
+	country_admin_power = 1
+}
+
+braindead_byzantium_ffs = {
+	discipline = 0.05
+	land_attrition = -0.33
+	core_creation = -0.1
+	land_forcelimit_modifier = 0.33
+	global_tax_income = 60
+}
+ara_pinguin_hellenistic_influx = {
+	technology_cost = -0.05
+}
+
+ara_converts_hellenism = {
+	global_missionary_strength = 0.1
+	missionaries = 1
+	missionary_maintenance_cost = -0.5
+}
+
+ara_converts_hussite = {
+	global_missionary_strength = 0.03
+	missionaries = 1
+	warscore_cost_vs_other_religion = -0.15
+}
+
+ara_romanization_drive = {
+	culture_conversion_cost = -0.2
+	culture_conversion_time = -0.5
+}
+
+spqr_pinguin = {
+	administrative_efficiency = 0.05
+	num_accepted_cultures = 2
+	tolerance_heathen = 2
+	tolerance_of_heathens_capacity = 2
+	tolerance_heretic = 2
+	tolerance_of_heretics_capacity = 2
+	infantry_power = 0.15
+}
+
+hellenistic_focus_god_titans= {
+	core_creation = -0.15
+	administrative_efficiency = 0.05
+	province_warscore_cost = -0.15
+}
+hellenistic_focus_god_olympians= {
+	reelection_cost = -0.1
+	max_absolutism = 10
+	num_accepted_cultures = 4
+}
+hellenistic_focus_god_heroes= {
+	infantry_power = 0.1
+	artillery_power = 0.1
+	movement_speed = 0.1
+}
+hellenistic_focus_god_rome= {
+	global_missionary_strength = 0.02
+	missionaries = 1
+	manpower_in_true_faith_provinces = 0.1
+}
+
+great_spirit_blessing = {
+	global_unrest = -2
+	global_tax_modifier = -0.1
+}
+spirit_realm_blessing = {
+	tolerance_own = -1
+	manpower_recovery_speed = 0.2
+}
+mana_blessing = {
+	all_power_cost = -0.05
+}
+shroud_blessing = {
+	spy_offence = 0.33
+	artillery_power = 0.1
+}
+chaos_blessing = {
+	discipline = 0.05
+	global_unrest = 1
+}
+cycle_blessing = {
+	reform_progress_growth = -0.1
+	global_trade_goods_size_modifier = 0.15
+}
+
+animism_no_penalty_mod = {
+	no_religion_penalty = yes
+	religion = yes
+}
+
+# Mai 2026
+arab_alliance_persia = {
+	country_diplomatic_power = 1
+	cavalry_power = 0.1
+}
+arab_alliance_eranshahr = {
+	country_diplomatic_power = 1
+	fire_damage = 0.1
+}
+arab_alliance_mamluks = {
+	country_diplomatic_power = 1
+	morale_damage_received = -0.1
+}
+arab_alliance_ayyubids = {
+	country_diplomatic_power = 1
+	shock_damage = 0.1
+}
+arab_alliance_ethiopia = {
+	country_diplomatic_power = 1
+	land_morale = 0.05
+}
+arabian_self_reliance = {
+	advisor_cost = -0.2
+	discipline = 0.025
+}
+persia_alliance_arabia = {
+	state_governing_cost = -0.1
+}
+eranshahr_alliance_arabia = {
+	yearly_government_power = 1
+}
+mamluks_alliance_arabia = {
+	morale_damage = 0.01
+}
+ayyubids_alliance_arabia = {
+	production_efficiency = 0.2
+}
+ethiopia_alliance_arabia = {
+	dip_advisor_cost = -0.15
+}
+
+yue_harmonious_realm = {
+	discipline = 0.05
+	infantry_fire = 0.2
+}
+
+claim_mandate_dummy_mod = {
+	global_tax_modifier = 0.1
+}
+
+yue_rejected_mandate = {
+	stability_cost_modifier = -0.1
+	development_cost = -0.05
+}
+
+yue_harmonization_path = {
+	global_prosperity_growth = 0.1
+}
+
+lost_mandate_of_heaven_modded = {
+	stability_cost_modifier = 0.2
+	global_unrest = 5
+	global_trade_goods_size_modifier = -0.2
+	fire_damage_received = 0.2
+	shock_damage_received = 0.2
+}
+
+feo_mod_horses = {
+	cav_to_inf_ratio = 0.25
+	cavalry_power = 0.1
+		global_regiment_cost = -0.05
+}
+
+won_scenario_war = {
+    build_cost = -0.5
+    development_cost = -0.05
+    land_morale = 0.05
+}
+
+sabathors_intervention_quanti_a = {
+    land_forcelimit_modifier = 0.1
+} #Sabathor's intervention - QuantiA (usw.)
+
+sabathors_intervention_quanti_b = {
+    land_forcelimit_modifier = 0.15
+    global_manpower_modifier = 0.1
+}
+
+sabathors_intervention_quanti_c = {
+    land_forcelimit_modifier = 0.25
+    global_manpower_modifier = 0.15
+}
+
+sabathors_intervention_quanti_d = {
+    land_forcelimit_modifier = 0.33
+    global_manpower_modifier = 0.33
+}
+
+sabathors_intervention_quali_a = {
+    land_morale = 0.1
+}
+
+sabathors_intervention_quali_b = {
+    land_morale = 0.1
+    discipline = 0.05
+}
+
+sabathors_intervention_quali_c = {
+    land_morale = 0.1
+    discipline = 0.05
+    fire_damage = 0.1
+}
+
+sabathors_intervention_quali_d = {
+    cav_to_inf_ratio = 0.5
+    cavalry_cost = -0.2
+}
+
+sabathors_intervention_scaling_a = {
+    development_cost = -0.05
+    build_cost = -0.05
+}
+
+sabathors_intervention_scaling_b = {
+    development_cost = -0.05
+    build_cost = -0.05
+    advisor_cost = -0.1
+}
+
+sabathors_intervention_scaling_c = {
+    development_cost = -0.1
+    build_cost = -0.1
+    advisor_cost = -0.2
+}
+
+sabathors_intervention_scaling_d = {
+    global_own_trade_power = 0.2
+	global_foreign_trade_power = -0.2
+}
+
+respawn_indicator_1 = {
+	local_tax_modifier = 0.01
+}
+
+respawn_indicator_2 = {
+	local_tax_modifier = 0.02
+}
+
+respawn_indicator_3 = {
+	local_tax_modifier = 0.03
+}
+
+respawn_indicator_4 = {
+	local_tax_modifier = 0.04
+}
+
+respawn_blobbing_mod = {
+    province_warscore_cost = -0.2
+    core_creation = -0.2
+}
+
+respawn_quali_mod = {
+    land_morale = 0.2
+}
+
+italian_dev_dummy = {
+	development_cost = -0.1
+}
+
+develop_zulu = {
+	development_cost = -0.1
+}
+
+develop_kongo = {
+	development_cost_in_primary_culture = -0.1
+}
+
+#Country modifier
+son_focus_on_professional_armies = {	#As long as the ruler lives, renewable through decision
+	army_tradition = 0.5
+	discipline = 0.05
+	global_manpower_modifier = -0.1
+	manpower_recovery_speed = -0.1
+}
+
+successful_gambit = {
+	imperial_mandate = 0.08
+}
+
+arabian_integration = {
+	vassal_forcelimit_bonus = 1
+	liberty_desire_from_subject_development = -0.25
+	diplomatic_annexation_cost = -0.25
+}
+
+pingu_adu_mod_4 = {
+	global_allowed_num_of_buildings = 1
+}
+
+bng_textiles = {
+	technology_cost = -0.1
+	global_institution_spread = 1
+}
+
+bng_nepali_ambition_modifier = {
+	culture_conversion_cost = -0.1
+	culture_conversion_time = -0.1
+}
+
+mys_infantry_mod = {
+	production_efficiency = 0.1
+	all_estate_loyalty_equilibrium = 0.1
+	morale_damage = 0.1
+}
+
+son_pinguin_mod = {
+	global_tax_modifier = 0.2
+}
+
+sok_mod_1 = {
+	local_development_cost = -0.2
+	ship_recruit_speed = -0.5
+	province_trade_power_modifier = 1
+	province_trade_power_value = 40
+}
+
+sok_mod_2 = {
+	land_attrition = -0.1
+	colonists = 1
+}
+
+zim_colonist = {
+	colonists = 1
+}
+
+hsn_rise_of_the_eagle = {
+	prestige = 1
+	ae_impact = -0.1
+	morale_damage_received = -0.1
+}
+
+arabian_province_bonus = {
+	allowed_num_of_manufactories = 1
+}
+
+sun_modifier_1 = {
+	discipline = 0.05
+	galley_power = 0.15
+}
+
+sun_modifier_2 = {
+	siege_blockade_progress = 1
+	core_creation = -0.1
+}
+
+sun_modifier_3 = {
+	colonist_placement_chance = 0.1
+}
+
+sun_perma_modifier_1 = {
+	discipline = 0.05
+	production_efficiency = 0.2
+}
+
+sun_perma_modifier_2 = {
+	num_accepted_cultures = 1
+	expand_infrastructure_cost_modifier = -0.2
+}
+
+sun_perma_mod_3 = {
+    shock_damage = 0.10
+    global_manpower_modifier = 0.15
+}
+
+sun_perma_mod_4 = {
+    global_trade_goods_size_modifier = 0.20
+}
+
+sun_perma_mod_5 = {
+	yearly_army_professionalism = 0.005
+	country_military_power = 1
+}
+
+sun_silk_production = {
+	trade_goods_size = 4
+	global_prov_trade_power_modifier = 0.1
+}
+
+sun_perma_mod_6 = {
+	global_manpower_modifier = 0.15
+	manpower_recovery_speed = 0.1
+}
+
+sun_perma_mod_7 = {
+	land_attrition = -0.2
+	land_forcelimit_modifier = 0.15
+}
+
+sun_perma_mod_8 = {
+	morale_damage = 0.1
+	morale_damage_received = -0.1
+}
+
+sun_perma_mod_9 = {
+	discipline = 0.05
+	infantry_power = 0.05
+	manpower_recovery_speed = 0.1
+}
+
+bei_modifier_1 = {
+	infantry_power = 0.1
+	galley_power = 0.2
+	ae_impact = -0.05
+}
+
+bei_modifier_2 = {
+	province_warscore_cost = -0.1
+	general_cost = -0.2
+}
+
+bei_modifier_3 = {
+	global_tax_modifier = 0.2
+	global_tax_income = 24
+}
+
+bei_modifier_4 = {
+	global_ship_trade_power = 0.5
+}
+
+bei_modifier_5 = {
+	galley_power = 0.25
+}
+
+bei_perma_mod_1 = {
+	trade_efficiency = 0.1
+}
+
+bei_perma_mod_2 = {
+	global_naval_engagement_modifier = 0.1
+}
+
+bei_perma_mod_3 = {
+	land_morale = 0.1
+}
+
+bei_perma_mod_4 = {
+	build_cost = -0.1
+	development_cost = -0.1
+}
+
+bei_perma_mod_5 = {
+	artillery_fire = 0.4
+}
+
+bei_perma_mod_6 = {
+	global_trade_power = 0.1
+}
+
+bei_chinaware_production = {
+    trade_goods_size = 5
+    reform_progress_growth = 0.1
+}
+
+yuk_loyal_vassal = {
+    liberty_desire = -100
+}
+
+yuk_mod_1 = {
+	shock_damage_received = -0.15
+	core_creation = -0.1
+}
+
+yuk_mod_2 = {
+	global_autonomy = -0.1
+	global_tax_income = 36
+}
+
+yuk_mod_3 = {
+	vassal_forcelimit_bonus = 0.5
+}
+
+yuk_mod_4 = {
+	defensiveness = 0.33
+	morale_damage = 0.1
+}
+
+yuk_mod_5 = {
+	max_hostile_attrition = 1
+	hostile_attrition = 1
+	land_attrition = -0.1
+	global_supply_limit_modifier = 0.33
+}
+
+yuk_mod_6 = {
+	land_forcelimit_modifier = 0.2
+	global_manpower_modifier = 0.15
+}
+
+yuk_mod_7 = {
+	ae_impact = -0.15
+	movement_speed = 0.15
+	move_capital_cost_modifier = -0.33
+}
+
+yuk_mod_8 = {
+	liberty_desire_from_subject_development = -0.2
+	global_tax_modifier = 0.33
+}
+
+yuk_mod_9 = {
+	naval_morale = 0.2
+	vassal_naval_forcelimit_bonus = 1
+}
+
+yuk_mod_10 = {
+	global_trade_power = 0.2
+	trade_efficiency = 0.15
+}
+
+yuk_mod_11 = {
+	siege_ability = 0.2
+	spy_offence = 0.2
+	global_spy_defence = 0.4
+}
+
+yuk_china_mod = {
+	build_cost = -0.1
+	global_missionary_strength = 0.03
+	manpower_in_accepted_culture_provinces = 0.1
+}
+
+yuk_mod_12 = {
+	advisor_cost = -0.15
+	advisor_pool = 1
+}
+
+pun_mod_1 = {
+	morale_damage = 0.1
+}
+
+pun_mod_2 = {
+	local_garrison_damage = 0.5
+	local_defensiveness = 0.33
+}
+
+pun_mod_3 = {
+	local_great_project_upgrade_cost = -0.4
+	local_tax_modifier = 1
+}
+
+pun_mod_4 = {
+	local_manpower_modifier = 1
+	local_friendly_movement_speed = 0.33
+}
+
+pun_mod_5 = {
+	local_sailors = 500
+	local_sailors_modifier = 1
+	naval_forcelimit = 10
+}
+
+pun_mod_6 = {
+	discipline = 0.05
+}
+
+pun_mod_7 = {
+	yearly_karma_decay = 0.01
+	build_cost = -0.05
+}
+
+pun_mod_8 = {
+	monthly_piety_accelerator = 0.002
+}
+
+pun_mod_9 = {
+	infantry_power = 0.05
+}
+
+pun_mod_10 = {
+	global_tax_modifier = 0.33
+}
+
+pun_mod_11 = {
+	fire_damage = 0.1
+}
+
+pun_mod_12 = {
+	advisor_cost = -0.1
+	advisor_pool = 1
+}
+
+pun_mod_13 = {
+	production_efficiency = 0.15
+}
+
+pun_mod_14 = {
+	trade_goods_size = 1
+}
+
+pun_mod_15 = {
+	shock_damage = 0.1
+}
+
+pun_mod_16 = {
+	amount_of_banners = 0.10
+}
+
+pun_mod_16_2 = {
+	reinforce_speed = 0.2
+	is_banner_modifier = yes
+}
+
+pun_mod_17 = {
+	yearly_corruption = -0.1
+}
+pun_mod_18 = {
+    global_manpower_modifier = 0.2
+    land_morale = 0.10
+}
+
+pun_mod_19 = {
+    cavalry_power = 0.1
+}
+
+pun_religious_settlement = {
+    missionaries = 1
+    global_missionary_strength = 0.02
+}
+
+pun_friend_persia = {
+    reserves_organisation = 0.10
+    idea_cost = -0.1
+}
+
+pun_friend_kara = {
+    regiment_manpower_usage = -0.10
+    mercantilism_cost = -0.15
+}
+
+pun_friend_rajput = {
+	garrison_damage = 0.25
+    governing_capacity_modifier = 0.10
+}
+
+pun_friend_independent = {
+    assault_fort_ability = 0.25
+    caravan_power = 0.20
+}
+pun_friend_partner = {
+    development_cost = -0.05
+}
+
+pun_kashmir_accepted = {
+    centralize_state_cost = -0.2
+}
+
+pun_kashmir_rejected = {
+    global_trade_goods_size_modifier = 0.1
+}
+
+new_mandate_holder = {
+	imperial_mandate = 0.05
+	land_maintenance_modifier = -0.1
+	land_forcelimit = 5
+	global_monthly_devastation = -0.1
+}
+
+eor_new_mod_1 = {
+	colony_cost_modifier = -0.33
+}
+
+eor_new_mod_2 = {
+	global_ship_recruit_speed = -0.33
+	global_trade_goods_size_modifier = 0.1
+}
+
+eor_new_mod_3 = {
+	manpower_recovery_speed = 0.15
+	production_efficiency = 0.2
+}
+
+eor_new_mod_4 = {
+	global_allowed_num_of_buildings = 1
+}
+
+
+eor_new_mod_6 = {
+	may_establish_frontier = yes
+}
+
+eor_new_mod_7 = {
+	reform_progress_growth = 0.2
+}
+
+
+eor_new_mod_5 = {
+	local_development_cost = -0.3
+}
+
+eor_new_mod_8 = {
+	allowed_num_of_manufactories = 1
+}
+
+eor_new_mod_9 = {
+	state_governing_cost = -0.1
+}
+
+
+eor_new_mod_12 = {
+	all_power_cost = -0.05
+}
+
+eor_new_mod_10 = {
+	local_friendly_movement_speed = 1
+	local_manpower_modifier = 0.5
+}
+
+eor_new_mod_11 = {
+	local_defensiveness = 0.5
+}
+
+tur_inefficient_tax_collection = {
+#	vassal_forcelimit_bonus = -0.25
+	vassal_income = -0.5
+}
+
+dan_granting_privileges_to_juniors = {
+	global_tax_modifier = -0.1
+	subject_tax_modifier_25 = yes
+	#vassal_forcelimit_bonus = -0.1
+}
+
+dan_granting_privileges_to_juniors_extra = {
+	global_tax_modifier = -0.25
+	subject_tax_modifier_25 = yes
+	#vassal_forcelimit_bonus = -0.2
+}
+
+religious_center = {
+	local_missionary_strength = -0.02
+}
+
+domain_of_spouses_family = {
+	local_autonomy = 0.1
+	local_unrest = -3
+}
+
+# Religion Groups
+harmonized_pagan = {
+	global_unrest = -2
+	religion = yes
+}
+
+harmonized_jewish_group = {
+	global_institution_spread = 1
+	religion = yes
+}
+
+harmonized_zoroastrian_group = {
+	global_trade_goods_size_modifier = 0.15
+	religion = yes
+}
+
+harmonized_dharmic = {
+	diplomatic_reputation = 1
+	religion = yes
+}
+
+harmonized_muslim = {
+	trade_efficiency = 0.2
+	religion = yes
+}
+
+harmonized_christian = {
+	stability_cost_modifier = -0.2
+	religion = yes
+}
+
+estate_cossacks_exploration_expedition_mod = {
+	local_development_cost = -0.05
+}
+
+rig_the_rigan_orders = {	#Permanent
+	army_tradition = 1
+	#vassal_forcelimit_bonus = 0.25
+}
+dan_sca_balticum_dominance_mod = {	#Permanent
+	#own_coast_naval_combat_bonus = 1
+	naval_morale = 0.1
+	merchants = 1
+}
+high_king_of_ireland = {
+	prestige = 1
+	legitimacy = 1
+	land_morale = 0.1
+	morale_damage = 0.1
+}
+rus_the_strong_motherland = {	
+	land_morale = 0.05
+}
+rus_state_investment = {	#Permanent
+	#global_allowed_num_of_buildings = 1
+	build_time = -0.1
+}
+tau_elephant_battle = {
+	cavalry_power = 0.2
+	discipline = 0.025
+}
+tau_buddhist_defender = {
+	global_missionary_strength = 0.02
+	development_cost = -0.05
+}
+dregatori_modifier = {
+	advisor_cost = -0.1
+}
+mor_black_guard = {
+	discipline = 0.05 #was 0.025
+}
+spa_new_granada = {
+	reduced_liberty_desire = 15
+	subject_tax_modifier_25 = yes
+	#vassal_forcelimit_bonus = 0.5
+}
+bav_boarisch_als_leitkultur = {
+	prestige = 1
+	diplomatic_reputation = 1
+	land_forcelimit_modifier = 0.25
+	global_manpower_modifier = 0.25
+}
+lxa_elephants = {
+	#cavalry_cost = -0.2
+	cav_to_inf_ratio = 0.2
+}
+eth_modernized_army = {
+	discipline = 0.025
+}
+pol_overlordship_in_prussia_modifier = {
+	army_tradition = 0.5 
+	subject_tax_modifier_25 = yes
+	#vassal_forcelimit_bonus = 0.2 
+}
+fin_viipurin_linna_modifier = {
+	#local_defender_dice_roll_bonus = 2 
+	max_attrition = 3
+	local_hostile_attrition = 3
+}
+fin_white_death_descends_upon_europe = {
+	defensiveness = 0.2 
+	hostile_attrition = 1
+	max_hostile_attrition = 1
+}
+hsa_holstentor_burgtor_modifier = {
+	defensiveness = 0.25 
+	#local_defender_dice_roll_bonus = 1 
+}
+hsa_maritime_hegemon_modifier = {
+	naval_forcelimit_modifier = 0.2
+	#own_coast_naval_combat_bonus = 1
+	naval_morale = 0.1
+	navy_tradition = 1
+}
+mch_seven_grievances_declaration_modifier = {
+	#global_attacker_dice_roll_bonus = 1 
+	siege_ability = 0.2
+}
+fra_strong_familial_ties_modifier = { 
+	#vassal_forcelimit_bonus = 0.5
+	reduced_liberty_desire = 10 
+}
+jap_bolstered_spirits = {
+	global_manpower_modifier = 0.2
+}	
+pru_oblique_order_modifier = {
+	#global_defender_dice_roll_bonus = 1 
+	movement_speed = 0.1
+}
+ara_masters_med_modifier = {
+	allowed_caravel_fraction = 0.2
+	has_caravel = yes
+	naval_morale = 0.1
+	#own_coast_naval_combat_bonus = 1
+}
+turkoman_naval_hegemony = {
+	ship_durability = 0.1
+	#own_coast_naval_combat_bonus = 1
+}
+BYZ_hexamilion_wall_2 = {
+	local_defensiveness = 0.25
+	local_garrison_size = 0.25
+	#local_defender_dice_roll_bonus = 1
+}
+ARB_support_of_local_sheikhs = {
+	reinforce_speed = 0.33
+}
+ARB_oasis_city_on_stop_to_mecca = {
+	tax_income = 12
+	local_development_cost = -0.25
+}
+
+ARB_oasis_city_on_stop_to_mecca_2 = {
+	tax_income = 24 
+	local_development_cost = -0.5
+}
+hsn_rock_fortress = {
+	#local_defender_dice_roll_bonus = 1
+	local_fort_maintenance_modifier = -0.5
+}
+hsn_safeguard_gulf_entrance = {
+	local_defensiveness = 0.2
+	#local_own_coast_naval_combat_bonus = 1
+}
+orm_bam_citadel = {
+    local_fort_maintenance_modifier = -0.8
+    #local_defender_dice_roll_bonus = 1
+}
+orm_fortifying_hormuz_island = {
+    local_fort_maintenance_modifier = -0.75
+    #local_defender_dice_roll_bonus = 1
+    blockade_force_required = 1
+}
+ITA_unity = {
+	#local_development_cost = -0.1
+	local_prosperity_growth = 0.33
+	trade_goods_size_modifier = 0.15
+}
+ned_the_bock = {
+	#local_defender_dice_roll_bonus = 1
+	allowed_num_of_manufactories = 1
+}
+hun_buda_fortified = {
+	local_defensiveness = 0.25
+	#local_defender_dice_roll_bonus = 1
+}
+azt_rise_of_montezuma = {
+	#vassal_forcelimit_bonus = 0.5
+	monarch_power_tribute = 1
+}
+azt_rise_of_montezuma_2 = {
+	#vassal_forcelimit_bonus = 0.5
+	monarch_power_tribute = 1
+	reduced_liberty_desire = 10
+	yearly_doom_reduction = 0.25
+	monarch_lifespan = 0.5
+}
+azt_rise_of_montezuma_3 = {
+	#vassal_forcelimit_bonus = 1
+	vassal_income = 0.2
+	monarch_power_tribute = 1
+	reduced_liberty_desire = 10
+	yearly_doom_reduction = 0.25
+	monarch_lifespan = 0.5
+}
+azt_rise_of_montezuma_4 = {
+	#vassal_forcelimit_bonus = 1
+	vassal_income = 0.3
+	monarch_power_tribute = 2
+	reduced_liberty_desire = 25
+	yearly_doom_reduction = 0.25
+	monarch_lifespan = 0.5
+}
+MAY_building_up_hegemon_network = {
+	reduced_liberty_desire = 10
+	#vassal_forcelimit_bonus = 0.5
+}
+tre_bolstered_the_defences = {
+	local_defensiveness = 0.25
+	#local_defender_dice_roll_bonus = 1
+}
+extra_culture_romanian_byz = {
+	num_accepted_cultures = 1
+}
+million_rice_fields_eco = {
+	production_efficiency = 0.15
+}
+
+mysore_mod_5 = {
+	advisor_cost = -0.15
+}
+
+mysore_mod_6 = {
+	land_morale = 0.05
+	mercantilism_cost = -0.2
+}
+
+mysore_mod_7 = {
+	infantry_power = 0.1
+	is_marine_modifier = yes
+}
+
+mysore_coromandel_ports = {
+	allowed_num_of_manufactories = 1
+}
+
+firm_hand = {
+	vassal_income = 0.25
+	#vassal_forcelimit_bonus = 1
+}
+
+harmonized_vajrayana = {
+	production_efficiency = 0.2
+	religion = yes
+}
+
+SPA_iberia_eco = {
+	trade_goods_size = 0.2
+}
+
+tun_military_logistics = {
+	fire_damage_received = -0.05
+	shock_damage_received = -0.05
+}
+
+tun_military_discipline = {
+	discipline = 0.025
+	fire_damage = 0.05
+}
+
+tun_fortification_efforts = {
+	siege_ability = 0.20
+	backrow_artillery_damage = 0.10
+}
+
+modded_china_modifier = {
+	development_cost = -0.05
+}
+
+mil_vatican_library = {
+	mil_tech_cost_modifier = -0.05
+	army_tradition_from_battle = 0.5
+}
+dip_vatican_library = {
+	dip_tech_cost_modifier = -0.05
+	diplomatic_reputation = 1
+}
+adm_vatican_library = {
+	adm_tech_cost_modifier = -0.05
+	global_unrest = -2
+}
+
+pap_buff_order = {
+	shock_damage_received = -0.1
+}
+
+pap_naval_buff = {
+	galley_cost = -0.2
+	galley_power = 0.2
+}
+
+pap_papal_press_rb = {
+	innovativeness_gain = 0.25
+	administrative_efficiency = 0.05
+	development_cost = -0.05
+}
+
+pap_papal_press_no_rb = {
+	adm_tech_cost_modifier = -0.15
+	administrative_efficiency = 0.05
+	development_cost = -0.05
+}

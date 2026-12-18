@@ -1,0 +1,97 @@
+#Country Name: Please see filename.
+
+graphical_culture = easterngfx
+
+color = { 198 226 255 }
+revolutionary_colors = { 198 226 255 }
+
+historical_idea_groups = {
+	economic_ideas
+	defensive_ideas
+	trade_ideas
+	religious_ideas
+	offensive_ideas
+	maritime_ideas
+	spy_ideas
+	quantity_ideas
+}
+
+historical_units = {
+	eastern_medieval_infantry
+	eastern_knights
+	slavic_stradioti
+	eastern_militia
+	ottoman_spahi
+	ottoman_sekban
+	ottoman_reformed_spahi
+	ottoman_reformed_janissary
+	ottoman_toprakli_hit_and_run
+	ottoman_nizami_cedid
+	ottoman_toprakli_dragoon
+	eastern_skirmisher
+	eastern_uhlan
+	eastern_carabinier
+	ottoman_new_model
+	ottoman_lancer
+}
+
+leader_names = { 
+	Penthesileia Hippolyta Antiope Melanippe Otrere Eurypyle Thalestris Lysippe Molpadia Aella Harmothoe Aristomache 
+	Derinoe Alkippe Iphito Marpesia Philippis Scyleia Evandre Agave Callianeira Mnestra Ocyale Polemusa Isidora
+	Andromache Kleomache Dioxippe Enyo Phainopeia Kleito Kydippe Orithyia Prothoe Bremousa Alkandre Ainia
+}
+
+monarch_names = {
+	"Penthesileia #1" = -30
+	"Hippolyta #1" = -25
+	"Antiope #1" = -25
+	"Melanippe #1" = -20
+	"Otrere #1" = -20
+	"Eurypyle #1" = -15
+	"Thalestris #1" = -15
+	"Lysippe #1" = -15
+	"Molpadia #1" = -10
+	"Aella #1" = -10
+	"Harmothoe #1" = -10
+	"Aristomache #1" = -10
+	"Kleito #1" = -10
+	"Derinoe #1" = -5
+	"Alkippe #1" = -5
+	"Iphito #1" = -5
+	"Marpesia #1" = -5
+	"Philippis #1" = -5
+	"Scyleia #1" = -5
+	"Evandre #1" = -5
+	"Agave #1" = -5
+	"Callianeira #1" = -5
+	"Mnestra #1" = -5
+	"Ocyale #1" = -5
+	"Polemusa #1" = -5
+	"Isidora #1" = -5
+
+	"Theseus #1" = 5
+	"Herakles #1" = 5
+	"Achilleus #1" = 5
+	"Bellerophon #1" = 5
+	"Odysseus #1" = 5
+}
+
+ship_names = {
+	Amazonis Arethousa Hippolyta Penthesileia Antiope Thalestris Melanippe Marpesia Lysippe Otrere
+	Aella Molpadia Derinoe Harmothoe Aristomache Orithyia Bremousa Enyo Dioxippe Prothoe
+	Alkippe Evandre Agave Callianeira Scyleia Isidora Kleomache Phainopeia Kydippe Ainia
+}
+
+army_names = {
+	"Phalanx Penthesileias" "Phalanx Hippolytas" "Phalanx Antiope" "Phalanx Thalestris" 
+	"Phalanx Melanippes" "Phalanx Marpesias" "Phalanx Lysippes" "Phalanx Otrerēs"
+	"Phalanx Aellas" "Phalanx Harmothoes" "Phalanx Orithyias" "Phalanx Bremousas"
+	"Phalanx Enyos" "Phalanx Prothoes" "Phalanx Evandres" "Phalanx Callianeiras"
+	"Phalanx Isidoras" "Phalanx Dioxippes" "Phalanx Kleomaches" "Phalanx Scyleias"
+}
+
+fleet_names = {
+	"Thalassa Penthesileias" "Thalassa Hippolytas" "Thalassa Antiópēs" "Thalassa Thalestris"
+	"Thalassa Melanippes" "Thalassa Marpesias" "Thalassa Lysippes" "Thalassa Otrerēs"
+	"Thalassa Aellas" "Thalassa Harmothoes" "Thalassa Orithyias" "Thalassa Bremousas"
+}

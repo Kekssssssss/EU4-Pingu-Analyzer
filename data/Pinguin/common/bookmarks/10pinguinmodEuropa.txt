@@ -1,0 +1,25 @@
+bookmark =
+{
+	name = "pinguinmod_europa"
+	desc = "pinguinmod_europa_desc"
+	date = 1444.11.11
+	
+	center = 112
+	default = yes
+	
+	country = BAV
+	country = WAL
+	country = DMS	
+	country = SWE
+	country = BYZ
+	country = LAN
+	country = GRA
+	country = TLC
+	country = KOL
+	country = BLO
+	country = FEO
+
+	easy_country = BAV
+	easy_country = WAL
+	easy_country = DMS
+}

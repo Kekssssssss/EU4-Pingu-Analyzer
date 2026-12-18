@@ -1314,17 +1314,29 @@ export function parseModFileIntoDb(category, text, filename, db, countryNames, l
   } else if (category === 'religions') {
     for (const grp of Object.values(parsed)) {
       if (!grp || typeof grp !== 'object' || Array.isArray(grp)) continue;
+      if (grp.religious_schools && typeof grp.religious_schools === 'object') {
+        if (!db.religious_schools) db.religious_schools = {};
+        for (const [sk, sb] of Object.entries(grp.religious_schools)) {
+          if (!sb || typeof sb !== 'object') continue;
+          const sm = extractMilMods(sb.modifier);
+          if (Object.keys(sm).length > 0) {
+            db.religious_schools[sk] = sm;
+            count++;
+          }
+        }
+      }
       for (const [rk, rb] of Object.entries(grp)) {
-        if (!rb || typeof rb !== 'object' || Array.isArray(rb)) continue;
+        if (!rb || typeof rb !== 'object' || Array.isArray(rb) || rk === 'religious_schools') continue;
         const mods = extractMilMods(rb.country);
         if (Object.keys(mods).length > 0) {
           db.religions[rk] = mods;
           count++;
         }
-        if (rb.icons && typeof rb.icons === 'object') {
+        const iconBlock = rb.orthodox_icons || rb.icons;
+        if (iconBlock && typeof iconBlock === 'object') {
           if (!db.religious_icons) db.religious_icons = {};
           const iconOrder = [];
-          for (const [ik, ib] of Object.entries(rb.icons)) {
+          for (const [ik, ib] of Object.entries(iconBlock)) {
             if (!ib || typeof ib !== 'object') continue;
             const im = extractMilMods(ib);
             iconOrder.push(ik);
@@ -1343,6 +1355,28 @@ export function parseModFileIntoDb(category, text, filename, db, countryNames, l
               count++;
             }
           }
+        }
+      }
+    }
+  } else if (category === 'defender_of_faith') {
+    for (const [k, block] of Object.entries(parsed)) {
+      if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+      if (block.modifier && typeof block.modifier === 'object') {
+        const mods = extractMilMods(block.modifier);
+        if (Object.keys(mods).length > 0) {
+          db.defender_of_faith[k] = {
+            level: Number(block.level || 0),
+            range_from: Number(block.range_from ?? 0),
+            range_to: Number(block.range_to ?? 99999),
+            modifier: mods
+          };
+          count++;
+        }
+      } else {
+        const mods = extractMilMods(block);
+        if (Object.keys(mods).length > 0) {
+          db.defender_of_faith[k] = mods;
+          count++;
         }
       }
     }
@@ -1501,6 +1535,114 @@ export async function scanDirectoryHandle(dirHandle, metaInfo = {}, onProgress =
 
   result.landSharePrivileges = Array.from(landShareSet).sort();
   result.scannedFiles = files.length;
+  result.extractedEntries = totalEntries;
+  for (const [k, obj] of Object.entries(result.categories)) {
+    if (obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length === 0) {
+      delete result.categories[k];
+    }
+  }
+  return result;
+}
+
+function extractHtmlHrefs(html) {
+  const hrefs = [];
+  const re = /href\s*=\s*"([^"]+)"/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const raw = m[1].split('?')[0].split('#')[0];
+    if (!raw || raw.startsWith('..') || raw.startsWith('/')) continue;
+    hrefs.push(decodeURIComponent(raw));
+  }
+  return hrefs;
+}
+
+export async function loadModFromHttpDirectory(baseUrl, metaInfo = {}, onProgress = null) {
+  const cleanBase = String(baseUrl || '').replace(/\/+$/, '');
+  const relFileSet = new Set();
+
+  // 1. Load manifest.json if present
+  try {
+    const manRes = await fetch(`${cleanBase}/manifest.json`, { cache: 'no-store' });
+    if (manRes.ok) {
+      const list = await manRes.json();
+      if (Array.isArray(list)) {
+        for (const rel of list) {
+          if (typeof rel === 'string' && detectModCategory(rel)) {
+            relFileSet.add(rel.replace(/\\/g, '/').replace(/^\/+/, ''));
+          }
+        }
+      }
+    }
+  } catch {
+    // Fall back to optional HTML directory listing below
+  }
+
+  // 2. Optionally discover extra files if server exposes HTML directory listings
+  try {
+    const commonRes = await fetch(`${cleanBase}/common/`, { cache: 'no-store' });
+    const ct = (commonRes.headers.get('content-type') || '').toLowerCase();
+    if (commonRes.ok && ct.includes('text/html')) {
+      const dirHrefs = extractHtmlHrefs(await commonRes.text());
+      const subDirs = dirHrefs
+        .map((h) => h.replace(/\/+$/, ''))
+        .filter((h) => CATEGORY_FOLDERS.includes(h.toLowerCase()));
+      await Promise.all(subDirs.map(async (catDir) => {
+        try {
+          const subRes = await fetch(`${cleanBase}/common/${catDir}/`, { cache: 'no-store' });
+          const subCt = (subRes.headers.get('content-type') || '').toLowerCase();
+          if (!subRes.ok || !subCt.includes('text/html')) return;
+          for (const item of extractHtmlHrefs(await subRes.text())) {
+            const rel = `common/${catDir}/${item.replace(/^\/+/, '')}`;
+            if (detectModCategory(rel)) relFileSet.add(rel);
+          }
+        } catch {
+          // Ignore unreadable category listing
+        }
+      }));
+    }
+  } catch {
+    // Ignore servers without directory index support
+  }
+
+  const relFiles = Array.from(relFileSet).sort();
+  if (relFiles.length === 0) {
+    throw new Error(`No mod files discovered under ${cleanBase}`);
+  }
+
+  const result = createEmptyModDb(metaInfo);
+  result.sourcePath = cleanBase;
+  const landShareSet = new Set();
+  let totalEntries = 0;
+  let loadedCount = 0;
+  const BATCH_SIZE = 12;
+
+  for (let i = 0; i < relFiles.length; i += BATCH_SIZE) {
+    const batch = relFiles.slice(i, i + BATCH_SIZE);
+    const fetched = await Promise.all(batch.map(async (rel) => {
+      const url = `${cleanBase}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(`Failed to fetch ${rel} (HTTP ${res.status})`);
+      }
+      const text = decodeEu4Bytes(new Uint8Array(await res.arrayBuffer()));
+      return { rel, text };
+    }));
+
+    for (const { rel, text } of fetched) {
+      const cat = detectModCategory(rel);
+      if (!cat) continue;
+      const fname = rel.split('/').pop();
+      totalEntries += parseModFileIntoDb(cat, text, fname, result.categories, result.countryNames, landShareSet);
+      loadedCount++;
+    }
+
+    if (onProgress) {
+      onProgress(`Loading ${batch[batch.length - 1].split('/').pop()}...`, Math.round((loadedCount / relFiles.length) * 100));
+    }
+  }
+
+  result.landSharePrivileges = Array.from(landShareSet).sort();
+  result.scannedFiles = loadedCount;
   result.extractedEntries = totalEntries;
   for (const [k, obj] of Object.entries(result.categories)) {
     if (obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length === 0) {

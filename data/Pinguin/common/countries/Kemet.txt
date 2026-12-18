@@ -1,0 +1,87 @@
+# Country Name: Please see filename.
+
+graphical_culture = muslimgfx
+
+color = { 255 215 0 }
+
+revolutionary_colors = { 255 215 0 }
+
+historical_idea_groups = {
+    maritime_ideas
+    defensive_ideas
+    religious_ideas
+    trade_ideas
+    offensive_ideas
+    administrative_ideas
+    economic_ideas
+    expansion_ideas
+}
+
+historical_units = {
+    mamluk_archer
+    mamluk_cavalry_charge
+    mamluk_duel
+    mamluk_musket_charge
+    muslim_mass_infantry
+    muslim_dragoon
+    ali_bey_reformed_infantry
+}
+
+monarch_names = {
+    "Ramesses #12" = 40
+    "Amenhotep #11" = 35
+    "Thutmose #13" = 30
+    "Seti #10" = 25
+    "Akhenaten #10" = 20
+    "Tutankhamun #10" = 20
+    "Senusret #15" = 15
+    "Khufu #10" = 10
+    "Psamtik #12" = 10
+    "Nectanebo #11" = 10
+    "Djoser #10" = 5
+    "Menkaure #10" = 5
+    "Sobekhotep #14" = 5
+    "Shoshenq #10" = 5
+    "Neferusobek #10" = -1
+    "Tawosret #11" = -1
+    "Cleopatra #12" = -1
+}
+
+leader_names = {
+    Horus
+    Osiris
+    Ra
+    Anubis
+    Sobek
+    Montu
+    Horemheb
+    Ahmose
+    Kamosis
+    Sekhmet
+    Ptah
+    Set
+    Neith
+    Hathor
+    Thoth
+    Khonsu
+    Merneptah
+    Psamtik
+    Shoshenq
+    Nectanebo
+}
+
+army_names = {
+    "Anubis Legion" "Osiris Legion" "Montu Legion" "Sekhmet Legion"
+    "Set Legion" "Horus Legion" "Khonsu Legion" "$PROVINCE$ Legion"
+}
+
+fleet_names = {
+    "Ra Fleet" "Ptah Fleet" "Isis Fleet" "Neith Fleet"
+    "Hathor Fleet" "Thoth Fleet" "Sobek Fleet" "$PROVINCE$ Fleet"
+}
+
+ship_names = {
+    "Eye of Ra" "Bark of Isis" "Horus’ Wing" "Sacred Nile"
+    "Lotus of the South" "Obelisk" "Scarab" "Papyrus Sailor"
+    "Sun Chariot" "Crown of Upper Egypt" "Crown of Lower Egypt"
+}

@@ -1,0 +1,57 @@
+graphical_culture = asiangfx
+
+color = { 190 230 240 } # An icy, pale blue
+revolutionary_colors = { 6 8 18 }
+
+historical_idea_groups = {
+	religious_ideas
+	defensive_ideas
+	offensive_ideas
+	trade_ideas
+	diplomatic_ideas
+	plutocracy_ideas
+	spy_ideas
+	economic_ideas
+}
+
+historical_units = {
+	chinese_longspear
+	eastern_bow
+	chinese_footsoldier
+	chinese_steppe
+	asian_arquebusier
+	asian_charge_cavalry
+	asian_mass_infantry
+	manchu_banner
+	han_banner
+	asian_musketeer
+	chinese_dragoon
+	reformed_asian_musketeer
+	reformed_asian_cavalry
+	reformed_manchu_rifle
+}
+
+monarch_names = {
+    "Alay #0" = 100
+    "Khangai #0" = 100
+    "Corbie #0" = 75
+    "Yedey #0" = 75
+    "Labun #0" = 50
+    "Shaman #0" = 10 # For an event-based ruler
+}
+
+leader_names = {
+    Alay Khangai Corbie Yedey Labun Pon'o Chomo
+}
+
+ship_names = {
+    "Uchan" "Ayibii" "Irkin" "Omuk"
+}
+
+army_names = {
+    "Army of the Odul" "Army of the Kolyma" "Host of the Tundra"
+}
+
+navy_names = {
+    "River Fleet"
+}

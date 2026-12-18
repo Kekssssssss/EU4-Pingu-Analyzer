@@ -1,0 +1,34 @@
+bookmark =
+{
+	name = "pinguinmod_america"
+	desc = "pinguinmod_america_desc"
+	date = 1444.11.11
+	
+	center = 4623
+	
+	country = XZV
+	country = ZJQ	
+	country = VXQ
+	country = KAD
+	country = JZX
+	country = CRE
+	country = AZT	
+	country = CSU
+	country = KUE
+	country = ITZ
+	country = ZQX
+	country = XQZ
+
+	easy_country = XZV
+	easy_country = ZJQ
+	easy_country = VXQ
+	easy_country = KAD
+	easy_country = JZX
+	easy_country = CRE
+	easy_country = AZT
+	easy_country = CSU
+	easy_country = KUE
+	easy_country = ITZ
+	easy_country = ZQX
+	easy_country = XQZ
+}

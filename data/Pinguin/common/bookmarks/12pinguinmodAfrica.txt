@@ -1,0 +1,18 @@
+bookmark =
+{
+	name = "pinguinmod_africa"
+	desc = "pinguinmod_africa_desc"
+	date = 1444.11.11
+	
+	center = 1224
+	
+	country = ETH
+	country = ZZZ	
+	country = HSN
+	country = RZW
+	country = NJD
+
+	easy_country = ETH
+	easy_country = ZZZ
+	easy_country = HSN
+}

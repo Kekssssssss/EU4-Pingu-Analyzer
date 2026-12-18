@@ -135,9 +135,9 @@ export const BUILTIN_EU4_BASELINE = {
     'estate_nobles_tribe_unification'
   ],
   religious_icon_order: [
-    'icon_eleusa',
-    'icon_panagia',
     'icon_michael',
+    'icon_eleusa',
+    'icon_pancreator',
     'icon_nicholas',
     'icon_climacus'
   ],
@@ -636,9 +636,10 @@ export const BUILTIN_EU4_BASELINE = {
       confucianism: {}
     },
     religious_icons: {
-      icon_eleusa: { global_unrest: -3 },
-      icon_panagia: { development_cost: -0.1 },
       icon_michael: { discipline: 0.05, manpower_recovery_speed: 0.1 },
+      icon_eleusa: { global_unrest: -3 },
+      icon_pancreator: { development_cost: -0.1 },
+      icon_panagia: { development_cost: -0.1 },
       icon_nicholas: { improve_relation_modifier: 0.25 },
       icon_climacus: { embrace_institution_cost: -0.25 }
     },
@@ -837,7 +838,7 @@ function getInfluenceTierMultiplier(influence) {
 }
 
 export function calculateCountry(country, saveData, activeDb, options = {}) {
-  const includeDrill = options.includeDrill !== false;
+  const includeDrill = Boolean(options.includeDrill);
   const lang = options.lang || 'en';
   const cats = activeDb.categories || {};
 
@@ -888,29 +889,34 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const baseMorale = techRow.morale;
   const baseTactics = techRow.tactics;
 
-  // 2. Dynamic Country Scaling Values
-  if (country.prestige) {
-    addMod('land_morale', 0.10 * (clamp(country.prestige, -100, 100) / 100), 'country', `Prestige (${country.prestige.toFixed(1)})`);
+  // 2. Dynamic Country Scaling Values (respecting loaded static_modifiers)
+  const staticMods = cats.static_modifiers || {};
+  if (country.prestige > 0) {
+    const posPres = staticMods.positive_prestige || { land_morale: 0.10 };
+    applyModMap(posPres, 'country', `Prestige (${country.prestige.toFixed(1)})`, clamp(country.prestige, 0, 100) / 100);
+  } else if (country.prestige < 0) {
+    const negPres = staticMods.negative_prestige || { land_morale: -0.10 };
+    applyModMap(negPres, 'country', `Prestige (${country.prestige.toFixed(1)})`, Math.abs(clamp(country.prestige, -100, 0)) / 100);
   }
   if (country.armyTradition) {
     const at = clamp(country.armyTradition, 0, 100) / 100;
-    addMod('land_morale', 0.25 * at, 'country', `Army Tradition (${country.armyTradition.toFixed(1)})`);
-    addMod('manpower_recovery_speed', 0.10 * at, 'country', `Army Tradition (${country.armyTradition.toFixed(1)})`);
-    addMod('siege_ability', 0.05 * at, 'country', `Army Tradition (${country.armyTradition.toFixed(1)})`);
+    const atMod = staticMods.army_tradition || { land_morale: 0.25, manpower_recovery_speed: 0.10, siege_ability: 0.05 };
+    applyModMap(atMod, 'country', `Army Tradition (${country.armyTradition.toFixed(1)})`, at);
   }
   if (country.powerProjection > 0) {
     const pp = clamp(country.powerProjection, 0, 100) / 100;
-    addMod('land_morale', 0.10 * pp, 'country', `Power Projection (${country.powerProjection.toFixed(0)})`);
+    const ppMod = staticMods.power_projection || { land_morale: 0.10 };
+    applyModMap(ppMod, 'country', `Power Projection (${country.powerProjection.toFixed(0)})`, pp);
   }
   if (country.absolutism > 0) {
     const abs = clamp(country.absolutism, 0, 100) / 100;
-    addMod('discipline', 0.05 * abs, 'country', `Absolutism (${country.absolutism.toFixed(0)})`);
+    const absMod = staticMods.absolutism || { discipline: 0.05 };
+    applyModMap(absMod, 'country', `Absolutism (${country.absolutism.toFixed(0)})`, abs);
   }
   if (country.armyProfessionalism > 0) {
     const prof = clamp(country.armyProfessionalism, 0, 1);
-    addMod('fire_damage', 0.10 * prof, 'country', `Professionalism (${(prof * 100).toFixed(1)}%)`);
-    addMod('shock_damage', 0.10 * prof, 'country', `Professionalism (${(prof * 100).toFixed(1)}%)`);
-    addMod('siege_ability', 0.20 * prof, 'country', `Professionalism (${(prof * 100).toFixed(1)}%)`);
+    const profMod = staticMods.army_professionalism || { fire_damage: 0.10, shock_damage: 0.10, siege_ability: 0.20 };
+    applyModMap(profMod, 'country', `Professionalism (${(prof * 100).toFixed(1)}%)`, prof);
   }
 
   // 3. Idea Groups & National Ideas
@@ -1064,18 +1070,26 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   }
   if (country.piety !== null && country.piety !== undefined && ['sunni', 'shiite', 'ibadi'].includes(country.religion)) {
     if (country.piety < 0) {
-      addMod('land_morale', 0.10 * Math.abs(clamp(country.piety, -1, 0)), 'religions', `Mysticism (${(country.piety * 100).toFixed(0)}%)`);
+      const negPiety = staticMods.negative_piety || { land_morale: 0.10 };
+      applyModMap(negPiety, 'religions', `Mysticism (${(country.piety * 100).toFixed(0)}%)`, Math.abs(clamp(country.piety, -1, 0)));
     } else if (country.piety > 0) {
-      addMod('global_manpower_modifier', 0.20 * clamp(country.piety, 0, 1), 'religions', `Legalism (${(country.piety * 100).toFixed(0)}%)`);
+      const posPiety = staticMods.positive_piety || { global_manpower_modifier: 0.20 };
+      applyModMap(posPiety, 'religions', `Legalism (${(country.piety * 100).toFixed(0)}%)`, clamp(country.piety, 0, 1));
     }
   }
 
   // Buddhist Karma
   if (country.karma !== null && country.karma !== undefined && ['buddhism', 'vajrayana', 'mahayana'].includes(country.religion)) {
     if (country.karma >= -25 && country.karma <= 25) {
-      const karmaMod = (cats.static_modifiers && cats.static_modifiers.karma_just_right) || { discipline: 0.05 };
+      const karmaMod = staticMods.karma_just_right || { discipline: 0.05 };
       applyModMap(karmaMod, 'religions', `Balanced Karma (${country.karma.toFixed(0)})`);
       appliedReligionKeys.add('karma_just_right');
+    } else if (country.karma < -25 && staticMods.karma_too_low) {
+      applyModMap(staticMods.karma_too_low, 'religions', `Low Karma (${country.karma.toFixed(0)})`);
+      appliedReligionKeys.add('karma_too_low');
+    } else if (country.karma > 25 && staticMods.karma_too_high) {
+      applyModMap(staticMods.karma_too_high, 'religions', `High Karma (${country.karma.toFixed(0)})`);
+      appliedReligionKeys.add('karma_too_high');
     }
   }
 
@@ -1104,7 +1118,22 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     const dotfTier = sameFaithCount >= 20 ? 5 : (sameFaithCount >= 10 ? 4 : (sameFaithCount >= 5 ? 3 : (sameFaithCount >= 2 ? 2 : 1)));
     const dotfKey = `dotf_${dotfTier}`;
     const dotfDb = cats.defender_of_faith || BUILTIN_EU4_BASELINE.categories.defender_of_faith;
-    applyModMap(dotfDb[dotfKey] || { land_morale: 0.05 }, 'religions', `Defender of Faith (Tier ${dotfTier})`);
+    let dotfMods = null;
+    let dotfLabel = `Defender of Faith (Tier ${dotfTier})`;
+    for (const [dk, dv] of Object.entries(dotfDb)) {
+      if (dv && typeof dv === 'object' && dv.modifier && typeof dv.range_from === 'number' && typeof dv.range_to === 'number') {
+        if (sameFaithCount >= dv.range_from && sameFaithCount < dv.range_to) {
+          dotfMods = dv.modifier;
+          dotfLabel = `Defender of Faith (${dk})`;
+          appliedReligionKeys.add(dk);
+          break;
+        }
+      }
+    }
+    if (!dotfMods) {
+      dotfMods = dotfDb[`defender_of_faith_${dotfTier}`]?.modifier || dotfDb[dotfKey] || { land_morale: 0.05 };
+    }
+    applyModMap(dotfMods, 'religions', dotfLabel);
     appliedReligionKeys.add('defender_of_faith');
     appliedReligionKeys.add(dotfKey);
   }
@@ -1186,9 +1215,10 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   if (ce.emperor === country.tag) {
     const mandate = clamp(Number(ce.mandate ?? 50), 0, 100);
     if (mandate < 50) {
-      const penalty = ((50 - mandate) / 50) * 0.50;
-      addMod('fire_damage_received', penalty, 'celestial_empire', `Low Mandate (${mandate.toFixed(0)})`);
-      addMod('shock_damage_received', penalty, 'celestial_empire', `Low Mandate (${mandate.toFixed(0)})`);
+      const negMandate = staticMods.negative_mandate || { fire_damage_received: 0.50, shock_damage_received: 0.50 };
+      applyModMap(negMandate, 'celestial_empire', `Low Mandate (${mandate.toFixed(0)})`, (50 - mandate) / 50);
+    } else if (mandate > 50 && staticMods.positive_mandate) {
+      applyModMap(staticMods.positive_mandate, 'celestial_empire', `High Mandate (${mandate.toFixed(0)})`, (mandate - 50) / 50);
     }
     for (const refKey of (ce.passedReforms || [])) {
       if (impDb[refKey]?.emperor) applyModMap(impDb[refKey].emperor, 'celestial_empire', refKey);
@@ -1217,7 +1247,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     }
   }
   if (isMarch) {
-    const marchMods = cats.event_modifiers?.march_bonus || BUILTIN_EU4_BASELINE.categories.event_modifiers.march_bonus;
+    const marchMods = staticMods.march_bonus || cats.event_modifiers?.march_bonus || BUILTIN_EU4_BASELINE.categories.event_modifiers.march_bonus;
     applyModMap(marchMods, 'subjects', `March of ${overlordTag}`);
   }
 
@@ -1613,7 +1643,7 @@ export function createDemoSaveData() {
         tag: 'UKR', human: true, wasPlayer: true, playerNames: ['Kekssssss'], isGreatPower: true, gpRank: 6,
         numCities: 80, development: 1066, religion: 'orthodox', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 35.5, armyTradition: 99.1, armyProfessionalism: 0.536, absolutism: 0, powerProjection: 52,
-        currentIcon: 2, patriarchAuthority: 0.915,
+        currentIcon: 0, patriarchAuthority: 0.915,
         activeAgeAbilities: ['ab_mercenary_discipline'],
         ideaGroups: [['UKR_ideas', 7], ['aristocracy_ideas', 7], ['defensive_ideas', 6], ['humanist_ideas', 7]],
         policies: ['inspired_leaders'],
@@ -1691,7 +1721,7 @@ export function createDemoSaveData() {
         tag: 'RUS', human: true, wasPlayer: true, playerNames: ['TsarIvan'], isGreatPower: true, gpRank: 3,
         numCities: 138, development: 1610, religion: 'orthodox', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 71, armyTradition: 84, armyProfessionalism: 0.58, absolutism: 0, powerProjection: 68,
-        currentIcon: 2, patriarchAuthority: 0.88,
+        currentIcon: 0, patriarchAuthority: 0.88,
         ideaGroups: [['RUS_ideas', 7], ['quantity_ideas', 7], ['religious_ideas', 7], ['quality_ideas', 7]],
         policies: ['field_priests', 'weapon_quality_standards'],
         government: { type: 'monarchy', reforms: ['expand_imperial_court_reform'], mechanics: { russian_military_rule: 76 } },

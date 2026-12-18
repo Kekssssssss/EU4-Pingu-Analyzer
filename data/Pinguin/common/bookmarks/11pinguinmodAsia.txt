@@ -1,0 +1,21 @@
+bookmark =
+{
+	name = "pinguinmod_asia"
+	desc = "pinguinmod_asia_desc"
+	date = 1444.11.11
+	
+	center = 2133
+	
+	country = YUE
+	country = TAU
+	country = KAK	
+	country = KOR
+	country = ODA
+	country = YUA
+	country = MYS
+	country = SUN
+
+	easy_country = YUE
+	easy_country = TAU
+	easy_country = KAK
+}

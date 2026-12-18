@@ -1,0 +1,69 @@
+910 = "Bjarnheim"          # Chippewa – „Heim der Bären“
+911 = "Menningard"         # Menominee – „Ort der Männer“ (menn = Männer)
+912 = "Sævarvik"           # Sauk – „Meeresbucht“
+913 = "Rauðrgard"          # Fox – „rote Siedlung“ (Rauðr = rot)
+914 = "Vindheim"           # Winnebago – „Windheim“
+915 = "Illysvik"           # Illinois – inspiriert von Ilios + vik
+916 = "Kaskgard"           # Kaskaskia – „Kaskas’s Hof“
+917 = "Kahokstad"          # Cahokia – nordisch für Cahokia
+942 = "Véheim"             # Wea – „Heiliges Heim“ (vé = Heiligtum)
+943 = "Mjárvik"            # Miami – weicher, seefahrender Name
+944 = "Potarheim"          # Potawatomi – abgeleitet, klingt nordisch
+945 = "Miklagard Norðr"    # Michigan – „Große Festung des Nordens“ (Anspielung auf Miklagard = Byzanz)
+980 = "Beotheim"           # Beothuk – klingt wie eine alte Vinland-Siedlung
+981 = "Takmyrr"            # Taqamkuk – arktisch klingend
+982 = "Unarvik"            # Unamakik – nordisch für Inselort
+983 = "Epevigr"            # Epekwitk – modifiziert mit -vigr (Bucht)
+984 = "Akadheim"           # Acadia – direkt als nordeuropäische Kolonie
+985 = "Mikmark"            # Micmac – „Grenzland“, (mark = Grenzgebiet)
+986 = "Kespegard"          # Kespek – Hof oder Siedlung
+987 = "Niagafoss"          # Niagara – „Wasserfall“
+988 = "Huronheim"          # Huron – koloniales „Heim der Huron“
+989 = "Ontarfjord"         # Ontario – „Fjord der Seen“
+990 = "Kvedvik"            # Kwedech – klingt sehr Vinlandisch
+993 = "Hokstad"            # Hochelega – nordisches Dorf
+994 = "Stadgard"           # Stadacona – „die Stadt“ (stad = Stadt)
+995 = "Atemdalr"           # Atiamekw – „Tal des Atems“
+996 = "Innheim"            # Innu – „Heim im Innern“
+997 = "Labrheim"           # Labrador – „Heim des Nordwindes“
+2012 = "Arsigfjord"        # Arsigantegok – „Fjord der Geister“
+2517 = "Midvatr"           # Mdewakanton – „Mittleres Wasser“
+2518 = "Nokvik"            # Noquet – „Nordbucht“
+2519 = "Kiltarnes"         # Kilatika – „Kap der Klippen“
+2520 = "Mengkard"          # Mengkonkia – „Mengers Hof“
+2521 = "Okfjord"           # Okouara – „Bucht der Eiche“
+2522 = "Maskheim"          # Mascouten – „Ort der Maskierten / Fremden“
+2523 = "Piangarð"          # Piankeshaw – nordischer Hof
+2524 = "Vågbekkr"          # Wabash – „Bach der Bucht“
+2568 = "Kespvik"           # Kespukwitk – nordisch verkürzt
+2569 = "Eskfjord"          # Eskikewakik – „Eisbucht“
+2570 = "Volstokk"          # Wolystoq – von *vollr stokkr*, voller Strom
+2571 = "Madhov"            # Madawaska – „Heimat der Flüsse“
+2572 = "Sigvik"            # Siknikt – „Sieg-Bucht“
+2573 = "Platsund"          # Placentia – „südliche Meerenge“
+2574 = "Sigmýrr"           # Sikumiut – „Sieg-Moor“
+2575 = "Naskfell"          # Naskapi – „Bergland“
+2576 = "Minganheim"        # Mingan – „Siedlung des Nebels“
+2577 = "Manigard"          # Manicouagan – „Ort der Menschen“
+2578 = "Antikos"           # Anticosti – klingt alt und nordisch-mystisch
+2579 = "Pjökvik"           # Piekougami – „Bucht der Hügel“
+2580 = "Atikfjord"         # Atikamekw – „Elchfjord“
+2582 = "Malvik"            # Maliseet – „sanfte Bucht“
+2583 = "Etkemark"          # Etchemins – „Grenzland der Eichen“
+2584 = "Ulfrdalr"          # Loup – „Tal der Wölfe“
+2585 = "Kisbekkr"          # Kichesipi – „Großer Strom“
+2586 = "Tionheim"          # Tionontate – „Heim der Starken“
+2587 = "Odavik"            # Odawa – „Bucht der Händler“
+2670 = "Tkarhavn"          # Tkaronto – „Hafen der Pfähle“ (havn = Hafen)
+4890 = "Kisrheim"          # Kichesipirini – Variante von Kichesipi
+4891 = "Piktvik"           # Piktuk – nordisch für „Bucht der Pikten“
+4892 = "Irokrheim"         # Iroquet – „Ort der Fremden“
+4893 = "Nebesgard"         # Nebesek – „Garten der Nebel“
+4895 = "Batskinn"          # Batiscan – „Fellhafen“
+4896 = "Medhavn"           # Meductic – „Mittlerer Hafen“
+4897 = "Keinvik"           # Keinouche – „kleine Bucht“
+4898 = "Gisheim"           # Gichigamininiwag – „Heim am Großen See“
+4899 = "Mamafjord"         # Mamaceqtaw – „Mutterfjord“
+4903 = "Kinkdalr"          # Chinko – „Tal des Klangs“
+4904 = "Espingard"         # Espeminkia – „Speerfestung“
+4922 = "Pepheim"           # Pepikokia – „Ort der Saat / Hoffnung“

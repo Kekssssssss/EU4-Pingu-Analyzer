@@ -3,6 +3,7 @@ import {
   scanModZipFile,
   scanModFileList,
   scanDirectoryHandle,
+  loadModFromHttpDirectory,
   saveDirectoryHandle,
   loadDirectoryHandle
 } from './parser.js';
@@ -34,7 +35,7 @@ const I18N = {
     btnVanillaFolder: 'Select Local EU4 common/ Folder',
     btnReset: 'Reset',
     step3Title: 'Mod Data & Pinguin Mod',
-    step3Desc: 'Preloaded from data/pingu_mod_data.json (#3598616100)',
+    step3Desc: 'Preloaded directly from data/Pinguin/ (#3598616100)',
     pinguCheckboxLabel: 'Use Paradoxe Pinguine Mod (#3598616100)',
     workshopPathLabel: 'Steam Workshop path:',
     btnPinguUpdate: '1-Click Workshop Update Check',
@@ -96,7 +97,7 @@ const I18N = {
     noDiffItems: 'No differences found for the selected filter.',
     noUpdateScanned: 'Run "1-Click Workshop Update Check" or "Check Mod .zip" under Step 3 to compare against your local Steam Workshop folder (steamapps\\workshop\\content\\236850\\3598616100).',
     pinguDisabledInfo: 'Pinguin Mod (#3598616100) is disabled. Using Vanilla data only.',
-    pinguBuiltinLoaded: 'Loaded built-in data/pingu_mod_data.json',
+    pinguBuiltinLoaded: 'Loaded data/Pinguin/',
     pinguWorkshopApplied: 'Applied local Workshop #3598616100 scan',
     demoBanner: 'Demo Campaign',
     countriesCount: 'Nations',
@@ -140,8 +141,12 @@ const I18N = {
     unresolvedNote: 'Unmapped custom event/mission modifiers (no combat data in loaded mod DB):',
     copied: 'Copied!',
     workshopCopiedHint: 'Path copied to clipboard — select folder:',
-    updateClean: 'Built-in data/pingu_mod_data.json is up to date with Workshop folder (0 differences).',
-    updateFound: '{total} differences found ({modified} modified, {added} added, {removed} removed).'
+    updateClean: 'Local data/Pinguin/ matches Workshop folder (0 differences).',
+    updateFound: '{total} differences found ({modified} modified, {added} added, {removed} removed).',
+    noSaveLoaded: 'No savegame loaded',
+    demoActiveStatus: 'Demo active ({count} nations)',
+    emptyNoSave: 'No savegame loaded yet. Drop a .eu4 file under Step 1 or click "Load Demo Mode".',
+    emptyNoFilterMatch: 'No nations match current filters.'
   },
   de: {
     appTitle: 'EU4 Savegame & Mod Country & Army Analyzer',
@@ -158,7 +163,7 @@ const I18N = {
     btnVanillaFolder: 'Lokalen EU4 common/-Ordner wählen',
     btnReset: 'Zurücksetzen',
     step3Title: 'Mod-Daten & Pinguin Mod',
-    step3Desc: 'Standardmäßig aus data/pingu_mod_data.json (#3598616100) geladen',
+    step3Desc: 'Standardmäßig direkt aus data/Pinguin/ (#3598616100) geladen',
     pinguCheckboxLabel: 'Paradoxe Pinguine Mod (#3598616100) verwenden',
     workshopPathLabel: 'Steam-Workshop-Pfad:',
     btnPinguUpdate: '1-Klick-Workshop-Update-Check',
@@ -220,7 +225,7 @@ const I18N = {
     noDiffItems: 'Keine Unterschiede für den gewählten Filter gefunden.',
     noUpdateScanned: 'Klicke unter Schritt 3 auf „1-Klick-Workshop-Update-Check“ oder „Mod-.zip prüfen“, um gegen deinen lokalen Steam-Workshop-Ordner (steamapps\\workshop\\content\\236850\\3598616100) zu prüfen.',
     pinguDisabledInfo: 'Pinguin Mod (#3598616100) deaktiviert. Nur Vanilla-Daten aktiv.',
-    pinguBuiltinLoaded: 'Eingebaute data/pingu_mod_data.json geladen',
+    pinguBuiltinLoaded: 'data/Pinguin/ geladen',
     pinguWorkshopApplied: 'Lokaler Workshop-Scan #3598616100 aktiv',
     demoBanner: 'Demo-Kampagne',
     countriesCount: 'Nationen',
@@ -264,8 +269,12 @@ const I18N = {
     unresolvedNote: 'Nicht zugeordnete Event-/Missions-Modifier (keine Kampfwerte in geladener Mod-DB):',
     copied: 'Kopiert!',
     workshopCopiedHint: 'Pfad in Zwischenablage kopiert — Ordner wählen:',
-    updateClean: 'Eingebaute data/pingu_mod_data.json ist aktuell gegenüber dem Workshop-Ordner (0 Unterschiede).',
-    updateFound: '{total} Unterschiede gefunden ({modified} geändert, {added} neu, {removed} entfernt).'
+    updateClean: 'Lokaler Ordner data/Pinguin/ ist aktuell gegenüber dem Workshop-Ordner (0 Unterschiede).',
+    updateFound: '{total} Unterschiede gefunden ({modified} geändert, {added} neu, {removed} entfernt).',
+    noSaveLoaded: 'Kein Savegame geladen',
+    demoActiveStatus: 'Demo aktiv ({count} Nationen)',
+    emptyNoSave: 'Noch kein Savegame geladen. Ziehe eine .eu4-Datei in Schritt 1 oder klicke auf „Demo-Modus laden“.',
+    emptyNoFilterMatch: 'Keine Nationen entsprechen dem aktuellen Filter.'
   }
 };
 
@@ -291,7 +300,7 @@ const state = {
   vanillaDb: null,
   activeDb: null,
   countries: [],
-  includeDrill: true,
+  includeDrill: false,
   search: '',
   filterMode: 'all',
   hideTiny: true,
@@ -466,10 +475,27 @@ function updateTopBadges() {
   const campBadge = document.getElementById('campaignBadge');
   const modBadge = document.getElementById('activeModBadge');
   const pinguStatus = document.getElementById('pinguDataStatus');
+  const saveStatus = document.getElementById('saveStatus');
 
-  if (campBadge && state.saveData) {
-    const label = state.saveData.isDemo ? t('demoBanner') : state.saveData.filename;
-    campBadge.textContent = `${label} • ${state.saveData.date}`;
+  if (campBadge) {
+    if (state.saveData) {
+      const label = state.saveData.isDemo ? t('demoBanner') : state.saveData.filename;
+      campBadge.textContent = `${label} • ${state.saveData.date}`;
+    } else {
+      campBadge.textContent = t('noSaveLoaded');
+    }
+  }
+
+  if (saveStatus) {
+    if (!state.saveData) {
+      if (!saveStatus.classList.contains('status-warn') && !saveStatus.classList.contains('status-err')) {
+        saveStatus.className = 'status-badge';
+        saveStatus.textContent = t('noSaveLoaded');
+      }
+    } else if (state.saveData.isDemo) {
+      saveStatus.className = 'status-badge status-ok';
+      saveStatus.textContent = t('demoActiveStatus').replace('{count}', state.saveData.countries.length);
+    }
   }
 
   if (modBadge) {
@@ -490,6 +516,8 @@ function updateTopBadges() {
       pinguStatus.textContent = t('pinguDisabledInfo');
     } else if (state.appliedWorkshopDb) {
       pinguStatus.textContent = `${t('pinguWorkshopApplied')} (${state.appliedWorkshopDb.scannedFiles || 0} files)`;
+    } else if (state.builtInPinguDb) {
+      pinguStatus.textContent = `${t('pinguBuiltinLoaded')} (${state.builtInPinguDb.scannedFiles || 0} files, ${state.builtInPinguDb.extractedEntries || 0} entries)`;
     } else {
       pinguStatus.textContent = t('pinguBuiltinLoaded');
     }
@@ -545,18 +573,19 @@ function renderOverview() {
   });
 
   const playerCount = rows.filter((r) => r.human).length;
-  const avgDisc = rows.length ? rows.reduce((s, r) => s + r.discipline, 0) / rows.length : 100;
-  const topMorale = rows.length ? Math.max(...rows.map((r) => r.morale)) : 0;
+  const avgDisc = rows.length ? `${(rows.reduce((s, r) => s + r.discipline, 0) / rows.length).toFixed(1)}%` : '—';
+  const topMorale = rows.length ? Math.max(...rows.map((r) => r.morale)).toFixed(2) : '—';
 
   kpiStrip.innerHTML = [
     `<span class="kpi-pill">${escapeHtml(t('countriesCount'))}: <strong>${rows.length}</strong></span>`,
     `<span class="kpi-pill">${escapeHtml(t('playersCount'))}: <strong>${playerCount}</strong></span>`,
-    `<span class="kpi-pill">${escapeHtml(t('avgDiscipline'))}: <strong>${avgDisc.toFixed(1)}%</strong></span>`,
-    `<span class="kpi-pill">${escapeHtml(t('maxMorale'))}: <strong>${topMorale.toFixed(2)}</strong></span>`
+    `<span class="kpi-pill">${escapeHtml(t('avgDiscipline'))}: <strong>${avgDisc}</strong></span>`,
+    `<span class="kpi-pill">${escapeHtml(t('maxMorale'))}: <strong>${topMorale}</strong></span>`
   ].join('');
 
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--text-muted);">No nations match current filters.</td></tr>`;
+    const emptyMsg = state.saveData ? t('emptyNoFilterMatch') : t('emptyNoSave');
+    tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:28px;color:var(--text-muted);">${escapeHtml(emptyMsg)}</td></tr>`;
     return;
   }
 
@@ -619,7 +648,8 @@ function renderCompare() {
   const b = state.countries.find((c) => c.tag === state.compareTagB);
 
   if (!a || !b) {
-    container.innerHTML = `<div class="empty-state">Select two countries to compare.</div>`;
+    const msg = state.saveData ? 'Select two countries to compare.' : t('emptyNoSave');
+    container.innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
     return;
   }
 
@@ -716,7 +746,8 @@ function renderInspector() {
 
   if (!c) {
     badgesEl.innerHTML = '';
-    container.innerHTML = `<div class="empty-state">Select a country to inspect.</div>`;
+    const msg = state.saveData ? 'Select a country to inspect.' : t('emptyNoSave');
+    container.innerHTML = `<div class="empty-state">${escapeHtml(msg)}</div>`;
     return;
   }
 
@@ -1258,9 +1289,6 @@ function bindEvents() {
 
   document.getElementById('btnLoadDemo').addEventListener('click', () => {
     state.saveData = createDemoSaveData();
-    const statusEl = document.getElementById('saveStatus');
-    statusEl.className = 'status-badge status-ok';
-    statusEl.textContent = `Demo active (${state.saveData.countries.length} nations)`;
     rebuildDatabasesAndRecalculate();
   });
 
@@ -1502,19 +1530,23 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
+  const chkDrill = document.getElementById('chkIncludeDrill');
+  if (chkDrill) chkDrill.checked = state.includeDrill;
 
   try {
-    const [vanillaRes, pinguRes] = await Promise.all([
+    const [vanillaRes, pinguDb] = await Promise.all([
       fetch('./data/vanilla_fallback.json'),
-      fetch('./data/pingu_mod_data.json')
+      loadModFromHttpDirectory('./data/Pinguin', {
+        modName: 'Paradoxe Pinguine Mod (data/Pinguin)',
+        workshopId: '3598616100'
+      })
     ]);
     if (vanillaRes.ok) state.vanillaFallback = await vanillaRes.json();
-    if (pinguRes.ok) state.builtInPinguDb = await pinguRes.json();
+    state.builtInPinguDb = pinguDb;
   } catch (err) {
-    console.error('Failed to preload data JSON:', err);
+    console.error('Failed to preload Vanilla/Pinguin mod data:', err);
   }
 
-  state.saveData = createDemoSaveData();
   rebuildDatabasesAndRecalculate();
 }
 

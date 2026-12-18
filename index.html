@@ -19,7 +19,7 @@
         <div class="brand-text">
           <h1 class="app-title" data-i18n="appTitle">EU4 Savegame &amp; Mod Country &amp; Army Analyzer</h1>
           <div class="campaign-meta">
-            <span class="meta-pill" id="campaignBadge">Demo Campaign &bull; 1595.01.01</span>
+            <span class="meta-pill" id="campaignBadge">No savegame loaded</span>
             <span class="meta-pill meta-pill-mod" id="activeModBadge">Pinguin Mod #3598616100</span>
           </div>
         </div>
@@ -72,7 +72,7 @@
         <input type="file" id="saveFileInput" accept=".eu4,.zip,.txt" hidden />
         <div class="step-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btnLoadDemo" data-i18n="btnDemo">Load Demo Mode</button>
-          <span class="status-badge status-ok" id="saveStatus">Demo active (12 nations)</span>
+          <span class="status-badge" id="saveStatus">No savegame loaded</span>
         </div>
         <div class="progress-wrap" id="parseProgressWrap">
           <div class="progress-meta">
@@ -109,7 +109,7 @@
           <span class="step-num">3</span>
           <div>
             <h2 class="step-title" data-i18n="step3Title">Mod Data &amp; Pinguin Mod</h2>
-            <p class="step-desc" data-i18n="step3Desc">Preloaded from data/pingu_mod_data.json (#3598616100)</p>
+            <p class="step-desc" data-i18n="step3Desc">Preloaded directly from data/Pinguin/ (#3598616100)</p>
           </div>
         </div>
 
@@ -117,7 +117,7 @@
           <input type="checkbox" id="chkPinguMod" checked />
           <div class="toggle-card-body">
             <span class="toggle-card-title" data-i18n="pinguCheckboxLabel">Use Paradoxe Pinguine Mod (#3598616100)</span>
-            <span class="toggle-card-sub" id="pinguDataStatus">Loaded built-in data/pingu_mod_data.json</span>
+            <span class="toggle-card-sub" id="pinguDataStatus">Loading data/Pinguin/...</span>
           </div>
         </label>
 
@@ -166,7 +166,7 @@
       </div>
 
       <label class="drill-switch" for="chkIncludeDrill" title="Include army average drill combat modifiers (+10% Fire/Shock Dmg, -25% Fire/Shock Dmg Recv. at 100% drill)">
-        <input type="checkbox" id="chkIncludeDrill" checked />
+        <input type="checkbox" id="chkIncludeDrill" />
         <span data-i18n="includeAvgDrill">Include Avg. Drill</span>
       </label>
     </nav>
