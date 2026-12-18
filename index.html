@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU4 Savegame &amp; Mod Country &amp; Army Analyzer</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#d4a84b" stroke-width="1.6" fill="rgba(212,168,75,0.1)"/>
+            <path d="M18 6l3.2 7.2 7.8.8-5.8 5.2 1.6 7.8L18 23l-6.8 4 1.6-7.8L7 14l7.8-.8L18 6z" stroke="#ecc46c" stroke-width="1.5" fill="rgba(212,168,75,0.22)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="app-title" data-i18n="appTitle">EU4 Savegame &amp; Mod Country &amp; Army Analyzer</h1>
+          <div class="campaign-meta">
+            <span class="meta-pill" id="campaignBadge">Demo Campaign &bull; 1595.01.01</span>
+            <span class="meta-pill meta-pill-mod" id="activeModBadge">Pinguin Mod #3598616100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSetup" data-i18n="toggleSetup">Hide Setup</button>
+        <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="btnLangEn" data-lang="en" title="English">
+            <svg class="flag-svg" viewBox="0 0 60 36" width="22" height="14" aria-hidden="true">
+              <clipPath id="flagEnClip"><rect width="60" height="36" rx="2"/></clipPath>
+              <g clip-path="url(#flagEnClip)">
+                <rect width="60" height="36" fill="#012169"/>
+                <path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7"/>
+                <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/>
+                <path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="11"/>
+                <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5"/>
+              </g>
+            </svg>
+            <span>EN</span>
+          </button>
+          <button type="button" class="lang-btn" id="btnLangDe" data-lang="de" title="Deutsch">
+            <svg class="flag-svg" viewBox="0 0 60 36" width="22" height="14" aria-hidden="true">
+              <clipPath id="flagDeClip"><rect width="60" height="36" rx="2"/></clipPath>
+              <g clip-path="url(#flagDeClip)">
+                <rect width="60" height="12" y="0" fill="#111111"/>
+                <rect width="60" height="12" y="12" fill="#DD0000"/>
+                <rect width="60" height="12" y="24" fill="#FFCE00"/>
+              </g>
+            </svg>
+            <span>DE</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="setup-grid" id="setupSection">
+      <article class="setup-card" id="step1Card">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <div>
+            <h2 class="step-title" data-i18n="step1Title">Load Savegame or Demo</h2>
+            <p class="step-desc" data-i18n="step1Desc">Compressed &amp; uncompressed .eu4 files supported</p>
+          </div>
+        </div>
+        <div class="dropzone" id="saveDropzone" tabindex="0">
+          <div class="dropzone-main" data-i18n="saveDropMain">Drop .eu4 savegame here or click to browse</div>
+          <div class="dropzone-sub" data-i18n="saveDropSub">Reads gamestate &amp; meta locally in your browser</div>
+        </div>
+        <input type="file" id="saveFileInput" accept=".eu4,.zip,.txt" hidden />
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnLoadDemo" data-i18n="btnDemo">Load Demo Mode</button>
+          <span class="status-badge status-ok" id="saveStatus">Demo active (12 nations)</span>
+        </div>
+        <div class="progress-wrap" id="parseProgressWrap">
+          <div class="progress-meta">
+            <span id="parseProgressLabel">Parsing savegame...</span>
+            <span id="parseProgressPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="parseProgressFill"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="setup-card" id="step2Card">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <div>
+            <h2 class="step-title" data-i18n="step2Title">Vanilla EU4 Base Data</h2>
+            <p class="step-desc" data-i18n="step2Desc">Built-in 1.37 baseline + optional local common/ folder</p>
+          </div>
+        </div>
+        <div class="info-box" id="vanillaStatusBox">
+          <div class="info-title" data-i18n="vanillaBuiltinActive">Built-in Vanilla 1.37 + Fallback JSON active</div>
+          <div class="info-sub" id="vanillaMetaText">Loaded from data/vanilla_fallback.json</div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn btn-sm" id="btnLoadVanillaFolder" data-i18n="btnVanillaFolder">Select Local EU4 common/ Folder</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetVanilla" data-i18n="btnReset">Reset</button>
+        </div>
+        <input type="file" id="vanillaFolderInput" webkitdirectory multiple hidden />
+      </article>
+
+      <article class="setup-card setup-card-mod" id="step3Card">
+        <div class="step-header">
+          <span class="step-num">3</span>
+          <div>
+            <h2 class="step-title" data-i18n="step3Title">Mod Data &amp; Pinguin Mod</h2>
+            <p class="step-desc" data-i18n="step3Desc">Preloaded from data/pingu_mod_data.json (#3598616100)</p>
+          </div>
+        </div>
+
+        <label class="toggle-card" for="chkPinguMod">
+          <input type="checkbox" id="chkPinguMod" checked />
+          <div class="toggle-card-body">
+            <span class="toggle-card-title" data-i18n="pinguCheckboxLabel">Use Paradoxe Pinguine Mod (#3598616100)</span>
+            <span class="toggle-card-sub" id="pinguDataStatus">Loaded built-in data/pingu_mod_data.json</span>
+          </div>
+        </label>
+
+        <div class="workshop-box">
+          <div class="workshop-path-hint">
+            <span data-i18n="workshopPathLabel">Steam Workshop path:</span>
+            <code id="workshopPathCode">steamapps\workshop\content\236850\3598616100</code>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPinguUpdateCheck" data-i18n="btnPinguUpdate">1-Click Workshop Update Check</button>
+            <button type="button" class="btn btn-sm" id="btnPinguZipCheck" data-i18n="btnPinguZip">Check Mod .zip</button>
+          </div>
+          <input type="file" id="pinguWorkshopFolderInput" webkitdirectory multiple hidden />
+          <input type="file" id="pinguZipInput" accept=".zip" hidden />
+        </div>
+
+        <div class="update-banner" id="pinguUpdateSummary" hidden>
+          <div class="update-banner-text" id="pinguUpdateText"></div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-sm" id="btnOpenPinguDiff" data-i18n="btnOpenDiff">Open Diff View</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnApplyWorkshopData" data-i18n="btnApplyWorkshop">Apply Workshop Data</button>
+            <button type="button" class="btn btn-sm" id="btnDownloadUpdatedPinguJson" data-i18n="btnDownloadPinguJson">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="custom-mod-row">
+          <span class="custom-mod-label" id="customModStatus" data-i18n="noCustomMod">Optional additional mod: none</span>
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModFolder" data-i18n="btnCustomFolder">+ Mod Folder</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModZip" data-i18n="btnCustomZip">+ Mod .zip</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnClearCustomMod" data-i18n="btnClear" hidden>Clear</button>
+          </div>
+          <input type="file" id="customModFolderInput" webkitdirectory multiple hidden />
+          <input type="file" id="customModZipInput" accept=".zip" hidden />
+        </div>
+      </article>
+    </section>
+
+    <nav class="tab-bar" aria-label="Analyzer views">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Main Overview</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="compare" aria-selected="false" data-i18n="tabCompare">Head-to-Head</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="inspector" aria-selected="false" data-i18n="tabInspector">Country Inspector</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="moddiff" aria-selected="false" data-i18n="tabModDiff">Mod Diff</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="export" aria-selected="false" data-i18n="tabExport">CSV / JSON Export</button>
+      </div>
+
+      <label class="drill-switch" for="chkIncludeDrill" title="Include army average drill combat modifiers (+10% Fire/Shock Dmg, -25% Fire/Shock Dmg Recv. at 100% drill)">
+        <input type="checkbox" id="chkIncludeDrill" checked />
+        <span data-i18n="includeAvgDrill">Include Avg. Drill</span>
+      </label>
+    </nav>
+
+    <main class="main-content">
+      <section class="tab-panel active" id="tab-overview">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="searchCountry" class="input-search" placeholder="Search nation, tag or player..." data-i18n-placeholder="searchPlaceholder" />
+            <div class="pill-group" role="group">
+              <button type="button" class="pill-btn active" id="filterAll" data-filter="all" data-i18n="filterAll">All Nations</button>
+              <button type="button" class="pill-btn" id="filterPlayers" data-filter="players" data-i18n="filterPlayers">Players Only</button>
+              <button type="button" class="pill-btn" id="filterGreatPowers" data-filter="gp" data-i18n="filterGP">Great Powers</button>
+            </div>
+            <label class="inline-check" for="chkHideTiny">
+              <input type="checkbox" id="chkHideTiny" checked />
+              <span data-i18n="hideOpms">Hide 0-city / collapsed</span>
+            </label>
+          </div>
+          <div class="kpi-strip" id="overviewKpis"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data-table" id="overviewTable">
+              <thead>
+                <tr>
+                  <th class="col-sticky sortable" data-sort-key="name">
+                    <span data-i18n="colNation">Nation</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="income">
+                    <span data-i18n="colIncome">Income</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="manpower">
+                    <span data-i18n="colManpower">Manpower</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="forcelimit">
+                    <span data-i18n="colForcelimit">Forcelimit</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="morale">
+                    <span data-i18n="colMorale">Morale</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="discipline">
+                    <span data-i18n="colDiscipline">Discipline</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="fireDmg">
+                    <span data-i18n="colFireDmg">Fire Dmg</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="shockDmg">
+                    <span data-i18n="colShockDmg">Shock Dmg</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="moraleDmg">
+                    <span data-i18n="colMoraleDmg">Morale Dmg</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="fireDmgRecv">
+                    <span data-i18n="colFireDmgRecv">Fire Dmg Recv.</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="shockDmgRecv">
+                    <span data-i18n="colShockDmgRecv">Shock Dmg Recv.</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="moraleDmgRecv">
+                    <span data-i18n="colMoraleDmgRecv">Morale Dmg Recv.</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="infCA">
+                    <span data-i18n="colInfCA">Inf. CA</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="cavCA">
+                    <span data-i18n="colCavCA">Cav. CA</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="num sortable" data-sort-key="artCA">
+                    <span data-i18n="colArtCA">Art. CA</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="overviewTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-compare">
+        <div class="compare-controls panel-card">
+          <div class="select-group">
+            <label for="compareSelectA" data-i18n="nationA">Nation A</label>
+            <select id="compareSelectA" class="select-control"></select>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnSwapCompare" title="Swap">&#8646; <span data-i18n="btnSwap">Swap</span></button>
+          <div class="select-group">
+            <label for="compareSelectB" data-i18n="nationB">Nation B</label>
+            <select id="compareSelectB" class="select-control"></select>
+          </div>
+        </div>
+        <div id="compareContent" class="compare-content"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-inspector">
+        <div class="inspector-controls panel-card">
+          <div class="select-group">
+            <label for="inspectorSelect" data-i18n="selectCountry">Select Country</label>
+            <select id="inspectorSelect" class="select-control"></select>
+          </div>
+          <div class="inspector-badges" id="inspectorHeaderBadges"></div>
+        </div>
+        <div id="inspectorContent" class="inspector-content"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-moddiff">
+        <div class="diff-controls panel-card">
+          <div class="pill-group" role="group">
+            <button type="button" class="pill-btn active" id="btnDiffModeVanilla" data-diff-mode="vanilla" data-i18n="diffVanillaVsMod">Vanilla vs. Active Mod</button>
+            <button type="button" class="pill-btn" id="btnDiffModeUpdate" data-diff-mode="update" data-i18n="diffPinguUpdate">Pinguin Workshop Update Diff</button>
+          </div>
+          <select id="diffCategoryFilter" class="select-control select-sm"></select>
+          <input type="search" id="diffSearchInput" class="input-search" placeholder="Filter modifier or key..." data-i18n-placeholder="diffSearchPlaceholder" />
+          <div class="diff-summary-pills" id="diffSummaryPills"></div>
+        </div>
+        <div id="modDiffContent" class="diff-content"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-export">
+        <div class="panel-card export-card">
+          <div class="export-header">
+            <div>
+              <h2 class="section-title" data-i18n="exportTitle">Export Analysis Data</h2>
+              <p class="section-sub" data-i18n="exportDesc">Download or copy structured CSV and JSON data for spreadsheets or external tools.</p>
+            </div>
+            <div class="select-group">
+              <label for="exportScopeSelect" data-i18n="exportScope">Scope</label>
+              <select id="exportScopeSelect" class="select-control select-sm">
+                <option value="filtered" data-i18n="scopeFiltered">Current Filtered Table</option>
+                <option value="all" data-i18n="scopeAll">All Active Countries</option>
+              </select>
+            </div>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btnExportCsv" data-i18n="btnDownloadCsv">Download CSV</button>
+            <button type="button" class="btn" id="btnCopyCsv" data-i18n="btnCopyCsv">Copy CSV</button>
+            <button type="button" class="btn btn-primary" id="btnExportJson" data-i18n="btnDownloadJson">Download JSON</button>
+            <button type="button" class="btn" id="btnCopyJson" data-i18n="btnCopyJson">Copy JSON</button>
+          </div>
+          <div class="export-preview-wrap">
+            <label for="exportPreview" class="preview-label" data-i18n="exportPreviewLabel">Live Export Preview</label>
+            <textarea id="exportPreview" class="export-preview mono" readonly></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/ui.js"></script>
+</body>
+</html>
