@@ -21,7 +21,7 @@ import {
 
 const I18N = {
   en: {
-    appTitle: 'EU4 Savegame & Mod Country & Army Analyzer',
+    appTitle: 'EU4 Nation Overview',
     toggleSetup: 'Hide Setup',
     showSetup: 'Show Setup',
     step1Title: 'Load Savegame or Demo',
@@ -178,7 +178,7 @@ const I18N = {
     emptyNoFilterMatch: 'No nations match current filters.'
   },
   de: {
-    appTitle: 'EU4 Savegame & Mod Country & Army Analyzer',
+    appTitle: 'EU4 Nation Overview',
     toggleSetup: 'Setup ausblenden',
     showSetup: 'Setup einblenden',
     step1Title: 'Savegame oder Demo laden',
