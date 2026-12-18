@@ -47,7 +47,7 @@ const I18N = {
     btnCustomFolder: '+ Mod Folder',
     btnCustomZip: '+ Mod .zip',
     btnClear: 'Clear',
-    tabOverview: 'Main Overview',
+    tabOverview: 'Nation Overview & Ranking',
     tabCompare: 'Head-to-Head',
     tabInspector: 'Country Inspector',
     tabModDiff: 'Mod Diff',
@@ -57,7 +57,7 @@ const I18N = {
     filterAll: 'All Nations',
     filterPlayers: 'Players Only',
     filterGP: 'Great Powers',
-    hideOpms: 'Hide 0-city / collapsed',
+    hideOpms: 'Hide dead',
     colNation: 'Nation',
     colIncome: 'Income',
     colManpower: 'Manpower',
@@ -73,6 +73,35 @@ const I18N = {
     colInfCA: 'Inf. CA',
     colCavCA: 'Cav. CA',
     colArtCA: 'Art. CA',
+    subtabMain: 'Main',
+    subtabMilitary: 'Military',
+    subtabEconomy: 'Economy',
+    colProvinces: 'Provinces',
+    colAvgDev: 'Avg. Dev',
+    colTax: 'Tax',
+    colProd: 'Prod.',
+    colTrade: 'Trade',
+    colGold: 'Gold',
+    colBalance: 'Balance',
+    colTreasury: 'Treasury',
+    colLoans: 'Loans',
+    colInflation: 'Inflation',
+    colAutonomy: 'Autonomy',
+    colGovCap: 'Gov. Cap',
+    colBuildingValue: 'Building Value',
+    buildingsUnit: 'buildings',
+    colInnov: 'Innov.',
+    expenses: 'Monthly Expenses',
+    colDev: 'Dev',
+    colDebt: 'Debt',
+    colArmy: 'Army',
+    colNavy: 'Navy',
+    colTactics: 'Tactics',
+    colSiege: 'Siege',
+    colMpRecov: 'MP Recov.',
+    colArmyTrad: 'Army Trad.',
+    colProf: 'Prof.',
+    colAvgDrill: 'Avg. Drill',
     nationA: 'Nation A',
     nationB: 'Nation B',
     btnSwap: 'Swap',
@@ -175,7 +204,7 @@ const I18N = {
     btnCustomFolder: '+ Mod-Ordner',
     btnCustomZip: '+ Mod-.zip',
     btnClear: 'Entfernen',
-    tabOverview: 'Hauptübersicht',
+    tabOverview: 'Nationen-Übersicht & Ranking',
     tabCompare: 'Direktvergleich',
     tabInspector: 'Länder-Inspektor',
     tabModDiff: 'Mod Diff',
@@ -185,7 +214,7 @@ const I18N = {
     filterAll: 'Alle Nationen',
     filterPlayers: 'Nur Spieler',
     filterGP: 'Großmächte',
-    hideOpms: '0-Stadt / kollabierte ausblenden',
+    hideOpms: 'Tote ausblenden',
     colNation: 'Nation',
     colIncome: 'Income',
     colManpower: 'Manpower',
@@ -201,6 +230,35 @@ const I18N = {
     colInfCA: 'Inf. CA',
     colCavCA: 'Cav. CA',
     colArtCA: 'Art. CA',
+    subtabMain: 'Main',
+    subtabMilitary: 'Militär',
+    subtabEconomy: 'Wirtschaft',
+    colProvinces: 'Provinzen',
+    colAvgDev: 'Ø Entw.',
+    colTax: 'Steuern',
+    colProd: 'Prod.',
+    colTrade: 'Handel',
+    colGold: 'Gold',
+    colBalance: 'Bilanz',
+    colTreasury: 'Schatz',
+    colLoans: 'Kredite',
+    colInflation: 'Inflation',
+    colAutonomy: 'Ø Auton.',
+    colGovCap: 'Reg.-Kap.',
+    colBuildingValue: 'Gebäudewert',
+    buildingsUnit: 'Gebäude',
+    colInnov: 'Innov.',
+    expenses: 'Monatsausgaben',
+    colDev: 'Entw.',
+    colDebt: 'Schulden',
+    colArmy: 'Armee',
+    colNavy: 'Flotte',
+    colTactics: 'Taktik',
+    colSiege: 'Belag.',
+    colMpRecov: 'MP-Erh.',
+    colArmyTrad: 'Armeetrad.',
+    colProf: 'Prof.',
+    colAvgDrill: 'Ø-Drill',
     nationA: 'Nation A',
     nationB: 'Nation B',
     btnSwap: 'Tauschen',
@@ -302,7 +360,8 @@ const state = {
   countries: [],
   includeDrill: false,
   search: '',
-  filterMode: 'all',
+  overviewSubtab: 'main',
+  filterMode: 'players',
   hideTiny: true,
   sortKey: 'forcelimit',
   sortDir: 'desc',
@@ -316,7 +375,7 @@ const state = {
   updateDiffResult: null
 };
 
-const LOWER_IS_BETTER = new Set(['fireDmgRecv', 'shockDmgRecv', 'moraleDmgRecv', 'landMaintenance', 'totalDebt']);
+const LOWER_IS_BETTER = new Set(['fireDmgRecv', 'shockDmgRecv', 'moraleDmgRecv', 'landMaintenance', 'totalDebt', 'loanCount', 'inflation', 'avgAutonomy']);
 
 /* =========================================================================
    3. HELPERS & FORMATTING
@@ -361,6 +420,102 @@ function getValueClass(val, inverseBetter = false) {
   return good ? 'val-pos' : 'val-neg';
 }
 
+const OVERVIEW_COLUMNS = {
+  development: {
+    labelKey: 'colDev',
+    getValue: (c) => Number(c.development || 0),
+    render: (c) => `${Math.round(c.development || 0)}`,
+    title: (c) => ((c.taxDev + c.prodDev + c.mpDev) > 0 ? `Tax ${c.taxDev} / Prod ${c.prodDev} / MP ${c.mpDev}` : '')
+  },
+  provincesCount: { labelKey: 'colProvinces', getValue: (c) => Number(c.provincesCount || 0), render: (c) => `${c.provincesCount}`, cls: () => 'val-gold' },
+  avgDev: { labelKey: 'colAvgDev', getValue: (c) => Number(c.avgDev || 0), render: (c) => c.avgDev.toFixed(1) },
+  taxIncome: { labelKey: 'colTax', getValue: (c) => Number(c.taxIncome || 0), render: (c) => fmtDucats(c.taxIncome) },
+  prodIncome: { labelKey: 'colProd', getValue: (c) => Number(c.prodIncome || 0), render: (c) => fmtDucats(c.prodIncome) },
+  tradeIncome: { labelKey: 'colTrade', getValue: (c) => Number(c.tradeIncome || 0), render: (c) => fmtDucats(c.tradeIncome) },
+  goldIncome: { labelKey: 'colGold', getValue: (c) => Number(c.goldIncome || 0), render: (c) => fmtDucats(c.goldIncome) },
+  netIncome: {
+    labelKey: 'colBalance',
+    getValue: (c) => Number(c.netIncome || 0),
+    render: (c) => `${c.netIncome >= 0 ? '+' : ''}${fmtDucats(c.netIncome)}`,
+    cls: (c) => (c.netIncome >= 0 ? 'val-pos' : 'val-neg'),
+    title: (c) => `${t('expenses')}: ${fmtDucats(c.monthlyExpense)}`
+  },
+  treasury: { labelKey: 'colTreasury', getValue: (c) => Number(c.treasury || 0), render: (c) => fmtDucats(c.treasury) },
+  loanCount: { labelKey: 'colLoans', getValue: (c) => Number(c.debt?.loanCount || 0), render: (c) => `${c.debt?.loanCount || 0}` },
+  inflation: { labelKey: 'colInflation', getValue: (c) => Number(c.inflation || 0), render: (c) => `${c.inflation.toFixed(2)}%`, cls: (c) => (c.inflation >= 2 ? 'val-neg' : '') },
+  avgAutonomy: { labelKey: 'colAutonomy', getValue: (c) => Number(c.avgAutonomy || 0), render: (c) => `${c.avgAutonomy.toFixed(1)}%` },
+  usedGovCap: { labelKey: 'colGovCap', getValue: (c) => Number(c.usedGovCap || 0), render: (c) => `${Math.round(c.usedGovCap)}` },
+  buildingValue: {
+    labelKey: 'colBuildingValue',
+    getValue: (c) => Number(c.buildingValue || 0),
+    render: (c) => `${Math.round(c.buildingValue || 0).toLocaleString(state.lang === 'de' ? 'de-DE' : 'en-US')}`,
+    title: (c) => `${c.buildingCount || 0} ${t('buildingsUnit')}`
+  },
+  innovativeness: { labelKey: 'colInnov', getValue: (c) => Number(c.innovativeness || 0), render: (c) => c.innovativeness.toFixed(1) },
+  income: { labelKey: 'colIncome', getValue: (c) => Number(c.income || 0), render: (c) => fmtDucats(c.income) },
+  totalDebt: {
+    labelKey: 'colDebt',
+    getValue: (c) => Number(c.debt?.totalDebt || 0),
+    render: (c) => `${fmtDucats(c.debt?.totalDebt || 0)}`,
+    cls: (c) => ((c.debt?.totalDebt || 0) > 0 ? 'val-neg' : 'val-muted'),
+    title: (c) => `${c.debt?.loanCount || 0} ${t('loans')} (${c.debt?.estateLoanCount || 0} ${t('estateLoans')})`
+  },
+  manpower: { labelKey: 'colManpower', getValue: (c) => Number(c.manpower || 0), render: (c) => fmtManpower(c.manpower) },
+  forcelimit: { labelKey: 'colForcelimit', getValue: (c) => Number(c.forcelimit || 0), render: (c) => `${Math.round(c.forcelimit)}`, cls: () => 'val-gold', title: (c) => c.forcelimit.toFixed(1) },
+  armyTotal: {
+    labelKey: 'colArmy',
+    getValue: (c) => Number(c.army?.total || 0),
+    render: (c) => `${c.army?.total || 0}`,
+    title: (c) => `Inf ${c.army?.infantry || 0} / Cav ${c.army?.cavalry || 0} / Art ${c.army?.artillery || 0} (${t('mercenaries')}: ${c.army?.mercenaries || 0})`
+  },
+  navyTotal: {
+    labelKey: 'colNavy',
+    getValue: (c) => Number(c.navy?.total || 0),
+    render: (c) => `${c.navy?.total || 0}`,
+    title: (c) => `H ${c.navy?.heavy || 0} / L ${c.navy?.light || 0} / G ${c.navy?.galley || 0} / T ${c.navy?.transport || 0}`
+  },
+  morale: { labelKey: 'colMorale', getValue: (c) => Number(c.morale || 0), render: (c) => c.morale.toFixed(2), cls: () => 'val-gold' },
+  discipline: { labelKey: 'colDiscipline', getValue: (c) => Number(c.discipline || 0), render: (c) => `${c.discipline.toFixed(1)}%`, cls: (c) => (c.discipline >= 110 ? 'val-pos' : '') },
+  tactics: { labelKey: 'colTactics', getValue: (c) => Number(c.tactics || 0), render: (c) => c.tactics.toFixed(2) },
+  fireDmg: { labelKey: 'colFireDmg', getValue: (c) => Number(c.fireDmg || 0), render: (c) => fmtSignedPct(c.fireDmg), cls: (c) => getValueClass(c.fireDmg) },
+  shockDmg: { labelKey: 'colShockDmg', getValue: (c) => Number(c.shockDmg || 0), render: (c) => fmtSignedPct(c.shockDmg), cls: (c) => getValueClass(c.shockDmg) },
+  moraleDmg: { labelKey: 'colMoraleDmg', getValue: (c) => Number(c.moraleDmg || 0), render: (c) => fmtSignedPct(c.moraleDmg), cls: (c) => getValueClass(c.moraleDmg) },
+  fireDmgRecv: { labelKey: 'colFireDmgRecv', getValue: (c) => Number(c.fireDmgRecv || 0), render: (c) => fmtSignedPct(c.fireDmgRecv), cls: (c) => getValueClass(c.fireDmgRecv, true) },
+  shockDmgRecv: { labelKey: 'colShockDmgRecv', getValue: (c) => Number(c.shockDmgRecv || 0), render: (c) => fmtSignedPct(c.shockDmgRecv), cls: (c) => getValueClass(c.shockDmgRecv, true) },
+  moraleDmgRecv: { labelKey: 'colMoraleDmgRecv', getValue: (c) => Number(c.moraleDmgRecv || 0), render: (c) => fmtSignedPct(c.moraleDmgRecv), cls: (c) => getValueClass(c.moraleDmgRecv, true) },
+  infCA: { labelKey: 'colInfCA', getValue: (c) => Number(c.infCA || 0), render: (c) => fmtSignedPct(c.infCA), cls: (c) => getValueClass(c.infCA) },
+  cavCA: { labelKey: 'colCavCA', getValue: (c) => Number(c.cavCA || 0), render: (c) => fmtSignedPct(c.cavCA), cls: (c) => getValueClass(c.cavCA) },
+  artCA: { labelKey: 'colArtCA', getValue: (c) => Number(c.artCA || 0), render: (c) => fmtSignedPct(c.artCA), cls: (c) => getValueClass(c.artCA) },
+  siegeAbility: { labelKey: 'colSiege', getValue: (c) => Number(c.siegeAbility || 0), render: (c) => fmtSignedPct(c.siegeAbility), cls: (c) => getValueClass(c.siegeAbility) },
+  manpowerRecovery: { labelKey: 'colMpRecov', getValue: (c) => Number(c.manpowerRecovery || 0), render: (c) => fmtSignedPct(c.manpowerRecovery), cls: (c) => getValueClass(c.manpowerRecovery) },
+  armyTradition: { labelKey: 'colArmyTrad', getValue: (c) => Number(c.armyTradition || 0), render: (c) => c.armyTradition.toFixed(1) },
+  armyProfessionalism: { labelKey: 'colProf', getValue: (c) => Number(c.armyProfessionalism || 0), render: (c) => `${c.armyProfessionalism.toFixed(1)}%` },
+  avgDrill: { labelKey: 'colAvgDrill', getValue: (c) => Number(c.avgDrill || 0), render: (c) => `${c.avgDrill.toFixed(1)}%` }
+};
+
+const OVERVIEW_SUBVIEWS = {
+  main: [
+    'development', 'income', 'totalDebt', 'manpower', 'forcelimit',
+    'armyTotal', 'navyTotal', 'morale', 'discipline', 'tactics', 'avgDrill'
+  ],
+  military: [
+    'forcelimit', 'armyTotal', 'morale', 'discipline', 'tactics',
+    'fireDmg', 'shockDmg', 'moraleDmg',
+    'fireDmgRecv', 'shockDmgRecv', 'moraleDmgRecv',
+    'infCA', 'cavCA', 'artCA',
+    'siegeAbility', 'manpowerRecovery', 'armyTradition', 'armyProfessionalism', 'avgDrill'
+  ],
+  economy: [
+    'provincesCount', 'development', 'avgDev', 'income', 'taxIncome', 'prodIncome',
+    'tradeIncome', 'goldIncome', 'netIncome', 'treasury', 'totalDebt', 'loanCount',
+    'inflation', 'avgAutonomy', 'usedGovCap', 'buildingValue', 'innovativeness'
+  ]
+};
+
+function getActiveOverviewColKeys() {
+  return OVERVIEW_SUBVIEWS[state.overviewSubtab] || OVERVIEW_SUBVIEWS.main;
+}
+
 function getFilteredSortedCountries() {
   const q = state.search.trim().toLowerCase();
   const list = state.countries.filter((c) => {
@@ -376,12 +531,13 @@ function getFilteredSortedCountries() {
 
   const dir = state.sortDir === 'asc' ? 1 : -1;
   const key = state.sortKey;
+  const colDef = OVERVIEW_COLUMNS[key];
   list.sort((a, b) => {
     if (key === 'name') {
       return a.name.localeCompare(b.name) * dir;
     }
-    const av = Number(a[key] ?? 0);
-    const bv = Number(b[key] ?? 0);
+    const av = colDef ? colDef.getValue(a) : Number(a[key] ?? 0);
+    const bv = colDef ? colDef.getValue(b) : Number(b[key] ?? 0);
     if (av !== bv) return (av - bv) * dir;
     return a.name.localeCompare(b.name);
   });
@@ -557,35 +713,37 @@ function renderAll() {
    ========================================================================= */
 
 function renderOverview() {
+  const thead = document.getElementById('overviewThead');
   const tbody = document.getElementById('overviewTbody');
-  const kpiStrip = document.getElementById('overviewKpis');
-  const rows = getFilteredSortedCountries();
+  const colKeys = getActiveOverviewColKeys();
 
-  // Update sort indicators
-  document.querySelectorAll('#overviewTable thead th.sortable').forEach((th) => {
-    const key = th.getAttribute('data-sort-key');
-    const isSorted = key === state.sortKey;
-    th.classList.toggle('sorted', isSorted);
-    const ind = th.querySelector('.sort-indicator');
-    if (ind) {
-      ind.textContent = isSorted ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
-    }
+  document.querySelectorAll('.subtab-btn[data-subtab]').forEach((btn) => {
+    const active = btn.getAttribute('data-subtab') === state.overviewSubtab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
   });
 
-  const playerCount = rows.filter((r) => r.human).length;
-  const avgDisc = rows.length ? `${(rows.reduce((s, r) => s + r.discipline, 0) / rows.length).toFixed(1)}%` : '—';
-  const topMorale = rows.length ? Math.max(...rows.map((r) => r.morale)).toFixed(2) : '—';
+  const sortIndicator = (key) => (key === state.sortKey ? (state.sortDir === 'asc' ? '▲' : '▼') : '');
+  const headerCells = [
+    `<th class="col-sticky sortable ${state.sortKey === 'name' ? 'sorted' : ''}" data-sort-key="name">
+      <span>${escapeHtml(t('colNation'))}</span>
+      <span class="sort-indicator">${sortIndicator('name')}</span>
+    </th>`,
+    ...colKeys.map((key) => {
+      const col = OVERVIEW_COLUMNS[key];
+      const sorted = key === state.sortKey;
+      return `<th class="num sortable ${sorted ? 'sorted' : ''}" data-sort-key="${escapeHtml(key)}">
+        <span>${escapeHtml(t(col.labelKey))}</span>
+        <span class="sort-indicator">${sortIndicator(key)}</span>
+      </th>`;
+    })
+  ];
+  thead.innerHTML = `<tr>${headerCells.join('')}</tr>`;
 
-  kpiStrip.innerHTML = [
-    `<span class="kpi-pill">${escapeHtml(t('countriesCount'))}: <strong>${rows.length}</strong></span>`,
-    `<span class="kpi-pill">${escapeHtml(t('playersCount'))}: <strong>${playerCount}</strong></span>`,
-    `<span class="kpi-pill">${escapeHtml(t('avgDiscipline'))}: <strong>${avgDisc}</strong></span>`,
-    `<span class="kpi-pill">${escapeHtml(t('maxMorale'))}: <strong>${topMorale}</strong></span>`
-  ].join('');
-
+  const rows = getFilteredSortedCountries();
   if (rows.length === 0) {
     const emptyMsg = state.saveData ? t('emptyNoFilterMatch') : t('emptyNoSave');
-    tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:28px;color:var(--text-muted);">${escapeHtml(emptyMsg)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${colKeys.length + 1}" style="text-align:center;padding:28px;color:var(--text-muted);">${escapeHtml(emptyMsg)}</td></tr>`;
     return;
   }
 
@@ -601,38 +759,33 @@ function renderOverview() {
       c.hegemon ? 'Hegemon' : ''
     ].filter(Boolean).join(' • ');
 
+    const metricCells = colKeys.map((key) => {
+      const col = OVERVIEW_COLUMNS[key];
+      const cls = col.cls ? col.cls(c) : '';
+      const titleAttr = col.title ? ` title="${escapeHtml(col.title(c))}"` : '';
+      return `<td class="num ${cls}"${titleAttr}>${escapeHtml(col.render(c))}</td>`;
+    }).join('');
+
     return `
       <tr>
         <td class="col-sticky">
           <div class="nation-cell">
             <div class="nation-main">
               <div class="nation-top">
-                <span class="tag-badge">${escapeHtml(c.tag)}</span>
-                <span class="nation-name">${escapeHtml(c.name)}</span>
+                <button type="button" class="nation-link" data-action="inspect" data-tag="${escapeHtml(c.tag)}" title="${escapeHtml(t('tabInspector'))}">
+                  <span class="tag-badge">${escapeHtml(c.tag)}</span>
+                  <span class="nation-name">${escapeHtml(c.name)}</span>
+                </button>
                 ${playerHtml}
               </div>
               <div class="nation-sub">${escapeHtml(badges)}</div>
             </div>
             <div class="row-actions">
-              <button type="button" class="mini-btn" data-action="inspect" data-tag="${escapeHtml(c.tag)}" title="${escapeHtml(t('tabInspector'))}">Info</button>
               <button type="button" class="mini-btn" data-action="vs" data-tag="${escapeHtml(c.tag)}" title="${escapeHtml(t('tabCompare'))}">VS</button>
             </div>
           </div>
         </td>
-        <td class="num">${fmtDucats(c.income)}</td>
-        <td class="num">${fmtManpower(c.manpower)}</td>
-        <td class="num val-gold">${c.forcelimit.toFixed(1)}</td>
-        <td class="num val-gold">${c.morale.toFixed(2)}</td>
-        <td class="num ${c.discipline >= 110 ? 'val-pos' : ''}">${c.discipline.toFixed(1)}%</td>
-        <td class="num ${getValueClass(c.fireDmg)}">${fmtSignedPct(c.fireDmg)}</td>
-        <td class="num ${getValueClass(c.shockDmg)}">${fmtSignedPct(c.shockDmg)}</td>
-        <td class="num ${getValueClass(c.moraleDmg)}">${fmtSignedPct(c.moraleDmg)}</td>
-        <td class="num ${getValueClass(c.fireDmgRecv, true)}">${fmtSignedPct(c.fireDmgRecv)}</td>
-        <td class="num ${getValueClass(c.shockDmgRecv, true)}">${fmtSignedPct(c.shockDmgRecv)}</td>
-        <td class="num ${getValueClass(c.moraleDmgRecv, true)}">${fmtSignedPct(c.moraleDmgRecv)}</td>
-        <td class="num ${getValueClass(c.infCA)}">${fmtSignedPct(c.infCA)}</td>
-        <td class="num ${getValueClass(c.cavCA)}">${fmtSignedPct(c.cavCA)}</td>
-        <td class="num ${getValueClass(c.artCA)}">${fmtSignedPct(c.artCA)}</td>
+        ${metricCells}
       </tr>
     `;
   }).join('');
@@ -656,7 +809,7 @@ function renderCompare() {
   const metrics = [
     { key: 'income', label: t('colIncome'), fmt: (v) => `${fmtDucats(v)}` },
     { key: 'manpower', label: t('colManpower'), fmt: (v) => fmtManpower(v) },
-    { key: 'forcelimit', label: t('colForcelimit'), fmt: (v) => v.toFixed(1) },
+    { key: 'forcelimit', label: t('colForcelimit'), fmt: (v) => `${Math.round(v)}` },
     { key: 'morale', label: t('colMorale'), fmt: (v) => v.toFixed(2) },
     { key: 'discipline', label: t('colDiscipline'), fmt: (v) => `${v.toFixed(1)}%` },
     { key: 'tactics', label: t('tactics'), fmt: (v) => v.toFixed(2) },
@@ -679,8 +832,10 @@ function renderCompare() {
   const cardHeader = (c, sideCls) => `
     <div class="compare-nation-card ${sideCls}">
       <div class="nation-top">
-        <span class="tag-badge">${escapeHtml(c.tag)}</span>
-        <strong style="font-size:15px;">${escapeHtml(c.name)}</strong>
+        <button type="button" class="nation-link" data-action="inspect" data-tag="${escapeHtml(c.tag)}" title="${escapeHtml(t('tabInspector'))}">
+          <span class="tag-badge">${escapeHtml(c.tag)}</span>
+          <strong class="nation-name" style="font-size:15px;">${escapeHtml(c.name)}</strong>
+        </button>
         ${c.playerNames.length ? `<span class="player-tag">${escapeHtml(c.playerNames.join(', '))}</span>` : ''}
       </div>
       <div class="nation-sub" style="margin-top:6px;">
@@ -819,6 +974,13 @@ function renderInspector() {
         <h3>${escapeHtml(t('economyAndDebt'))}</h3>
         <div class="kv-list">
           <div class="kv-row"><span>${escapeHtml(t('monthlyIncome'))}</span><strong class="val-pos">${fmtDucats(c.income)}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colProvinces'))}</span><strong>${c.provincesCount}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colTax'))} / ${escapeHtml(t('colProd'))} / ${escapeHtml(t('colTrade'))}</span><strong>${fmtDucats(c.taxIncome)} / ${fmtDucats(c.prodIncome)} / ${fmtDucats(c.tradeIncome)}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colBalance'))}</span><strong class="${c.netIncome >= 0 ? 'val-pos' : 'val-neg'}">${c.netIncome >= 0 ? '+' : ''}${fmtDucats(c.netIncome)}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colTreasury'))}</span><strong>${fmtDucats(c.treasury)}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colInflation'))}</span><strong>${c.inflation.toFixed(2)}%</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colGovCap'))}</span><strong>${Math.round(c.usedGovCap)}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colBuildingValue'))}</span><strong>${Math.round(c.buildingValue || 0).toLocaleString(state.lang === 'de' ? 'de-DE' : 'en-US')} (${c.buildingCount || 0})</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('totalDebt'))}</span><strong class="${c.debt.totalDebt > 0 ? 'val-neg' : 'val-pos'}">${fmtDucats(c.debt.totalDebt)}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('loans'))}</span><strong>${c.debt.loanCount} (${c.debt.estateLoanCount} ${escapeHtml(t('estateLoans'))})</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('avgInterest'))}</span><strong>${c.debt.avgInterest.toFixed(2)}%</strong></div>
@@ -848,8 +1010,7 @@ function renderInspector() {
     { key: 'infantry_power', title: t('colInfCA'), total: fmtSignedPct(c.infCA) },
     { key: 'cavalry_power', title: t('colCavCA'), total: fmtSignedPct(c.cavCA) },
     { key: 'artillery_power', title: t('colArtCA'), total: fmtSignedPct(c.artCA) },
-    { key: 'land_forcelimit', title: `${t('colForcelimit')} (Base + Flat)`, total: c.forcelimit.toFixed(1), isFlat: true },
-    { key: 'land_forcelimit_modifier', title: `${t('colForcelimit')} (%)`, total: fmtSignedPct(c.flModifierPct) },
+    { key: 'forcelimit_abs', title: t('colForcelimit'), total: `${Math.round(c.forcelimit)}`, isFlat: true },
     { key: 'global_manpower_modifier', title: `${t('colManpower')} (%)`, total: fmtSignedPct(c.mpModifierPct) }
   ];
 
@@ -864,7 +1025,7 @@ function renderInspector() {
           valText = item.value.toFixed(2);
           cls = 'val-gold';
         } else if (spec.isFlat) {
-          valText = `${item.value >= 0 ? '+' : ''}${item.value.toFixed(2)}`;
+          valText = `${item.value >= 0 ? '+' : ''}${item.value.toFixed(1)}`;
           cls = item.value >= 0 ? 'val-pos' : 'val-neg';
         } else if (spec.isDisc && item.category === 'base') {
           valText = '100.0%';
@@ -1038,7 +1199,7 @@ function buildCsvString(rows) {
       c.tech.mil,
       c.income.toFixed(2),
       Math.round(c.manpower),
-      c.forcelimit.toFixed(1),
+      Math.round(c.forcelimit),
       c.morale.toFixed(2),
       c.discipline.toFixed(2),
       c.fireDmg.toFixed(2),
@@ -1137,6 +1298,7 @@ async function handleSavegameFile(file) {
     statusEl.className = 'status-badge status-ok';
     statusEl.textContent = `${file.name} (${parsed.date}, ${parsed.countries.length} nations)`;
     rebuildDatabasesAndRecalculate();
+    setSetupCollapsed(true);
   } catch (err) {
     progWrap.classList.remove('visible');
     statusEl.className = 'status-badge status-err';
@@ -1226,6 +1388,13 @@ async function runPinguUpdateCheck() {
    11. EVENT WIRING & INITIALIZATION
    ========================================================================= */
 
+function setSetupCollapsed(collapsed) {
+  state.setupCollapsed = Boolean(collapsed);
+  const setupEl = document.getElementById('setupSection');
+  if (setupEl) setupEl.classList.toggle('collapsed', state.setupCollapsed);
+  applyI18nStatic();
+}
+
 function bindEvents() {
   // Language switcher
   document.getElementById('btnLangEn').addEventListener('click', () => {
@@ -1239,9 +1408,7 @@ function bindEvents() {
 
   // Setup collapse toggle
   document.getElementById('btnToggleSetup').addEventListener('click', () => {
-    state.setupCollapsed = !state.setupCollapsed;
-    document.getElementById('setupSection').classList.toggle('collapsed', state.setupCollapsed);
-    applyI18nStatic();
+    setSetupCollapsed(!state.setupCollapsed);
   });
 
   // Tabs
@@ -1290,6 +1457,7 @@ function bindEvents() {
   document.getElementById('btnLoadDemo').addEventListener('click', () => {
     state.saveData = createDemoSaveData();
     rebuildDatabasesAndRecalculate();
+    setSetupCollapsed(true);
   });
 
   // Step 2: Vanilla Folder
@@ -1423,17 +1591,31 @@ function bindEvents() {
     renderOverview();
   });
 
-  document.querySelectorAll('#overviewTable thead th.sortable').forEach((th) => {
-    th.addEventListener('click', () => {
-      const key = th.getAttribute('data-sort-key');
-      if (state.sortKey === key) {
-        state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
-      } else {
-        state.sortKey = key;
-        state.sortDir = key === 'name' ? 'asc' : (LOWER_IS_BETTER.has(key) ? 'asc' : 'desc');
+  document.querySelectorAll('.subtab-btn[data-subtab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sub = btn.getAttribute('data-subtab');
+      if (!OVERVIEW_SUBVIEWS[sub]) return;
+      state.overviewSubtab = sub;
+      const validKeys = OVERVIEW_SUBVIEWS[sub];
+      if (state.sortKey !== 'name' && !validKeys.includes(state.sortKey)) {
+        state.sortKey = sub === 'economy' ? 'income' : 'forcelimit';
+        state.sortDir = 'desc';
       }
       renderOverview();
     });
+  });
+
+  document.getElementById('overviewThead').addEventListener('click', (e) => {
+    const th = e.target.closest('th.sortable');
+    if (!th) return;
+    const key = th.getAttribute('data-sort-key');
+    if (state.sortKey === key) {
+      state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+    } else {
+      state.sortKey = key;
+      state.sortDir = key === 'name' ? 'asc' : (LOWER_IS_BETTER.has(key) ? 'asc' : 'desc');
+    }
+    renderOverview();
   });
 
   // Row quick actions (Inspect / VS)
@@ -1461,6 +1643,15 @@ function bindEvents() {
   });
 
   // Head-to-Head controls
+  document.getElementById('compareContent').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action="inspect"]');
+    if (!btn) return;
+    const tag = btn.getAttribute('data-tag');
+    state.inspectorTag = tag;
+    document.getElementById('inspectorSelect').value = tag;
+    renderInspector();
+    document.querySelector('.tab-btn[data-tab="inspector"]').click();
+  });
   document.getElementById('compareSelectA').addEventListener('change', (e) => {
     state.compareTagA = e.target.value;
     renderCompare();

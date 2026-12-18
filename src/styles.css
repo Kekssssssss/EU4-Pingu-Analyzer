@@ -536,6 +536,41 @@ body {
   display: flex;
 }
 
+/* Overview Subcategories */
+.subtab-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-left: auto;
+}
+
+.subtab-btn {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.subtab-btn:hover {
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.subtab-btn.active {
+  background: var(--gold-dim);
+  border-color: rgba(212, 168, 75, 0.5);
+  color: var(--gold-bright);
+}
+
 /* Toolbar & Filters */
 .toolbar {
   display: flex;
@@ -765,6 +800,29 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.nation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.nation-link:hover .nation-name {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.nation-link:hover .tag-badge {
+  border-color: var(--gold);
 }
 
 .tag-badge {

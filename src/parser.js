@@ -575,6 +575,10 @@ function parseCountryBlock(tag, blockBody, advisorMap, playerMap) {
   const ledger = (c.ledger && typeof c.ledger === 'object') ? c.ledger : {};
   const monthlyIncome = Number(ledger.lastmonthincome ?? c.estimated_monthly_income ?? 0);
   const monthlyExpense = Number(ledger.lastmonthexpense ?? 0);
+  const incTable = Array.isArray(ledger.lastmonthincometable) ? ledger.lastmonthincometable.map(Number) : [];
+  const incomeBreakdown = incTable.length > 0
+    ? { tax: incTable[0] || 0, production: incTable[1] || 0, trade: incTable[2] || 0, gold: incTable[3] || 0 }
+    : null;
 
   const tech = (c.technology && typeof c.technology === 'object') ? c.technology : {};
 
@@ -607,6 +611,12 @@ function parseCountryBlock(tag, blockBody, advisorMap, playerMap) {
     treasury: Number(c.treasury || 0),
     monthlyIncome,
     monthlyExpense,
+    incomeBreakdown,
+    corruption: Number(c.corruption || 0),
+    mercantilism: Number(c.mercantilism || 0),
+    innovativeness: Number(c.innovativeness || 0),
+    usedGovCap: Number(c.used_governing_capacity || 0),
+    avgAutonomy: Number(c.average_autonomy || 0),
     inflation: Number(c.inflation || 0),
     warExhaustion: Number(c.war_exhaustion || 0),
     armyTradition: Number(c.army_tradition || 0),
@@ -963,6 +973,7 @@ export async function parseSavegameFile(input, filename = 'savegame.eu4', onProg
               culture: typeof p.culture === 'string' ? p.culture : '',
               hre: p.hre === true,
               isCity: p.is_city === true,
+              expandInfrastructure: Number(p.expand_infrastructure || 0),
               buildings,
               greatProjects: toArray(p.great_projects).filter((x) => typeof x === 'string')
             };
@@ -1260,12 +1271,22 @@ export function parseModFileIntoDb(category, text, filename, db, countryNames, l
       }
     }
   } else if (category === 'buildings') {
+    const manufactoryCost = typeof parsed.manufactory?.cost === 'number' ? parsed.manufactory.cost : 500;
     for (const [bldKey, block] of Object.entries(parsed)) {
       if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
       const mods = extractBuildingMods(block.modifier);
       if (Object.keys(mods).length > 0) {
         db.buildings[bldKey] = mods;
         count++;
+      }
+      if (bldKey !== 'manufactory') {
+        const cost = typeof block.cost === 'number'
+          ? block.cost
+          : (block.manufactory ? manufactoryCost : null);
+        if (cost !== null) {
+          if (!db.building_costs) db.building_costs = {};
+          db.building_costs[bldKey] = round5(cost);
+        }
       }
     }
   } else if (category === 'government_reforms' || category === 'estate_privileges') {

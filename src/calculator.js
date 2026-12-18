@@ -122,6 +122,45 @@ export const TAG_NAMES = {
   LOT: { en: 'Lotharingia', de: 'Lothringen' }
 };
 
+const BUILTIN_BUILDING_COSTS = {
+  marketplace: 100,
+  workshop: 100,
+  temple: 100,
+  barracks: 100,
+  shipyard: 100,
+  coastal_defence: 100,
+  courthouse: 100,
+  dock: 100,
+  fort_15th: 200,
+  regimental_camp: 200,
+  naval_battery: 200,
+  university: 200,
+  town_hall: 200,
+  cathedral: 300,
+  trade_depot: 300,
+  grand_shipyard: 300,
+  training_fields: 300,
+  drydock: 300,
+  fort_16th: 400,
+  stock_exchange: 400,
+  counting_house: 400,
+  conscription_center: 400,
+  wharf: 500,
+  weapons: 500,
+  textile: 500,
+  plantations: 500,
+  tradecompany: 500,
+  farm_estate: 500,
+  mills: 500,
+  furnace: 500,
+  ramparts: 500,
+  soldier_households: 500,
+  impressment_offices: 500,
+  state_house: 500,
+  fort_17th: 600,
+  fort_18th: 800
+};
+
 export const BUILTIN_EU4_BASELINE = {
   landSharePrivileges: [
     'estate_church_inwards_perfection',
@@ -740,6 +779,7 @@ export const BUILTIN_EU4_BASELINE = {
     },
     estates: {},
     buildings: {},
+    building_costs: { ...BUILTIN_BUILDING_COSTS },
     great_projects: {},
     hegemons: {},
     imperial_reforms: {},
@@ -857,6 +897,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     artillery_power: [],
     land_forcelimit_modifier: [],
     land_forcelimit: [],
+    forcelimit_abs: [],
     global_manpower_modifier: [],
     manpower_recovery_speed: [],
     siege_ability: [],
@@ -1289,15 +1330,33 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   // 14. Province Forcelimit & Buildings Calculation
   const bldDb = cats.buildings || {};
   let provinceFlSum = 0;
+  let listedProvDevSum = 0;
   let buildingFlSum = 0;
   let tradeGoodFlSum = 0;
+  let infraFlSum = 0;
   let calcManpowerBase = 0;
+  let taxDevSum = 0;
+  let prodDevSum = 0;
+  let mpDevSum = 0;
+  let buildingCount = 0;
+  let buildingValueSum = 0;
+  const buildingCostsDb = cats.building_costs || {};
+  const infraFlPerLvl = Number(staticMods.expanded_infrastructure?.land_forcelimit ?? 0.25);
 
   for (const prov of (country.provinces || [])) {
     const autonomyFactor = 1 - clamp(Number(prov.localAutonomy || 0), 0, 100) / 100;
     const provDev = Number(prov.baseTax || 0) + Number(prov.baseProduction || 0) + Number(prov.baseManpower || 0);
+    listedProvDevSum += provDev;
+    taxDevSum += Number(prov.baseTax || 0);
+    prodDevSum += Number(prov.baseProduction || 0);
+    mpDevSum += Number(prov.baseManpower || 0);
+    for (const bKey of (prov.buildings || [])) {
+      buildingCount++;
+      buildingValueSum += Number(buildingCostsDb[bKey] ?? BUILTIN_BUILDING_COSTS[bKey] ?? 0);
+    }
     const baseFl = 0.1 * provDev;
     const tgFl = Number(tgDb[prov.tradeGoods]?.province?.land_forcelimit || 0);
+    const infraFl = Number(prov.expandInfrastructure || 0) * infraFlPerLvl;
     let bldFl = 0;
     let localMpMod = 0;
     let localMpFlat = 0;
@@ -1312,22 +1371,46 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
 
     provinceFlSum += baseFl * autonomyFactor;
     tradeGoodFlSum += tgFl * autonomyFactor;
+    infraFlSum += infraFl * autonomyFactor;
     buildingFlSum += bldFl * autonomyFactor;
     calcManpowerBase += ((Number(prov.baseManpower || 0) * 250 + localMpFlat) * (1 + localMpMod)) * autonomyFactor;
   }
 
+  // Fallback for Demo mode where only sample provinces are listed
+  const totalCountryDev = Number(country.development || 0);
+  if (totalCountryDev > listedProvDevSum + 1) {
+    provinceFlSum += 0.1 * (totalCountryDev - listedProvDevSum);
+  }
+
+  const isSubject = deps.some((dep) => dep.subject === country.tag);
   const vassalFlBonus = Number(sums.vassal_forcelimit_bonus || 0);
   const effectiveSubjectFl = subjectFlFlat * (1 + vassalFlBonus);
 
   addMod('land_forcelimit', 6, 'base', 'Base Capital Forcelimit');
+  if (isSubject) {
+    const subjPenalty = Number(staticMods.subject_nation?.land_forcelimit ?? -3);
+    if (subjPenalty !== 0) addMod('land_forcelimit', subjPenalty, 'subjects', 'Subject Nation Penalty');
+  }
   if (provinceFlSum > 0) addMod('land_forcelimit', provinceFlSum, 'provinces', 'Province Development');
   if (tradeGoodFlSum > 0) addMod('land_forcelimit', tradeGoodFlSum, 'tradegoods', 'Province Trade Goods (Grain, etc.)');
+  if (infraFlSum > 0) addMod('land_forcelimit', infraFlSum, 'provinces', 'Expand Infrastructure');
   if (buildingFlSum > 0) addMod('land_forcelimit', buildingFlSum, 'buildings', 'Regimental Camps & Conscription Centers');
   if (effectiveSubjectFl > 0) addMod('land_forcelimit', effectiveSubjectFl, 'subjects', 'Subjects Forcelimit Contribution');
 
   const totalFlatFl = Number(sums.land_forcelimit || 6);
   const flMod = Number(sums.land_forcelimit_modifier || 0);
   const forcelimit = Math.max(1, totalFlatFl * (1 + flMod));
+
+  // Build unified absolute Forcelimit breakdown (all entries in regiments)
+  breakdowns.forcelimit_abs = breakdowns.land_forcelimit.map((item) => ({ ...item }));
+  for (const modItem of breakdowns.land_forcelimit_modifier) {
+    const sign = modItem.value >= 0 ? '+' : '';
+    breakdowns.forcelimit_abs.push({
+      category: modItem.category,
+      source: `${modItem.source} (${sign}${(modItem.value * 100).toFixed(0)}%)`,
+      value: totalFlatFl * modItem.value
+    });
+  }
 
   // 15. Optional Avg. Drill
   const avgDrill = clamp(Number(country.army?.avgDrill || 0), 0, 100);
@@ -1355,6 +1438,34 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   breakdowns.land_morale.unshift({ category: 'tech', source: `Base (MIL Tech ${milTech})`, value: baseMorale, isBaseMorale: true });
   breakdowns.discipline.unshift({ category: 'base', source: 'Base Discipline', value: 1.0 });
 
+  // Economy metrics
+  const provincesCount = Number(country.numCities || (country.provinces || []).length || 0);
+  const monthlyIncomeVal = Number(country.monthlyIncome || 0);
+  const incBd = country.incomeBreakdown || null;
+  const monthlyExpenseVal = Number(country.monthlyExpense || (country.isDemo ? monthlyIncomeVal * 0.84 : 0));
+  const economy = {
+    provincesCount,
+    avgDev: provincesCount > 0 ? Number(country.development || 0) / provincesCount : 0,
+    taxDev: taxDevSum,
+    prodDev: prodDevSum,
+    mpDev: mpDevSum,
+    taxIncome: incBd ? incBd.tax : monthlyIncomeVal * 0.28,
+    prodIncome: incBd ? incBd.production : monthlyIncomeVal * 0.34,
+    tradeIncome: incBd ? incBd.trade : monthlyIncomeVal * 0.35,
+    goldIncome: incBd ? incBd.gold : 0,
+    monthlyExpense: monthlyExpenseVal,
+    netIncome: monthlyIncomeVal - monthlyExpenseVal,
+    treasury: Number(country.treasury || 0),
+    inflation: Number(country.inflation || 0),
+    corruption: Number(country.corruption || 0),
+    mercantilism: Number(country.mercantilism || 0),
+    innovativeness: Number(country.innovativeness || 0),
+    usedGovCap: Number(country.usedGovCap || Math.round(Number(country.development || 0) * 0.85)),
+    avgAutonomy: Number(country.avgAutonomy || 0),
+    buildingCount: country.buildingCount !== undefined ? Number(country.buildingCount) : buildingCount,
+    buildingValue: country.buildingValue !== undefined ? Number(country.buildingValue) : buildingValueSum
+  };
+
   return {
     tag: country.tag,
     name: getCountryName(country, activeDb, lang),
@@ -1379,6 +1490,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     isMarch,
     hegemon: country.hegemon || null,
     // 14 Overview Columns
+    ...economy,
     income: Number(country.monthlyIncome || 0),
     manpower,
     forcelimit,
@@ -1555,7 +1667,7 @@ export function createDemoSaveData() {
     buildings
   });
 
-  return {
+  const demoData = {
     filename: 'demo_campaign_1595.eu4',
     isDemo: true,
     date: '1595.01.01',
@@ -1834,4 +1946,28 @@ export function createDemoSaveData() {
       }
     ]
   };
+
+  // Realistic economy values for Demo nations (deterministic per tag)
+  demoData.countries.forEach((c, idx) => {
+    const inc = Number(c.monthlyIncome || 0);
+    c.isDemo = true;
+    c.treasury = Math.round(inc * (3 + (idx % 5)));
+    c.monthlyExpense = Math.round(inc * (0.78 + (idx % 4) * 0.05) * 10) / 10;
+    c.incomeBreakdown = {
+      tax: Math.round(inc * (0.26 + (idx % 3) * 0.02) * 10) / 10,
+      production: Math.round(inc * (0.31 + (idx % 4) * 0.02) * 10) / 10,
+      trade: Math.round(inc * (0.36 - (idx % 3) * 0.02) * 10) / 10,
+      gold: idx % 5 === 0 ? Math.round(inc * 0.03 * 10) / 10 : 0
+    };
+    c.inflation = 0.4 + (idx % 6) * 0.35;
+    c.avgAutonomy = 3 + (idx % 7) * 2.5;
+    c.usedGovCap = Math.round(Number(c.development || 0) * (0.8 + (idx % 4) * 0.05));
+    c.innovativeness = 20 + (idx % 8) * 6;
+    c.corruption = (idx % 4) * 0.5;
+    c.mercantilism = 10 + (idx % 6) * 3;
+    c.buildingCount = Math.round(Number(c.numCities || 1) * (2.6 + (idx % 3) * 0.4));
+    c.buildingValue = c.buildingCount * (185 + (idx % 4) * 20);
+  });
+
+  return demoData;
 }

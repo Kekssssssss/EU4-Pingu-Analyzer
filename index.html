@@ -158,7 +158,7 @@
 
     <nav class="tab-bar" aria-label="Analyzer views">
       <div class="tab-list" role="tablist">
-        <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Main Overview</button>
+        <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Nation Overview &amp; Ranking</button>
         <button type="button" class="tab-btn" role="tab" data-tab="compare" aria-selected="false" data-i18n="tabCompare">Head-to-Head</button>
         <button type="button" class="tab-btn" role="tab" data-tab="inspector" aria-selected="false" data-i18n="tabInspector">Country Inspector</button>
         <button type="button" class="tab-btn" role="tab" data-tab="moddiff" aria-selected="false" data-i18n="tabModDiff">Mod Diff</button>
@@ -177,85 +177,26 @@
           <div class="toolbar-left">
             <input type="search" id="searchCountry" class="input-search" placeholder="Search nation, tag or player..." data-i18n-placeholder="searchPlaceholder" />
             <div class="pill-group" role="group">
-              <button type="button" class="pill-btn active" id="filterAll" data-filter="all" data-i18n="filterAll">All Nations</button>
-              <button type="button" class="pill-btn" id="filterPlayers" data-filter="players" data-i18n="filterPlayers">Players Only</button>
+              <button type="button" class="pill-btn" id="filterAll" data-filter="all" data-i18n="filterAll">All Nations</button>
+              <button type="button" class="pill-btn active" id="filterPlayers" data-filter="players" data-i18n="filterPlayers">Players Only</button>
               <button type="button" class="pill-btn" id="filterGreatPowers" data-filter="gp" data-i18n="filterGP">Great Powers</button>
             </div>
             <label class="inline-check" for="chkHideTiny">
               <input type="checkbox" id="chkHideTiny" checked />
-              <span data-i18n="hideOpms">Hide 0-city / collapsed</span>
+              <span data-i18n="hideOpms">Hide dead</span>
             </label>
           </div>
-          <div class="kpi-strip" id="overviewKpis"></div>
+          <div class="subtab-bar" role="tablist" aria-label="Overview categories">
+            <button type="button" class="subtab-btn active" role="tab" data-subtab="main" aria-selected="true" data-i18n="subtabMain">Main</button>
+            <button type="button" class="subtab-btn" role="tab" data-subtab="military" aria-selected="false" data-i18n="subtabMilitary">Military</button>
+            <button type="button" class="subtab-btn" role="tab" data-subtab="economy" aria-selected="false" data-i18n="subtabEconomy">Economy</button>
+          </div>
         </div>
 
         <div class="table-card">
           <div class="table-scroll">
             <table class="data-table" id="overviewTable">
-              <thead>
-                <tr>
-                  <th class="col-sticky sortable" data-sort-key="name">
-                    <span data-i18n="colNation">Nation</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="income">
-                    <span data-i18n="colIncome">Income</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="manpower">
-                    <span data-i18n="colManpower">Manpower</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="forcelimit">
-                    <span data-i18n="colForcelimit">Forcelimit</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="morale">
-                    <span data-i18n="colMorale">Morale</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="discipline">
-                    <span data-i18n="colDiscipline">Discipline</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="fireDmg">
-                    <span data-i18n="colFireDmg">Fire Dmg</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="shockDmg">
-                    <span data-i18n="colShockDmg">Shock Dmg</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="moraleDmg">
-                    <span data-i18n="colMoraleDmg">Morale Dmg</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="fireDmgRecv">
-                    <span data-i18n="colFireDmgRecv">Fire Dmg Recv.</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="shockDmgRecv">
-                    <span data-i18n="colShockDmgRecv">Shock Dmg Recv.</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="moraleDmgRecv">
-                    <span data-i18n="colMoraleDmgRecv">Morale Dmg Recv.</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="infCA">
-                    <span data-i18n="colInfCA">Inf. CA</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="cavCA">
-                    <span data-i18n="colCavCA">Cav. CA</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                  <th class="num sortable" data-sort-key="artCA">
-                    <span data-i18n="colArtCA">Art. CA</span>
-                    <span class="sort-indicator"></span>
-                  </th>
-                </tr>
-              </thead>
+              <thead id="overviewThead"></thead>
               <tbody id="overviewTbody"></tbody>
             </table>
           </div>
