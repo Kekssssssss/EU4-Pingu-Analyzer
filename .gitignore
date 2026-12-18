@@ -1,0 +1,11 @@
+# Große Test-Savegames und Archive nicht versionieren
+test-saves/
+*.eu4
+*.zip
+
+# System- & Editor-Dateien
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+*.log

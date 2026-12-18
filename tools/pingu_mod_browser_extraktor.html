@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pingu Mod Browser-Extraktor (ohne Python)</title>
+  <style>
+    :root {
+      --bg-base: #0b0f17;
+      --bg-surface: #131a26;
+      --bg-elevated: #1a2333;
+      --border: #28354d;
+      --gold: #d4a84b;
+      --gold-bright: #ecc46c;
+      --gold-dim: rgba(212, 168, 75, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.13);
+      --crimson: #f87171;
+      --crimson-dim: rgba(248, 113, 113, 0.13);
+      --text: #e6edf3;
+      --text-muted: #9aa7b8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 34px 20px;
+      text-align: center;
+      background: rgba(11, 15, 23, 0.55);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .dropzone-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dropzone-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-wrap.visible { display: flex; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transition: width 0.1s ease;
+    }
+
+    .status-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-box.visible { display: block; }
+    .status-box.ok { background: var(--emerald-dim); border: 1px solid rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .status-box.err { background: var(--crimson-dim); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
+
+    .result-area {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .result-area.visible { display: flex; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 8px;
+      background: var(--bg-elevated);
+      border-radius: 5px;
+    }
+
+    .stat-count {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #232f45; border-color: #485e85; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(212, 168, 75, 0.28) 0%, rgba(212, 168, 75, 0.14) 100%);
+      border-color: rgba(212, 168, 75, 0.55);
+      color: var(--gold-bright);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, rgba(212, 168, 75, 0.4) 0%, rgba(212, 168, 75, 0.22) 100%);
+      border-color: var(--gold);
+    }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="title">Pingu Mod Extraktor v2 (100 % im Browser, ohne Python)</div>
+      <div class="subtitle">
+        Ziehe deine <strong>Pingu Mod.zip</strong> hier hinein. Alle relevanten Dateien (inkl. <code>government_mechanics</code>,
+        <code>hegemons</code>, <code>imperial_reforms</code>, <code>tradegoods</code>, <code>estates</code>, <code>buildings</code>
+        und Monument-Stufen 1–3) werden direkt im Browser ausgelesen.
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <div class="dropzone-title">Pingu Mod.zip hier ablegen oder klicken</div>
+      <div class="dropzone-sub">Funktioniert komplett lokal und ohne externe Programme</div>
+    </div>
+    <input type="file" id="fileInput" accept=".zip" />
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="progressLabel">Entpacke Archiv...</span>
+        <span id="progressPct" style="font-family:var(--font-mono);">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="status-box" id="statusBox"></div>
+
+    <div class="result-area" id="resultArea">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnCopyExtra">Nur neue Erweiterungen kopieren (kompakt)</button>
+        <button class="btn" id="btnDownloadExtra">pingu_mod_extra.json herunterladen</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnDownload">Komplette pingu_mod_data.json herunterladen</button>
+        <button class="btn" id="btnCopy">Komplette JSON kopieren</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. KONFIGURATION: MILITÄR-MODIFIER & KATEGORIEN
+       ========================================================================= */
+    const KNOWN_MIL_KEYS = new Set([
+      'discipline', 'land_morale', 'military_tactics', 'infantry_power',
+      'cavalry_power', 'artillery_power', 'fire_damage', 'shock_damage',
+      'fire_damage_received', 'shock_damage_received', 'siege_ability',
+      'land_forcelimit_modifier', 'global_manpower_modifier',
+      'manpower_recovery_speed', 'morale_damage', 'morale_damage_received',
+      'backrow_artillery_damage', 'mercenary_discipline', 'land_maintenance_modifier'
+    ]);
+
+    const MIL_INCLUDE_RE = /(discipline|morale|infantry|cavalry|artillery|fire_damage|shock_damage|siege_ability|manpower|forcelimit|tactics|drill|mercenary|leader_land|garrison|attrition|reinforce|movement_speed|combat_width|army_tradition|professionalism|mil_tech|land_maintenance|regiment|assault|fort_defense|defensiveness|offensive_fire|defensive_fire|offensive_shock|defensive_shock|offensive_morale|defensive_morale|cav_to_inf_ratio|cavalry_flanking|artillery_levels_available_vs_fort|artillery_fire|artillery_shock|infantry_fire|infantry_shock|cavalry_fire|cavalry_shock|special_unit_forcelimit)/;
+    const MIL_EXCLUDE_RE = /(naval|ship|galley|heavy_ship|light_ship|transport|sailors|admiral|blockade|privateer)/;
+
+    const BUILDING_KEYS = new Set([
+      'land_forcelimit', 'naval_forcelimit', 'local_manpower_modifier', 'local_manpower',
+      'local_defensiveness', 'fort_level', 'garrison_growth', 'local_garrison_size',
+      'regiment_recruit_speed', 'local_regiment_cost', 'local_hostile_attrition',
+      'local_friendly_movement_speed', 'local_hostile_movement_speed',
+      'local_governing_cost', 'local_governing_cost_increase'
+    ]);
+
+    const CATEGORY_FOLDERS = [
+      'ideas', 'policies', 'event_modifiers', 'static_modifiers',
+      'government_reforms', 'government_mechanics', 'estate_privileges',
+      'estates', 'tradegoods', 'buildings',
+      'great_projects', 'advisortypes', 'religions', 'church_aspects',
+      'personal_deities', 'fetishist_cults', 'ages', 'defender_of_faith',
+      'hegemons', 'imperial_reforms', 'parliament_issues',
+      'triggered_modifiers', 'province_triggered_modifiers',
+      'defines', 'country_tags', 'units'
+    ];
+
+    const EXTRA_CATEGORIES = [
+      'government_mechanics', 'hegemons', 'imperial_reforms',
+      'tradegoods', 'estates', 'buildings', 'great_projects'
+    ];
+
+    const NUMBER_RE = /^-?\d+(?:\.\d+)?$/;
+    const LUA_DEFINE_RE = /^(NDefines\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+)\s*=\s*(-?\d+(?:\.\d+)?)/;
+    const COUNTRY_TAG_RE = /^\s*([A-Z0-9]{3})\s*=\s*"countries\/([^".]+)\.txt"/gm;
+
+    let lastJsonString = '';
+    let lastExtraJsonString = '';
+
+    function isMilKey(key) {
+      return KNOWN_MIL_KEYS.has(key) || (MIL_INCLUDE_RE.test(key) && !MIL_EXCLUDE_RE.test(key));
+    }
+
+    function detectCategory(relPath) {
+      const norm = relPath.replace(/\\/g, '/').toLowerCase();
+      const isTxt = norm.endsWith('.txt');
+      const isLua = norm.endsWith('.lua');
+      if (!isTxt && !isLua) return null;
+      for (const cat of CATEGORY_FOLDERS) {
+        if (norm.includes(`/${cat}/`) || norm.startsWith(`${cat}/`) || norm.includes(`common/${cat}/`)) {
+          if (cat === 'defines' && !isLua) continue;
+          if (cat !== 'defines' && !isTxt) continue;
+          return cat;
+        }
+      }
+      return null;
+    }
+
+    /* =========================================================================
+       2. EIGENSTÄNDIGER PURE-JS ZIP-ENTPACKER (KEINE EXTERNEN BIBLIOTHEKEN)
+       ========================================================================= */
+    async function extractZipEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+      const nameDecoder = new TextDecoder('utf-8');
+
+      // End of Central Directory (EOCD) suchen
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocd = i;
+          break;
+        }
+      }
+      if (eocd === -1) throw new Error('Ungültige ZIP-Datei (kein EOCD-Header gefunden).');
+
+      const totalEntries = view.getUint16(eocd + 10, true);
+      let cdOffset = view.getUint32(eocd + 16, true);
+      const files = [];
+
+      for (let i = 0; i < totalEntries; i++) {
+        if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+        const method = view.getUint16(cdOffset + 10, true);
+        const compSize = view.getUint32(cdOffset + 20, true);
+        const nameLen = view.getUint16(cdOffset + 28, true);
+        const extraLen = view.getUint16(cdOffset + 30, true);
+        const commentLen = view.getUint16(cdOffset + 32, true);
+        const lhOffset = view.getUint32(cdOffset + 42, true);
+
+        const filename = nameDecoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+        cdOffset += 46 + nameLen + extraLen + commentLen;
+
+        if (filename.endsWith('/')) continue; // Verzeichnis überspringen
+        const cat = detectCategory(filename);
+        if (!cat) continue;
+
+        const lhNameLen = view.getUint16(lhOffset + 26, true);
+        const lhExtraLen = view.getUint16(lhOffset + 28, true);
+        const dataStart = lhOffset + 30 + lhNameLen + lhExtraLen;
+        const compressed = bytes.subarray(dataStart, dataStart + compSize);
+
+        files.push({ filename, category: cat, method, compressed });
+      }
+      return files;
+    }
+
+    async function decompressEntry(entry) {
+      if (entry.method === 0) return entry.compressed;
+      if (entry.method === 8) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Dein Browser unterstützt DecompressionStream nicht. Bitte nutze eine aktuelle Version von Chrome, Edge oder Firefox.');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(entry.compressed);
+        writer.close();
+        return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      }
+      throw new Error(`Nicht unterstützte ZIP-Kompression (${entry.method}) bei ${entry.filename}`);
+    }
+
+    /* =========================================================================
+       3. CLAUSEWITZ LEXER & PARSER
+       ========================================================================= */
+    function tokenizeClausewitz(text) {
+      const tokens = [];
+      let i = 0;
+      const n = text.length;
+      const delims = ' \t\r\n{}=#<>!';
+
+      while (i < n) {
+        const ch = text[i];
+        if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') { i++; continue; }
+        if (ch === '#') {
+          const nl = text.indexOf('\n', i);
+          if (nl === -1) break;
+          i = nl + 1;
+          continue;
+        }
+        if (ch === '{' || ch === '}') { tokens.push(ch); i++; continue; }
+        if (ch === '=' || ch === '<' || ch === '>' || ch === '!') {
+          if (i + 1 < n && text[i + 1] === '=') { tokens.push(text.slice(i, i + 2)); i += 2; }
+          else { tokens.push(ch); i++; }
+          continue;
+        }
+        if (ch === '"') {
+          i++;
+          let s = '';
+          while (i < n && text[i] !== '"') {
+            if (text[i] === '\\' && i + 1 < n) { s += text[i + 1]; i += 2; }
+            else { s += text[i++]; }
+          }
+          i++;
+          tokens.push(s);
+          continue;
+        }
+        const start = i;
+        while (i < n && !delims.includes(text[i])) i++;
+        if (i > start) tokens.push(text.slice(start, i));
+      }
+      return tokens;
+    }
+
+    function parseClausewitz(text) {
+      const tokens = tokenizeClausewitz(text);
+      let pos = 0;
+      const total = tokens.length;
+      const ops = new Set(['=', '==', '!=', '<', '>', '<=', '>=']);
+
+      function parseValue() {
+        if (pos >= total) return null;
+        const tok = tokens[pos];
+        if (tok === '{') { pos++; return parseBlock(); }
+        pos++;
+        if (tok === 'yes') return true;
+        if (tok === 'no') return false;
+        if (NUMBER_RE.test(tok)) return parseFloat(tok);
+        return tok;
+      }
+
+      function parseBlock() {
+        const obj = {};
+        const arr = [];
+        let isKv = false;
+        while (pos < total && tokens[pos] !== '}') {
+          if (pos + 1 < total && ops.has(tokens[pos + 1])) {
+            const key = tokens[pos];
+            const op = tokens[pos + 1];
+            pos += 2;
+            const val = parseValue();
+            if (op === '=') {
+              isKv = true;
+              if (Object.prototype.hasOwnProperty.call(obj, key)) {
+                if (!Array.isArray(obj[key])) obj[key] = [obj[key]];
+                obj[key].push(val);
+              } else {
+                obj[key] = val;
+              }
+            } else {
+              arr.push([key, op, val]);
+            }
+          } else {
+            arr.push(parseValue());
+          }
+        }
+        if (pos < total && tokens[pos] === '}') pos++;
+        return isKv ? obj : arr;
+      }
+
+      const res = parseBlock();
+      return (res && typeof res === 'object' && !Array.isArray(res)) ? res : {};
+    }
+
+    /* =========================================================================
+       4. MODIFIER-EXTRAKTION JE KATEGORIE
+       ========================================================================= */
+    function round5(v) { return Math.round(v * 100000) / 100000; }
+
+    function extractMilMods(block) {
+      const mods = {};
+      if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+      for (const [k, v] of Object.entries(block)) {
+        if (typeof v === 'number' && isMilKey(k)) {
+          mods[k] = round5((mods[k] || 0) + v);
+        }
+      }
+      return mods;
+    }
+
+    function extractAllNumericMods(block) {
+      const mods = {};
+      if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+      for (const [k, v] of Object.entries(block)) {
+        if (typeof v === 'number') mods[k] = round5((mods[k] || 0) + v);
+      }
+      return mods;
+    }
+
+    function extractBuildingMods(block) {
+      const mods = {};
+      if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+      for (const [k, v] of Object.entries(block)) {
+        if (typeof v === 'number' && (BUILDING_KEYS.has(k) || isMilKey(k))) {
+          mods[k] = round5((mods[k] || 0) + v);
+        }
+      }
+      return mods;
+    }
+
+    // Rekursiv für verschachtelte scaled_modifier / base_modifier / Arrays in government_mechanics
+    function extractModsFromNode(node) {
+      if (!node) return {};
+      if (Array.isArray(node)) {
+        return mergeMods(...node.map((el) => extractModsFromNode(el)));
+      }
+      if (typeof node === 'object') {
+        return mergeMods(extractMilMods(node), extractModsFromNode(node.modifier));
+      }
+      return {};
+    }
+
+    function mergeMods(...dicts) {
+      const out = {};
+      for (const d of dicts) {
+        if (!d) continue;
+        for (const [k, v] of Object.entries(d)) {
+          out[k] = round5((out[k] || 0) + v);
+        }
+      }
+      const clean = {};
+      for (const [k, v] of Object.entries(out)) {
+        if (Math.abs(v) > 1e-6) clean[k] = v;
+      }
+      return clean;
+    }
+
+    function parseFileIntoDb(category, text, filename, db, countryNames, landSharePrivileges) {
+      if (category === 'defines') {
+        let count = 0;
+        for (const rawLine of text.split(/\r?\n/)) {
+          const line = rawLine.split('--')[0].trim();
+          const m = line.match(LUA_DEFINE_RE);
+          if (m) {
+            db.defines[m[1]] = { value: round5(parseFloat(m[2])) };
+            count++;
+          }
+        }
+        return count;
+      }
+
+      if (category === 'country_tags') {
+        let count = 0;
+        COUNTRY_TAG_RE.lastIndex = 0;
+        let m;
+        while ((m = COUNTRY_TAG_RE.exec(text)) !== null) {
+          const cleanName = m[2].replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
+          countryNames[m[1]] = cleanName;
+          count++;
+        }
+        return count;
+      }
+
+      const parsed = parseClausewitz(text);
+      let count = 0;
+
+      if (category === 'ideas') {
+        const skip = new Set(['trigger', 'free', 'category', 'ai_will_do', 'important', 'effect', 'removed_effect']);
+        for (const [ideaKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const start = extractMilMods(block.start);
+          const bonus = extractMilMods(block.bonus);
+          const slots = [];
+          for (const [sk, sv] of Object.entries(block)) {
+            if (sk === 'start' || sk === 'bonus' || skip.has(sk)) continue;
+            if (sv && typeof sv === 'object' && !Array.isArray(sv)) {
+              slots.push(extractMilMods(sv));
+            }
+          }
+          const hasMil = Object.keys(start).length > 0 || Object.keys(bonus).length > 0 || slots.some((s) => Object.keys(s).length > 0);
+          if (hasMil) {
+            db.ideas[ideaKey] = { start, slots, bonus };
+            count++;
+          }
+        }
+      } else if (category === 'government_mechanics') {
+        // Liest verschachtelte powers -> scaled_modifier/base_modifier/reverse_scaled_modifier -> modifier
+        for (const [mechKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          if (block.powers && typeof block.powers === 'object') {
+            for (const [powerKey, pBlock] of Object.entries(block.powers)) {
+              if (!pBlock || typeof pBlock !== 'object') continue;
+              const entry = {};
+              const scaled = extractModsFromNode(pBlock.scaled_modifier);
+              const base = extractModsFromNode(pBlock.base_modifier);
+              const reverse = extractModsFromNode(pBlock.reverse_scaled_modifier);
+              const range = extractModsFromNode(pBlock.range_modifier);
+              if (Object.keys(scaled).length > 0) entry.scaled = scaled;
+              if (Object.keys(base).length > 0) entry.base = base;
+              if (Object.keys(reverse).length > 0) entry.reverse = reverse;
+              if (Object.keys(range).length > 0) entry.range = range;
+              if (Object.keys(entry).length > 0) {
+                entry.mechanic = mechKey;
+                db.government_mechanics[powerKey] = entry;
+                count++;
+              }
+            }
+          }
+          const direct = mergeMods(extractMilMods(block), extractMilMods(block.modifiers));
+          if (Object.keys(direct).length > 0) {
+            db.government_mechanics[mechKey] = { base: direct };
+            count++;
+          }
+        }
+      } else if (category === 'hegemons') {
+        // Liest base, scale und max komplett (auch Flotten-/Artillerie-Boni)
+        for (const [hegKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const entry = {};
+          const base = extractAllNumericMods(block.base);
+          const scale = extractAllNumericMods(block.scale);
+          const max = extractAllNumericMods(block.max);
+          if (Object.keys(base).length > 0) entry.base = base;
+          if (Object.keys(scale).length > 0) entry.scale = scale;
+          if (Object.keys(max).length > 0) entry.max = max;
+          if (Object.keys(entry).length > 0) {
+            db.hegemons[hegKey] = entry;
+            count++;
+          }
+        }
+      } else if (category === 'imperial_reforms') {
+        // Liest emperor, member, emperor_per_prince, elector, elector_per_prince
+        for (const [refKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const entry = {};
+          for (const sub of ['emperor', 'member', 'emperor_per_prince', 'elector', 'elector_per_prince']) {
+            const mods = extractMilMods(block[sub]);
+            if (Object.keys(mods).length > 0) entry[sub] = mods;
+          }
+          if (Object.keys(entry).length > 0) {
+            db.imperial_reforms[refKey] = entry;
+            count++;
+          }
+        }
+      } else if (category === 'tradegoods') {
+        // Liest Trading-In-Boni (modifier) & Provinz-Boni (province)
+        for (const [goodKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const entry = {};
+          const tradingIn = extractMilMods(block.modifier);
+          const province = extractBuildingMods(block.province);
+          if (Object.keys(tradingIn).length > 0) entry.trading_in = tradingIn;
+          if (Object.keys(province).length > 0) entry.province = province;
+          if (Object.keys(entry).length > 0) {
+            db.tradegoods[goodKey] = entry;
+            count++;
+          }
+        }
+      } else if (category === 'estates') {
+        // Liest Stände-Loyalitäts- und Landbesitz-Modifier (z. B. Kosaken)
+        for (const [estKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const entry = {};
+          const happy = extractMilMods(block.country_modifier_happy);
+          const neutral = extractMilMods(block.country_modifier_neutral);
+          const angry = extractMilMods(block.country_modifier_angry);
+          const land = extractMilMods(block.land_ownership_modifier);
+          if (Object.keys(happy).length > 0) entry.happy = happy;
+          if (Object.keys(neutral).length > 0) entry.neutral = neutral;
+          if (Object.keys(angry).length > 0) entry.angry = angry;
+          if (Object.keys(land).length > 0) entry.land_ownership = land;
+          if (Object.keys(entry).length > 0) {
+            db.estates[estKey] = entry;
+            count++;
+          }
+        }
+      } else if (category === 'buildings') {
+        // Liest Truppenlimit-, Mannstärke-, Festungs- und Rekrutierungs-Gebäude
+        for (const [bldKey, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const mods = extractBuildingMods(block.modifier);
+          if (Object.keys(mods).length > 0) {
+            db.buildings[bldKey] = mods;
+            count++;
+          }
+        }
+      } else if (category === 'government_reforms' || category === 'estate_privileges') {
+        for (const [k, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const landShareMods = extractMilMods(block.modifier_by_land_ownership);
+          if (category === 'estate_privileges' && Object.keys(landShareMods).length > 0) {
+            landSharePrivileges.add(k);
+          }
+          const parts = [
+            extractMilMods(block),
+            extractMilMods(block.modifiers),
+            extractMilMods(block.benefits),
+            landShareMods
+          ];
+          const mods = mergeMods(...parts);
+          if (Object.keys(mods).length > 0) {
+            db[category][k] = mods;
+            count++;
+          }
+        }
+      } else if (category === 'great_projects') {
+        // Liest exakte Stufen 1, 2 und 3 separat aus (t1 / t2 / t3)
+        for (const [k, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const entry = {};
+          const mapTiers = [['tier_1', 't1'], ['tier_2', 't2'], ['tier_3', 't3']];
+          for (const [srcTier, shortKey] of mapTiers) {
+            if (block[srcTier] && typeof block[srcTier].country_modifiers === 'object') {
+              const m = extractMilMods(block[srcTier].country_modifiers);
+              if (Object.keys(m).length > 0) entry[shortKey] = m;
+            }
+          }
+          if (Object.keys(entry).length === 0) {
+            const flat = extractMilMods(block);
+            if (Object.keys(flat).length > 0) entry.t3 = flat;
+          }
+          if (Object.keys(entry).length > 0) {
+            db.great_projects[k] = entry;
+            count++;
+          }
+        }
+      } else if (category === 'religions') {
+        for (const grp of Object.values(parsed)) {
+          if (!grp || typeof grp !== 'object') continue;
+          for (const [rk, rb] of Object.entries(grp)) {
+            if (!rb || typeof rb !== 'object') continue;
+            const mods = extractMilMods(rb.country);
+            if (Object.keys(mods).length > 0) {
+              db.religions[rk] = mods;
+              count++;
+            }
+          }
+        }
+      } else if (category === 'ages') {
+        for (const ageBlock of Object.values(parsed)) {
+          if (!ageBlock || typeof ageBlock !== 'object' || !ageBlock.abilities) continue;
+          for (const [abKey, abBlock] of Object.entries(ageBlock.abilities)) {
+            if (!abBlock || typeof abBlock !== 'object') continue;
+            const mods = extractMilMods(abBlock.modifier);
+            if (Object.keys(mods).length > 0) {
+              db.ages[abKey] = mods;
+              count++;
+            }
+          }
+        }
+      } else if (category === 'units') {
+        const unitKey = filename.replace(/\.txt$/i, '');
+        const pipKeys = ['offensive_fire', 'defensive_fire', 'offensive_shock', 'defensive_shock', 'offensive_morale', 'defensive_morale', 'maneuver'];
+        const pips = {};
+        for (const pk of pipKeys) {
+          if (typeof parsed[pk] === 'number') pips[pk] = parsed[pk];
+        }
+        if (Object.keys(pips).length > 0) {
+          db.units[unitKey] = pips;
+          count++;
+        }
+      } else {
+        for (const [k, block] of Object.entries(parsed)) {
+          if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+          const mods = mergeMods(
+            extractMilMods(block),
+            extractMilMods(block.modifier),
+            extractMilMods(block.effect)
+          );
+          if (Object.keys(mods).length > 0) {
+            db[category][k] = mods;
+            count++;
+          }
+        }
+      }
+      return count;
+    }
+
+    /* =========================================================================
+       5. UI-LOGIK & DATEI-VERARBEITUNG
+       ========================================================================= */
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPct = document.getElementById('progressPct');
+    const progressFill = document.getElementById('progressFill');
+    const statusBox = document.getElementById('statusBox');
+    const resultArea = document.getElementById('resultArea');
+    const statsGrid = document.getElementById('statsGrid');
+    const btnDownload = document.getElementById('btnDownload');
+    const btnCopy = document.getElementById('btnCopy');
+    const btnCopyExtra = document.getElementById('btnCopyExtra');
+    const btnDownloadExtra = document.getElementById('btnDownloadExtra');
+
+    function copyTextFallback(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function downloadJson(filename, jsonStr) {
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showStatus(type, html) {
+      statusBox.className = `status-box visible ${type}`;
+      statusBox.innerHTML = html;
+    }
+
+    function setProgress(visible, label = '', pct = 0) {
+      progressWrap.classList.toggle('visible', visible);
+      if (visible) {
+        progressLabel.textContent = label;
+        progressPct.textContent = `${Math.round(pct)}%`;
+        progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+    }
+
+    async function processZipFile(file) {
+      if (!file) return;
+      resultArea.classList.remove('visible');
+      statusBox.className = 'status-box';
+
+      try {
+        setProgress(true, `Lese ${file.name}...`, 5);
+        const buf = await file.arrayBuffer();
+        const entries = await extractZipEntries(buf);
+        if (entries.length === 0) {
+          setProgress(false);
+          showStatus('err', 'Keine unterstützten <code>common/</code>-Dateien in dieser ZIP-Datei gefunden.');
+          return;
+        }
+
+        const db = {};
+        for (const cat of CATEGORY_FOLDERS) {
+          if (cat !== 'country_tags') db[cat] = {};
+        }
+        const countryNames = {};
+        const landSharePrivileges = new Set();
+        const textDecoder = new TextDecoder('windows-1252');
+        let totalExtracted = 0;
+
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const rawBytes = await decompressEntry(entry);
+          const text = textDecoder.decode(rawBytes);
+          const fname = entry.filename.split('/').pop();
+          totalExtracted += parseFileIntoDb(entry.category, text, fname, db, countryNames, landSharePrivileges);
+
+          if (i % 6 === 0 || i === entries.length - 1) {
+            setProgress(true, `Verarbeite ${fname} (${i + 1}/${entries.length})...`, 10 + ((i + 1) / entries.length) * 88);
+            await new Promise((r) => setTimeout(r, 0));
+          }
+        }
+
+        const compactDb = {};
+        for (const [cat, obj] of Object.entries(db)) {
+          if (Object.keys(obj).length > 0) compactDb[cat] = obj;
+        }
+
+        const landShareList = Array.from(landSharePrivileges).sort();
+
+        const payload = {
+          modName: 'Pinguin Mod',
+          workshopId: '3598616100',
+          scannedFiles: entries.length,
+          countryNames,
+          landSharePrivileges: landShareList,
+          categories: compactDb
+        };
+
+        // Kompaktes Erweiterungs-JSON mit nur den 7 neuen Kategorien + Monument-Stufen + Landanteil-Privilegien
+        const extraCategories = {};
+        for (const cat of EXTRA_CATEGORIES) {
+          if (compactDb[cat]) extraCategories[cat] = compactDb[cat];
+        }
+        const extraPayload = {
+          modName: 'Pinguin Mod (Supplement)',
+          workshopId: '3598616100',
+          landSharePrivileges: landShareList,
+          categories: extraCategories
+        };
+
+        lastJsonString = JSON.stringify(payload);
+        lastExtraJsonString = JSON.stringify(extraPayload);
+        const sizeKb = (new Blob([lastJsonString]).size / 1024).toFixed(1);
+        const extraKb = (new Blob([lastExtraJsonString]).size / 1024).toFixed(1);
+
+        setProgress(false);
+        showStatus(
+          'ok',
+          `<strong>Fertig!</strong> ${entries.length} Dateien ausgewertet, <strong>${totalExtracted}</strong> Einträge extrahiert.<br>` +
+          `Kompaktes Erweiterungs-JSON: <strong>${extraKb} KB</strong> (klicke auf <strong>„Nur neue Erweiterungen kopieren“</strong> und füge es einfach im Chat ein) &bull; ` +
+          `Komplettes JSON: <strong>${sizeKb} KB</strong>.`
+        );
+
+        const rows = Object.entries(compactDb).map(([cat, obj]) => {
+          const isExtra = EXTRA_CATEGORIES.includes(cat);
+          return `<div class="stat-row" style="${isExtra ? 'border:1px solid rgba(52,211,153,0.45);' : ''}"><span>${cat}${isExtra ? ' ★' : ''}</span><span class="stat-count">${Object.keys(obj).length}</span></div>`;
+        });
+        rows.push(`<div class="stat-row" style="border:1px solid rgba(52,211,153,0.45);"><span>landSharePrivs ★</span><span class="stat-count">${landShareList.length}</span></div>`);
+        rows.push(`<div class="stat-row"><span>countryNames</span><span class="stat-count">${Object.keys(countryNames).length}</span></div>`);
+        statsGrid.innerHTML = rows.join('');
+        resultArea.classList.add('visible');
+      } catch (err) {
+        setProgress(false);
+        showStatus('err', `<strong>Fehler:</strong> ${err.message}`);
+      }
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.[0]) processZipFile(e.target.files[0]);
+      fileInput.value = '';
+    });
+
+    ['dragenter', 'dragover'].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    });
+    ['dragleave', 'drop'].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('drag-over'); });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      const f = e.dataTransfer.files?.[0];
+      if (f) processZipFile(f);
+    });
+
+    btnDownload.addEventListener('click', () => {
+      if (!lastJsonString) return;
+      downloadJson('pingu_mod_data.json', lastJsonString);
+    });
+
+    btnDownloadExtra.addEventListener('click', () => {
+      if (!lastExtraJsonString) return;
+      downloadJson('pingu_mod_extra.json', lastExtraJsonString);
+    });
+
+    btnCopyExtra.addEventListener('click', () => {
+      if (!lastExtraJsonString) return;
+      copyTextFallback(lastExtraJsonString);
+      const orig = btnCopyExtra.textContent;
+      btnCopyExtra.textContent = 'Erweiterungen kopiert! Jetzt im Chat einfügen';
+      setTimeout(() => { btnCopyExtra.textContent = orig; }, 2200);
+    });
+
+    btnCopy.addEventListener('click', () => {
+      if (!lastJsonString) return;
+      copyTextFallback(lastJsonString);
+      const orig = btnCopy.textContent;
+      btnCopy.textContent = 'Kopiert!';
+      setTimeout(() => { btnCopy.textContent = orig; }, 1500);
+    });
+  </script>
+</body>
+</html>
