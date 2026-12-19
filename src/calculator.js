@@ -1261,7 +1261,8 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   // 12. March Bonus & Subject Forcelimit Contributions
   const deps = saveData.dependencies || [];
   const devByTag = new Map((saveData.countries || []).map((c) => [c.tag, Number(c.rawDevelopment || c.development || 0)]));
-  let subjectFlFlat = 0;
+  const subjectFlByTag = options.subjectFlByTag || null;
+  const subjectFlEntries = [];
   let isMarch = false;
   let overlordTag = '';
 
@@ -1274,9 +1275,15 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
       }
     }
     if (dep.overlord === country.tag) {
-      if (dep.type === 'vassal' || dep.type === 'client_vassal') subjectFlFlat += 1;
-      else if (dep.type === 'march' || dep.type === 'client_march') subjectFlFlat += 2;
-      else if (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony') subjectFlFlat += 5;
+      const subFl = subjectFlByTag ? Number(subjectFlByTag.get(dep.subject) || 0) : 0;
+      let flat = 0;
+      let sharePct = 0;
+      if (dep.type === 'vassal' || dep.type === 'client_vassal') { flat = 1; sharePct = 0.10; }
+      else if (dep.type === 'march' || dep.type === 'client_march') { flat = 2; sharePct = 0.20; }
+      else if (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony') { flat = 5; sharePct = 0; }
+      if (flat > 0 || sharePct > 0) {
+        subjectFlEntries.push({ tag: dep.subject, type: dep.type, value: flat + sharePct * subFl });
+      }
     }
   }
   if (isMarch) {
@@ -1323,7 +1330,6 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const bldDb = cats.buildings || {};
   let provinceFlSum = 0;
   let listedProvDevSum = 0;
-  let autonomyDevFromProvs = 0;
   let buildingFlSum = 0;
   let tradeGoodFlSum = 0;
   let infraFlSum = 0;
@@ -1340,7 +1346,6 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     const autonomyFactor = 1 - clamp(Number(prov.localAutonomy || 0), 0, 100) / 100;
     const provDev = Number(prov.baseTax || 0) + Number(prov.baseProduction || 0) + Number(prov.baseManpower || 0);
     listedProvDevSum += provDev;
-    autonomyDevFromProvs += provDev * autonomyFactor;
     taxDevSum += Number(prov.baseTax || 0);
     prodDevSum += Number(prov.baseProduction || 0);
     mpDevSum += Number(prov.baseManpower || 0);
@@ -1375,12 +1380,6 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const saveAutonomyDev = Number(country.development || 0);
   if (!country.isDemo && saveAutonomyDev > 0 && listedProvDevSum > 0) {
     provinceFlSum = 0.1 * saveAutonomyDev;
-    if (autonomyDevFromProvs > saveAutonomyDev) {
-      const autonomyScale = clamp(saveAutonomyDev / autonomyDevFromProvs, 0, 1);
-      tradeGoodFlSum *= autonomyScale;
-      infraFlSum *= autonomyScale;
-      buildingFlSum *= autonomyScale;
-    }
   }
 
   // Fallback for Demo mode where only sample provinces are listed
@@ -1391,7 +1390,6 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
 
   const isSubject = deps.some((dep) => dep.subject === country.tag);
   const vassalFlBonus = Number(sums.vassal_forcelimit_bonus || 0);
-  const effectiveSubjectFl = subjectFlFlat * (1 + vassalFlBonus);
 
   addMod('land_forcelimit', 6, 'base', 'Base Capital Forcelimit');
   if (isSubject) {
@@ -1402,7 +1400,10 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   if (tradeGoodFlSum > 0) addMod('land_forcelimit', tradeGoodFlSum, 'tradegoods', 'Province Trade Goods (Grain, etc.)');
   if (infraFlSum > 0) addMod('land_forcelimit', infraFlSum, 'provinces', 'Expand Infrastructure');
   if (buildingFlSum > 0) addMod('land_forcelimit', buildingFlSum, 'buildings', 'Regimental Camps & Conscription Centers');
-  if (effectiveSubjectFl > 0) addMod('land_forcelimit', effectiveSubjectFl, 'subjects', 'Subjects Forcelimit Contribution');
+  for (const sub of subjectFlEntries) {
+    const val = sub.value * (1 + vassalFlBonus);
+    if (val > 0) addMod('land_forcelimit', val, 'subjects', `Subject: ${sub.tag} (${sub.type})`);
+  }
 
   const totalFlatFl = Number(sums.land_forcelimit || 6);
   const flMod = Number(sums.land_forcelimit_modifier || 0);
@@ -1556,7 +1557,18 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
 
 export function calculateAllCountries(saveData, activeDb, options = {}) {
   if (!saveData || !Array.isArray(saveData.countries)) return [];
-  return saveData.countries.map((c) => calculateCountry(c, saveData, activeDb, options));
+  const subjectTags = new Set((saveData.dependencies || []).map((d) => d.subject));
+  const subjectFlByTag = new Map();
+  if (subjectTags.size > 0) {
+    for (const c of saveData.countries) {
+      if (subjectTags.has(c.tag)) {
+        const res = calculateCountry(c, saveData, activeDb, { ...options, subjectFlByTag: null });
+        subjectFlByTag.set(c.tag, res.forcelimit);
+      }
+    }
+  }
+  const passOpts = { ...options, subjectFlByTag };
+  return saveData.countries.map((c) => calculateCountry(c, saveData, activeDb, passOpts));
 }
 
 /* =========================================================================
