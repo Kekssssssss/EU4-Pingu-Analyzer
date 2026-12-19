@@ -1182,8 +1182,8 @@ export function parseModFileIntoDb(category, text, filename, db, countryNames, l
         }
       }
       const hasMil = Object.keys(start).length > 0 || Object.keys(bonus).length > 0 || slots.some((s) => Object.keys(s).length > 0);
+      db.ideas[ideaKey] = { start, slots, bonus };
       if (hasMil) {
-        db.ideas[ideaKey] = { start, slots, bonus };
         count++;
       }
     }

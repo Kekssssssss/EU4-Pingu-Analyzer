@@ -59,7 +59,6 @@ export const TAG_NAMES = {
   ARB: { en: 'Arabia', de: 'Arabien' },
   PER: { en: 'Persia', de: 'Persien' },
   MUG: { en: 'Mughals', de: 'Mogulreich' },
-  MGH: { en: 'Mughals', de: 'Mogulreich' },
   SWE: { en: 'Sweden', de: 'Schweden' },
   DAN: { en: 'Denmark', de: 'Dänemark' },
   NOR: { en: 'Norway', de: 'Norwegen' },
@@ -104,8 +103,6 @@ export const TAG_NAMES = {
   MSA: { en: 'Malaya', de: 'Malaya' },
   AZT: { en: 'Aztec', de: 'Azteken' },
   INC: { en: 'Inca', de: 'Inka' },
-  KAK: { en: 'Kakheti', de: 'Kachetien' },
-  YUK: { en: 'Yarkand', de: 'Yarkand' },
   ICE: { en: 'Iceland', de: 'Island' },
   SCO: { en: 'Scotland', de: 'Schottland' },
   IRE: { en: 'Ireland', de: 'Irland' },
@@ -853,11 +850,11 @@ function clamp(val, min, max) {
 
 function getCountryName(country, activeDb, lang = 'en') {
   if (country.customName) return country.customName;
-  const known = TAG_NAMES[country.tag];
-  if (known) return known[lang] || known.en;
   if (activeDb.countryNames && activeDb.countryNames[country.tag]) {
     return activeDb.countryNames[country.tag];
   }
+  const known = TAG_NAMES[country.tag];
+  if (known) return known[lang] || known.en;
   return country.tag;
 }
 
@@ -1279,7 +1276,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
       let flat = 0;
       let sharePct = 0;
       if (dep.type === 'vassal' || dep.type === 'client_vassal') { flat = 1; sharePct = 0.10; }
-      else if (dep.type === 'march' || dep.type === 'client_march') { flat = 2; sharePct = 0.20; }
+      else if (dep.type === 'march' || dep.type === 'client_march') { flat = 1; sharePct = 0.20; }
       else if (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony') { flat = 5; sharePct = 0; }
       if (flat > 0 || sharePct > 0) {
         subjectFlEntries.push({ tag: dep.subject, type: dep.type, value: flat + sharePct * subFl });
@@ -1330,6 +1327,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const bldDb = cats.buildings || {};
   let provinceFlSum = 0;
   let listedProvDevSum = 0;
+  let autonomyDevFromProvs = 0;
   let buildingFlSum = 0;
   let tradeGoodFlSum = 0;
   let infraFlSum = 0;
@@ -1346,6 +1344,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     const autonomyFactor = 1 - clamp(Number(prov.localAutonomy || 0), 0, 100) / 100;
     const provDev = Number(prov.baseTax || 0) + Number(prov.baseProduction || 0) + Number(prov.baseManpower || 0);
     listedProvDevSum += provDev;
+    autonomyDevFromProvs += provDev * autonomyFactor;
     taxDevSum += Number(prov.baseTax || 0);
     prodDevSum += Number(prov.baseProduction || 0);
     mpDevSum += Number(prov.baseManpower || 0);
@@ -1380,6 +1379,12 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const saveAutonomyDev = Number(country.development || 0);
   if (!country.isDemo && saveAutonomyDev > 0 && listedProvDevSum > 0) {
     provinceFlSum = 0.1 * saveAutonomyDev;
+    if (autonomyDevFromProvs > saveAutonomyDev) {
+      const autonomyScale = clamp(saveAutonomyDev / autonomyDevFromProvs, 0, 1);
+      tradeGoodFlSum *= autonomyScale;
+      infraFlSum *= autonomyScale;
+      buildingFlSum *= autonomyScale;
+    }
   }
 
   // Fallback for Demo mode where only sample provinces are listed
