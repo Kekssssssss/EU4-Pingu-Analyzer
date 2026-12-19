@@ -102,6 +102,7 @@ const I18N = {
     colInnov: 'Innov.',
     expenses: 'Monthly Expenses',
     colDev: 'Dev',
+    colAutonomyDev: 'Dev (autonomy adjusted)',
     colDebt: 'Debt',
     colArmy: 'Army',
     colNavy: 'Navy',
@@ -260,6 +261,7 @@ const I18N = {
     colInnov: 'Innov.',
     expenses: 'Monatsausgaben',
     colDev: 'Entw.',
+    colAutonomyDev: 'Entw. (autonomiebereinigt)',
     colDebt: 'Schulden',
     colArmy: 'Armee',
     colNavy: 'Flotte',
@@ -439,6 +441,14 @@ const OVERVIEW_COLUMNS = {
     render: (c) => `${Math.round(c.development || 0)}`,
     title: (c) => ((c.taxDev + c.prodDev + c.mpDev) > 0 ? `Tax ${c.taxDev} / Prod ${c.prodDev} / MP ${c.mpDev}` : '')
   },
+  autonomyDevelopment: {
+    labelKey: 'colAutonomyDev',
+    getValue: (c) => Number(c.autonomyDevelopment ?? c.development ?? 0),
+    render: (c) => `${Math.round(c.autonomyDevelopment ?? c.development ?? 0)}`,
+    title: (c) => (c.development > 0
+      ? `${((Number(c.autonomyDevelopment ?? c.development ?? 0) / c.development) * 100).toFixed(1)}%`
+      : '')
+  },
   provincesCount: { labelKey: 'colProvinces', getValue: (c) => Number(c.provincesCount || 0), render: (c) => `${c.provincesCount}`, cls: () => 'val-gold' },
   avgDev: { labelKey: 'colAvgDev', getValue: (c) => Number(c.avgDev || 0), render: (c) => c.avgDev.toFixed(1) },
   taxIncome: { labelKey: 'colTax', getValue: (c) => Number(c.taxIncome || 0), render: (c) => fmtDucats(c.taxIncome) },
@@ -473,7 +483,7 @@ const OVERVIEW_COLUMNS = {
     title: (c) => `${c.debt?.loanCount || 0} ${t('loans')} (${c.debt?.estateLoanCount || 0} ${t('estateLoans')})`
   },
   manpower: { labelKey: 'colManpower', getValue: (c) => Number(c.manpower || 0), render: (c) => fmtManpower(c.manpower) },
-  forcelimit: { labelKey: 'colForcelimit', getValue: (c) => Number(c.forcelimit || 0), render: (c) => `${Math.round(c.forcelimit)}`, cls: () => 'val-gold', title: (c) => c.forcelimit.toFixed(1) },
+  forcelimit: { labelKey: 'colForcelimit', getValue: (c) => Number(c.forcelimit || 0), render: (c) => `${Math.floor(c.forcelimit)}`, cls: () => 'val-gold', title: (c) => c.forcelimit.toFixed(1) },
   armyTotal: {
     labelKey: 'colArmy',
     getValue: (c) => Number(c.army?.total || 0),
@@ -518,7 +528,7 @@ const OVERVIEW_SUBVIEWS = {
     'siegeAbility', 'manpowerRecovery', 'armyTradition', 'armyProfessionalism', 'avgDrill'
   ],
   economy: [
-    'provincesCount', 'development', 'avgDev', 'income', 'taxIncome', 'prodIncome',
+    'provincesCount', 'development', 'autonomyDevelopment', 'avgDev', 'income', 'taxIncome', 'prodIncome',
     'tradeIncome', 'goldIncome', 'netIncome', 'treasury', 'totalDebt', 'loanCount',
     'inflation', 'avgAutonomy', 'usedGovCap', 'buildingValue', 'innovativeness'
   ]
@@ -837,7 +847,7 @@ function renderCompare() {
   const metrics = [
     { key: 'income', label: t('colIncome'), fmt: (v) => `${fmtDucats(v)}` },
     { key: 'manpower', label: t('colManpower'), fmt: (v) => fmtManpower(v) },
-    { key: 'forcelimit', label: t('colForcelimit'), fmt: (v) => `${Math.round(v)}` },
+    { key: 'forcelimit', label: t('colForcelimit'), fmt: (v) => `${Math.floor(v)}` },
     { key: 'morale', label: t('colMorale'), fmt: (v) => v.toFixed(2) },
     { key: 'discipline', label: t('colDiscipline'), fmt: (v) => `${v.toFixed(1)}%` },
     { key: 'tactics', label: t('tactics'), fmt: (v) => v.toFixed(2) },
@@ -1003,6 +1013,7 @@ function renderInspector() {
         <div class="kv-list">
           <div class="kv-row"><span>${escapeHtml(t('monthlyIncome'))}</span><strong class="val-pos">${fmtDucats(c.income)}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('colProvinces'))}</span><strong>${c.provincesCount}</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('colDev'))} / ${escapeHtml(t('colAutonomyDev'))}</span><strong>${Math.round(c.development)} / ${Math.round(c.autonomyDevelopment ?? c.development)}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('colTax'))} / ${escapeHtml(t('colProd'))} / ${escapeHtml(t('colTrade'))}</span><strong>${fmtDucats(c.taxIncome)} / ${fmtDucats(c.prodIncome)} / ${fmtDucats(c.tradeIncome)}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('colBalance'))}</span><strong class="${c.netIncome >= 0 ? 'val-pos' : 'val-neg'}">${c.netIncome >= 0 ? '+' : ''}${fmtDucats(c.netIncome)}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('colTreasury'))}</span><strong>${fmtDucats(c.treasury)}</strong></div>
@@ -1038,7 +1049,7 @@ function renderInspector() {
     { key: 'infantry_power', title: t('colInfCA'), total: fmtSignedPct(c.infCA) },
     { key: 'cavalry_power', title: t('colCavCA'), total: fmtSignedPct(c.cavCA) },
     { key: 'artillery_power', title: t('colArtCA'), total: fmtSignedPct(c.artCA) },
-    { key: 'forcelimit_abs', title: t('colForcelimit'), total: `${Math.round(c.forcelimit)}`, isFlat: true },
+    { key: 'forcelimit_abs', title: t('colForcelimit'), total: `${Math.floor(c.forcelimit)}`, isFlat: true },
     { key: 'global_manpower_modifier', title: `${t('colManpower')} (%)`, total: fmtSignedPct(c.mpModifierPct) }
   ];
 

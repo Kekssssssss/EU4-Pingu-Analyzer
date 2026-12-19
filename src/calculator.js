@@ -756,15 +756,7 @@ export const BUILTIN_EU4_BASELINE = {
       ab_backrow_artillery: { backrow_artillery_damage: 0.2 }
     },
     government_reforms: {
-      prussian_monarchy: { discipline: 0.025, global_manpower_modifier: 0.1 },
-      prussian_republic_reform: { discipline: 0.025 },
       militarized_republic_reform: { land_morale: 0.05 },
-      mercenary_leadership_reform: { mercenary_discipline: 0.025, mercenary_manpower: 0.2 },
-      war_economy_reform: { land_maintenance_modifier: -0.05 },
-      quash_noble_power_reform: { global_manpower_modifier: 0.1 },
-      expand_imperial_court_reform: { land_forcelimit_modifier: 0.1 },
-      general_estates_reform: { land_forcelimit_modifier: 0.1 },
-      royal_marines_reform: { special_unit_forcelimit: 0.1 },
       elite_regiments_reform: { infantry_power: 0.05 },
       cossack_registry_reform: { cavalry_power: 0.1 }
     },
@@ -1268,7 +1260,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
 
   // 12. March Bonus & Subject Forcelimit Contributions
   const deps = saveData.dependencies || [];
-  const devByTag = new Map((saveData.countries || []).map((c) => [c.tag, Number(c.development || 0)]));
+  const devByTag = new Map((saveData.countries || []).map((c) => [c.tag, Number(c.rawDevelopment || c.development || 0)]));
   let subjectFlFlat = 0;
   let isMarch = false;
   let overlordTag = '';
@@ -1276,7 +1268,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   for (const dep of deps) {
     if (dep.subject === country.tag && dep.type === 'march') {
       const overlordDev = devByTag.get(dep.overlord) || 0;
-      if (overlordDev > 0 && Number(country.development || 0) < 0.25 * overlordDev) {
+      if (overlordDev > 0 && Number(country.rawDevelopment || country.development || 0) < 0.25 * overlordDev) {
         isMarch = true;
         overlordTag = dep.overlord;
       }
@@ -1331,6 +1323,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
   const bldDb = cats.buildings || {};
   let provinceFlSum = 0;
   let listedProvDevSum = 0;
+  let autonomyDevFromProvs = 0;
   let buildingFlSum = 0;
   let tradeGoodFlSum = 0;
   let infraFlSum = 0;
@@ -1347,6 +1340,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     const autonomyFactor = 1 - clamp(Number(prov.localAutonomy || 0), 0, 100) / 100;
     const provDev = Number(prov.baseTax || 0) + Number(prov.baseProduction || 0) + Number(prov.baseManpower || 0);
     listedProvDevSum += provDev;
+    autonomyDevFromProvs += provDev * autonomyFactor;
     taxDevSum += Number(prov.baseTax || 0);
     prodDevSum += Number(prov.baseProduction || 0);
     mpDevSum += Number(prov.baseManpower || 0);
@@ -1376,8 +1370,21 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     calcManpowerBase += ((Number(prov.baseManpower || 0) * 250 + localMpFlat) * (1 + localMpMod)) * autonomyFactor;
   }
 
+  // Use EU4's exact autonomy-adjusted country.development for real savegames
+  // (accounts for territory/half-state minimum autonomy floors not stored in province local_autonomy)
+  const saveAutonomyDev = Number(country.development || 0);
+  if (!country.isDemo && saveAutonomyDev > 0 && listedProvDevSum > 0) {
+    provinceFlSum = 0.1 * saveAutonomyDev;
+    if (autonomyDevFromProvs > saveAutonomyDev) {
+      const autonomyScale = clamp(saveAutonomyDev / autonomyDevFromProvs, 0, 1);
+      tradeGoodFlSum *= autonomyScale;
+      infraFlSum *= autonomyScale;
+      buildingFlSum *= autonomyScale;
+    }
+  }
+
   // Fallback for Demo mode where only sample provinces are listed
-  const totalCountryDev = Number(country.development || 0);
+  const totalCountryDev = Number(country.rawDevelopment || country.development || 0);
   if (totalCountryDev > listedProvDevSum + 1) {
     provinceFlSum += 0.1 * (totalCountryDev - listedProvDevSum);
   }
@@ -1440,12 +1447,17 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
 
   // Economy metrics
   const provincesCount = Number(country.numCities || (country.provinces || []).length || 0);
+  const realDev = (!country.isDemo && listedProvDevSum > 0)
+    ? listedProvDevSum
+    : Number(country.rawDevelopment || country.development || 0);
+  const autonomyDev = Number(country.development || realDev);
   const monthlyIncomeVal = Number(country.monthlyIncome || 0);
   const incBd = country.incomeBreakdown || null;
   const monthlyExpenseVal = Number(country.monthlyExpense || (country.isDemo ? monthlyIncomeVal * 0.84 : 0));
   const economy = {
     provincesCount,
-    avgDev: provincesCount > 0 ? Number(country.development || 0) / provincesCount : 0,
+    autonomyDevelopment: autonomyDev,
+    avgDev: provincesCount > 0 ? realDev / provincesCount : 0,
     taxDev: taxDevSum,
     prodDev: prodDevSum,
     mpDev: mpDevSum,
@@ -1460,7 +1472,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     corruption: Number(country.corruption || 0),
     mercantilism: Number(country.mercantilism || 0),
     innovativeness: Number(country.innovativeness || 0),
-    usedGovCap: Number(country.usedGovCap || Math.round(Number(country.development || 0) * 0.85)),
+    usedGovCap: Number(country.usedGovCap || Math.round(realDev * 0.85)),
     avgAutonomy: Number(country.avgAutonomy || 0),
     buildingCount: country.buildingCount !== undefined ? Number(country.buildingCount) : buildingCount,
     buildingValue: country.buildingValue !== undefined ? Number(country.buildingValue) : buildingValueSum
@@ -1475,7 +1487,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     isGreatPower: Boolean(country.isGreatPower),
     gpRank: country.gpRank || 0,
     numCities: Number(country.numCities || 0),
-    development: Number(country.development || 0),
+    development: realDev,
     religion: country.religion || '',
     secondaryReligion: country.secondaryReligion || '',
     technologyGroup: country.technologyGroup || 'western',
@@ -1976,7 +1988,9 @@ export function createDemoSaveData() {
     };
     c.inflation = 0.4 + (idx % 6) * 0.35;
     c.avgAutonomy = 3 + (idx % 7) * 2.5;
-    c.usedGovCap = Math.round(Number(c.development || 0) * (0.8 + (idx % 4) * 0.05));
+    c.rawDevelopment = Number(c.development || 0);
+    c.development = Math.round(c.rawDevelopment * (1 - c.avgAutonomy / 100));
+    c.usedGovCap = Math.round(c.rawDevelopment * (0.8 + (idx % 4) * 0.05));
     c.innovativeness = 20 + (idx % 8) * 6;
     c.corruption = (idx % 4) * 0.5;
     c.mercantilism = 10 + (idx % 6) * 3;
