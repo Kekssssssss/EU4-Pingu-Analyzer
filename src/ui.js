@@ -15,6 +15,15 @@ import {
   createDemoSaveData
 } from './calculator.js';
 
+import {
+  COMBAT_I18N,
+  initCombatSimulator,
+  setCombatLanguage,
+  setAvailableCountries,
+  stopCombatPlay,
+  onCombatViewShown
+} from './combat.js';
+
 /* =========================================================================
    1. I18N DICTIONARY (EN DEFAULT, INSTANT SWITCH TO DE)
    ========================================================================= */
@@ -175,7 +184,8 @@ const I18N = {
     noSaveLoaded: 'No savegame loaded',
     demoActiveStatus: 'Demo active ({count} nations)',
     emptyNoSave: 'No savegame loaded yet. Drop a .eu4 file under Step 1 or click "Load Demo Mode".',
-    emptyNoFilterMatch: 'No nations match current filters.'
+    emptyNoFilterMatch: 'No nations match current filters.',
+    ...COMBAT_I18N.en
   },
   de: {
     appTitle: 'EU4 Nation Overview',
@@ -332,7 +342,8 @@ const I18N = {
     noSaveLoaded: 'Kein Savegame geladen',
     demoActiveStatus: 'Demo aktiv ({count} Nationen)',
     emptyNoSave: 'Noch kein Savegame geladen. Ziehe eine .eu4-Datei in Schritt 1 oder klicke auf „Demo-Modus laden“.',
-    emptyNoFilterMatch: 'Keine Nationen entsprechen dem aktuellen Filter.'
+    emptyNoFilterMatch: 'Keine Nationen entsprechen dem aktuellen Filter.',
+    ...COMBAT_I18N.de
   }
 };
 
@@ -345,6 +356,7 @@ const WORKSHOP_REL_PATH = 'steamapps\\workshop\\content\\236850\\3598616100';
 
 const state = {
   lang: 'en',
+  activeTool: 'overview',
   activeTab: 'overview',
   setupCollapsed: false,
   saveData: null,
@@ -595,6 +607,8 @@ function rebuildDatabasesAndRecalculate() {
 
   syncCountrySelectors();
   updateTopBadges();
+  setCombatLanguage(state.lang);
+  setAvailableCountries(state.countries);
   renderAll();
 }
 
@@ -697,6 +711,11 @@ function applyI18nStatic() {
 
   document.getElementById('btnLangEn').classList.toggle('active', state.lang === 'en');
   document.getElementById('btnLangDe').classList.toggle('active', state.lang === 'de');
+
+  const mainTitleEl = document.getElementById('appMainTitle');
+  const titleText = state.activeTool === 'combat' ? t('toolCombat') : t('toolOverview');
+  if (mainTitleEl) mainTitleEl.textContent = titleText;
+  document.title = titleText;
 }
 
 function renderAll() {
@@ -1395,7 +1414,44 @@ function setSetupCollapsed(collapsed) {
   applyI18nStatic();
 }
 
+function switchTool(toolName) {
+  const next = toolName === 'combat' ? 'combat' : 'overview';
+  state.activeTool = next;
+
+  document.querySelectorAll('#toolSwitcher .tool-switch-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-tool') === next;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const overviewView = document.getElementById('tool-view-overview');
+  const combatView = document.getElementById('tool-view-combat');
+  const overviewMeta = document.getElementById('overviewTopMeta');
+  const combatMeta = document.getElementById('combatTopMeta');
+  const toggleSetupBtn = document.getElementById('btnToggleSetup');
+
+  if (overviewView) overviewView.hidden = next !== 'overview';
+  if (combatView) combatView.hidden = next !== 'combat';
+  if (overviewMeta) overviewMeta.hidden = next !== 'overview';
+  if (combatMeta) combatMeta.hidden = next !== 'combat';
+  if (toggleSetupBtn) toggleSetupBtn.hidden = next !== 'overview';
+
+  if (next === 'combat') {
+    onCombatViewShown();
+  } else {
+    stopCombatPlay();
+  }
+  applyI18nStatic();
+}
+
 function bindEvents() {
+  // Top-level tool switcher
+  document.querySelectorAll('#toolSwitcher .tool-switch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchTool(btn.getAttribute('data-tool'));
+    });
+  });
+
   // Language switcher
   document.getElementById('btnLangEn').addEventListener('click', () => {
     state.lang = 'en';
@@ -1411,17 +1467,17 @@ function bindEvents() {
     setSetupCollapsed(!state.setupCollapsed);
   });
 
-  // Tabs
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  // Nation Overview Tabs (scoped to #tool-view-overview)
+  document.querySelectorAll('#tool-view-overview .tab-btn[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetTab = btn.getAttribute('data-tab');
       state.activeTab = targetTab;
-      document.querySelectorAll('.tab-btn').forEach((b) => {
+      document.querySelectorAll('#tool-view-overview .tab-btn[data-tab]').forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      document.querySelectorAll('.tab-panel').forEach((p) => {
+      document.querySelectorAll('#tool-view-overview .tab-panel').forEach((p) => {
         p.classList.toggle('active', p.id === `tab-${targetTab}`);
       });
       if (targetTab === 'export') renderExportPreview();
@@ -1721,6 +1777,8 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
+  initCombatSimulator({ lang: state.lang });
+  switchTool('overview');
   const chkDrill = document.getElementById('chkIncludeDrill');
   if (chkDrill) chkDrill.checked = state.includeDrill;
 

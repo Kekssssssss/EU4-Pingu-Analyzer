@@ -17,13 +17,32 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="app-title" data-i18n="appTitle">EU4 Nation Overview</h1>
-          <div class="campaign-meta">
+          <h1 class="app-title" id="appMainTitle" data-i18n="appTitle">EU4 Nation Overview</h1>
+          <div class="campaign-meta" id="overviewTopMeta">
             <span class="meta-pill" id="campaignBadge">No savegame loaded</span>
             <span class="meta-pill meta-pill-mod" id="activeModBadge">Pinguin Mod #3598616100</span>
           </div>
+          <div class="campaign-meta" id="combatTopMeta" hidden>
+            <span class="meta-pill meta-pill-pinguin" id="combatTopRulesetBadge">Paradoxe Pinguine Mod</span>
+            <span class="meta-pill" id="combatTopSummaryBadge">d6 • 2d/phase • Backline 0%</span>
+          </div>
         </div>
       </div>
+
+      <nav class="tool-switcher" id="toolSwitcher" role="tablist" aria-label="Tools">
+        <button type="button" class="tool-switch-btn active" id="btnToolOverview" role="tab" data-tool="overview" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/>
+          </svg>
+          <span data-i18n="toolOverview">EU4 Nation Overview</span>
+        </button>
+        <button type="button" class="tool-switch-btn" id="btnToolCombat" role="tab" data-tool="combat" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>
+          </svg>
+          <span data-i18n="toolCombat">EU4 Combat Simulator</span>
+        </button>
+      </nav>
 
       <div class="topbar-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSetup" data-i18n="toggleSetup">Hide Setup</button>
@@ -56,220 +75,641 @@
       </div>
     </header>
 
-    <section class="setup-grid" id="setupSection">
-      <article class="setup-card" id="step1Card">
-        <div class="step-header">
-          <span class="step-num">1</span>
-          <div>
-            <h2 class="step-title" data-i18n="step1Title">Load Savegame or Demo</h2>
-            <p class="step-desc" data-i18n="step1Desc">Compressed &amp; uncompressed .eu4 files supported</p>
+    <div id="tool-view-overview" class="tool-view">
+      <section class="setup-grid" id="setupSection">
+        <article class="setup-card" id="step1Card">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <div>
+              <h2 class="step-title" data-i18n="step1Title">Load Savegame or Demo</h2>
+              <p class="step-desc" data-i18n="step1Desc">Compressed &amp; uncompressed .eu4 files supported</p>
+            </div>
           </div>
-        </div>
-        <div class="dropzone" id="saveDropzone" tabindex="0">
-          <div class="dropzone-main" data-i18n="saveDropMain">Drop .eu4 savegame here or click to browse</div>
-          <div class="dropzone-sub" data-i18n="saveDropSub">Reads gamestate &amp; meta locally in your browser</div>
-        </div>
-        <input type="file" id="saveFileInput" accept=".eu4,.zip,.txt" hidden />
-        <div class="step-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btnLoadDemo" data-i18n="btnDemo">Load Demo Mode</button>
-          <span class="status-badge" id="saveStatus">No savegame loaded</span>
-        </div>
-        <div class="progress-wrap" id="parseProgressWrap">
-          <div class="progress-meta">
-            <span id="parseProgressLabel">Parsing savegame...</span>
-            <span id="parseProgressPct" class="mono">0%</span>
+          <div class="dropzone" id="saveDropzone" tabindex="0">
+            <div class="dropzone-main" data-i18n="saveDropMain">Drop .eu4 savegame here or click to browse</div>
+            <div class="dropzone-sub" data-i18n="saveDropSub">Reads gamestate &amp; meta locally in your browser</div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="parseProgressFill"></div>
+          <input type="file" id="saveFileInput" accept=".eu4,.zip,.txt" hidden />
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnLoadDemo" data-i18n="btnDemo">Load Demo Mode</button>
+            <span class="status-badge" id="saveStatus">No savegame loaded</span>
           </div>
-        </div>
-      </article>
+          <div class="progress-wrap" id="parseProgressWrap">
+            <div class="progress-meta">
+              <span id="parseProgressLabel">Parsing savegame...</span>
+              <span id="parseProgressPct" class="mono">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="parseProgressFill"></div>
+            </div>
+          </div>
+        </article>
 
-      <article class="setup-card" id="step2Card">
-        <div class="step-header">
-          <span class="step-num">2</span>
-          <div>
-            <h2 class="step-title" data-i18n="step2Title">Vanilla EU4 Base Data</h2>
-            <p class="step-desc" data-i18n="step2Desc">Built-in 1.37 baseline + optional local common/ folder</p>
+        <article class="setup-card" id="step2Card">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <div>
+              <h2 class="step-title" data-i18n="step2Title">Vanilla EU4 Base Data</h2>
+              <p class="step-desc" data-i18n="step2Desc">Built-in 1.37 baseline + optional local common/ folder</p>
+            </div>
           </div>
-        </div>
-        <div class="info-box" id="vanillaStatusBox">
-          <div class="info-title" data-i18n="vanillaBuiltinActive">Built-in Vanilla 1.37 + Fallback JSON active</div>
-          <div class="info-sub" id="vanillaMetaText">Loaded from data/vanilla_fallback.json</div>
-        </div>
-        <div class="step-actions">
-          <button type="button" class="btn btn-sm" id="btnLoadVanillaFolder" data-i18n="btnVanillaFolder">Select Local EU4 common/ Folder</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnResetVanilla" data-i18n="btnReset">Reset</button>
-        </div>
-        <input type="file" id="vanillaFolderInput" webkitdirectory multiple hidden />
-      </article>
+          <div class="info-box" id="vanillaStatusBox">
+            <div class="info-title" data-i18n="vanillaBuiltinActive">Built-in Vanilla 1.37 + Fallback JSON active</div>
+            <div class="info-sub" id="vanillaMetaText">Loaded from data/vanilla_fallback.json</div>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-sm" id="btnLoadVanillaFolder" data-i18n="btnVanillaFolder">Select Local EU4 common/ Folder</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetVanilla" data-i18n="btnReset">Reset</button>
+          </div>
+          <input type="file" id="vanillaFolderInput" webkitdirectory multiple hidden />
+        </article>
 
-      <article class="setup-card setup-card-mod" id="step3Card">
-        <div class="step-header">
-          <span class="step-num">3</span>
-          <div>
-            <h2 class="step-title" data-i18n="step3Title">Mod Data &amp; Pinguin Mod</h2>
-            <p class="step-desc" data-i18n="step3Desc">Preloaded directly from data/Pinguin/ (#3598616100)</p>
+        <article class="setup-card setup-card-mod" id="step3Card">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <div>
+              <h2 class="step-title" data-i18n="step3Title">Mod Data &amp; Pinguin Mod</h2>
+              <p class="step-desc" data-i18n="step3Desc">Preloaded directly from data/Pinguin/ (#3598616100)</p>
+            </div>
           </div>
+
+          <label class="toggle-card" for="chkPinguMod">
+            <input type="checkbox" id="chkPinguMod" checked />
+            <div class="toggle-card-body">
+              <span class="toggle-card-title" data-i18n="pinguCheckboxLabel">Use Paradoxe Pinguine Mod (#3598616100)</span>
+              <span class="toggle-card-sub" id="pinguDataStatus">Loading data/Pinguin/...</span>
+            </div>
+          </label>
+
+          <div class="workshop-box">
+            <div class="workshop-path-hint">
+              <span data-i18n="workshopPathLabel">Steam Workshop path:</span>
+              <code id="workshopPathCode">steamapps\workshop\content\236850\3598616100</code>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnPinguUpdateCheck" data-i18n="btnPinguUpdate">1-Click Workshop Update Check</button>
+              <button type="button" class="btn btn-sm" id="btnPinguZipCheck" data-i18n="btnPinguZip">Check Mod .zip</button>
+            </div>
+            <input type="file" id="pinguWorkshopFolderInput" webkitdirectory multiple hidden />
+            <input type="file" id="pinguZipInput" accept=".zip" hidden />
+          </div>
+
+          <div class="update-banner" id="pinguUpdateSummary" hidden>
+            <div class="update-banner-text" id="pinguUpdateText"></div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-sm" id="btnOpenPinguDiff" data-i18n="btnOpenDiff">Open Diff View</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplyWorkshopData" data-i18n="btnApplyWorkshop">Apply Workshop Data</button>
+              <button type="button" class="btn btn-sm" id="btnDownloadUpdatedPinguJson" data-i18n="btnDownloadPinguJson">Download JSON</button>
+            </div>
+          </div>
+
+          <div class="custom-mod-row">
+            <span class="custom-mod-label" id="customModStatus" data-i18n="noCustomMod">Optional additional mod: none</span>
+            <div class="step-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModFolder" data-i18n="btnCustomFolder">+ Mod Folder</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModZip" data-i18n="btnCustomZip">+ Mod .zip</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnClearCustomMod" data-i18n="btnClear" hidden>Clear</button>
+            </div>
+            <input type="file" id="customModFolderInput" webkitdirectory multiple hidden />
+            <input type="file" id="customModZipInput" accept=".zip" hidden />
+          </div>
+        </article>
+      </section>
+
+      <nav class="tab-bar" aria-label="Analyzer views">
+        <div class="tab-list" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Nation Overview &amp; Ranking</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="compare" aria-selected="false" data-i18n="tabCompare">Head-to-Head</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="inspector" aria-selected="false" data-i18n="tabInspector">Country Inspector</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="moddiff" aria-selected="false" data-i18n="tabModDiff">Mod Diff</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="export" aria-selected="false" data-i18n="tabExport">CSV / JSON Export</button>
         </div>
 
-        <label class="toggle-card" for="chkPinguMod">
-          <input type="checkbox" id="chkPinguMod" checked />
-          <div class="toggle-card-body">
-            <span class="toggle-card-title" data-i18n="pinguCheckboxLabel">Use Paradoxe Pinguine Mod (#3598616100)</span>
-            <span class="toggle-card-sub" id="pinguDataStatus">Loading data/Pinguin/...</span>
-          </div>
+        <label class="drill-switch" for="chkIncludeDrill" title="Include army average drill combat modifiers (+10% Fire/Shock Dmg, -25% Fire/Shock Dmg Recv. at 100% drill)">
+          <input type="checkbox" id="chkIncludeDrill" />
+          <span data-i18n="includeAvgDrill">Include Avg. Drill</span>
         </label>
+      </nav>
 
-        <div class="workshop-box">
-          <div class="workshop-path-hint">
-            <span data-i18n="workshopPathLabel">Steam Workshop path:</span>
-            <code id="workshopPathCode">steamapps\workshop\content\236850\3598616100</code>
+      <main class="main-content">
+        <section class="tab-panel active" id="tab-overview">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="search" id="searchCountry" class="input-search" placeholder="Search nation, tag or player..." data-i18n-placeholder="searchPlaceholder" />
+              <div class="pill-group" role="group">
+                <button type="button" class="pill-btn" id="filterAll" data-filter="all" data-i18n="filterAll">All Nations</button>
+                <button type="button" class="pill-btn active" id="filterPlayers" data-filter="players" data-i18n="filterPlayers">Players Only</button>
+                <button type="button" class="pill-btn" id="filterGreatPowers" data-filter="gp" data-i18n="filterGP">Great Powers</button>
+              </div>
+              <label class="inline-check" for="chkHideTiny">
+                <input type="checkbox" id="chkHideTiny" checked />
+                <span data-i18n="hideOpms">Hide dead</span>
+              </label>
+            </div>
+            <div class="subtab-bar" role="tablist" aria-label="Overview categories">
+              <button type="button" class="subtab-btn active" role="tab" data-subtab="main" aria-selected="true" data-i18n="subtabMain">Main</button>
+              <button type="button" class="subtab-btn" role="tab" data-subtab="military" aria-selected="false" data-i18n="subtabMilitary">Military</button>
+              <button type="button" class="subtab-btn" role="tab" data-subtab="economy" aria-selected="false" data-i18n="subtabEconomy">Economy</button>
+            </div>
           </div>
-          <div class="step-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="btnPinguUpdateCheck" data-i18n="btnPinguUpdate">1-Click Workshop Update Check</button>
-            <button type="button" class="btn btn-sm" id="btnPinguZipCheck" data-i18n="btnPinguZip">Check Mod .zip</button>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table" id="overviewTable">
+                <thead id="overviewThead"></thead>
+                <tbody id="overviewTbody"></tbody>
+              </table>
+            </div>
           </div>
-          <input type="file" id="pinguWorkshopFolderInput" webkitdirectory multiple hidden />
-          <input type="file" id="pinguZipInput" accept=".zip" hidden />
+        </section>
+
+        <section class="tab-panel" id="tab-compare">
+          <div class="compare-controls panel-card">
+            <div class="select-group">
+              <label for="compareSelectA" data-i18n="nationA">Nation A</label>
+              <select id="compareSelectA" class="select-control"></select>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnSwapCompare" title="Swap">&#8646; <span data-i18n="btnSwap">Swap</span></button>
+            <div class="select-group">
+              <label for="compareSelectB" data-i18n="nationB">Nation B</label>
+              <select id="compareSelectB" class="select-control"></select>
+            </div>
+          </div>
+          <div id="compareContent" class="compare-content"></div>
+        </section>
+
+        <section class="tab-panel" id="tab-inspector">
+          <div class="inspector-controls panel-card">
+            <div class="select-group">
+              <label for="inspectorSelect" data-i18n="selectCountry">Select Country</label>
+              <select id="inspectorSelect" class="select-control"></select>
+            </div>
+            <div class="inspector-badges" id="inspectorHeaderBadges"></div>
+          </div>
+          <div id="inspectorContent" class="inspector-content"></div>
+        </section>
+
+        <section class="tab-panel" id="tab-moddiff">
+          <div class="diff-controls panel-card">
+            <div class="pill-group" role="group">
+              <button type="button" class="pill-btn active" id="btnDiffModeVanilla" data-diff-mode="vanilla" data-i18n="diffVanillaVsMod">Vanilla vs. Active Mod</button>
+              <button type="button" class="pill-btn" id="btnDiffModeUpdate" data-diff-mode="update" data-i18n="diffPinguUpdate">Pinguin Workshop Update Diff</button>
+            </div>
+            <select id="diffCategoryFilter" class="select-control select-sm"></select>
+            <input type="search" id="diffSearchInput" class="input-search" placeholder="Filter modifier or key..." data-i18n-placeholder="diffSearchPlaceholder" />
+            <div class="diff-summary-pills" id="diffSummaryPills"></div>
+          </div>
+          <div id="modDiffContent" class="diff-content"></div>
+        </section>
+
+        <section class="tab-panel" id="tab-export">
+          <div class="panel-card export-card">
+            <div class="export-header">
+              <div>
+                <h2 class="section-title" data-i18n="exportTitle">Export Analysis Data</h2>
+                <p class="section-sub" data-i18n="exportDesc">Download or copy structured CSV and JSON data for spreadsheets or external tools.</p>
+              </div>
+              <div class="select-group">
+                <label for="exportScopeSelect" data-i18n="exportScope">Scope</label>
+                <select id="exportScopeSelect" class="select-control select-sm">
+                  <option value="filtered" data-i18n="scopeFiltered">Current Filtered Table</option>
+                  <option value="all" data-i18n="scopeAll">All Active Countries</option>
+                </select>
+              </div>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-primary" id="btnExportCsv" data-i18n="btnDownloadCsv">Download CSV</button>
+              <button type="button" class="btn" id="btnCopyCsv" data-i18n="btnCopyCsv">Copy CSV</button>
+              <button type="button" class="btn btn-primary" id="btnExportJson" data-i18n="btnDownloadJson">Download JSON</button>
+              <button type="button" class="btn" id="btnCopyJson" data-i18n="btnCopyJson">Copy JSON</button>
+            </div>
+            <div class="export-preview-wrap">
+              <label for="exportPreview" class="preview-label" data-i18n="exportPreviewLabel">Live Export Preview</label>
+              <textarea id="exportPreview" class="export-preview mono" readonly></textarea>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="tool-view-combat" class="tool-view" data-ruleset="pinguin" hidden>
+      <nav class="tab-bar" aria-label="Combat simulator views">
+        <div class="tab-list" role="tablist">
+          <button type="button" class="tab-btn combat-subtab-btn active" role="tab" data-combat-tab="battle" aria-selected="true" data-i18n="combatTabBattle">1v1 Battle</button>
+          <button type="button" class="tab-btn combat-subtab-btn" role="tab" data-combat-tab="tourney" aria-selected="false" data-i18n="combatTabTourney">Army Tournament</button>
         </div>
 
-        <div class="update-banner" id="pinguUpdateSummary" hidden>
-          <div class="update-banner-text" id="pinguUpdateText"></div>
-          <div class="step-actions">
-            <button type="button" class="btn btn-sm" id="btnOpenPinguDiff" data-i18n="btnOpenDiff">Open Diff View</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnApplyWorkshopData" data-i18n="btnApplyWorkshop">Apply Workshop Data</button>
-            <button type="button" class="btn btn-sm" id="btnDownloadUpdatedPinguJson" data-i18n="btnDownloadPinguJson">Download JSON</button>
+        <div class="c-flex-row">
+          <div class="pill-group" role="group" aria-label="Combat ruleset">
+            <button type="button" class="pill-btn combat-rule-btn" id="btn-rule-vanilla" data-ruleset="vanilla" data-i18n="combatRuleVanilla">Vanilla EU4</button>
+            <button type="button" class="pill-btn combat-rule-btn active" id="btn-rule-pinguin" data-ruleset="pinguin" data-i18n="combatRulePinguin">Paradoxe Pinguine Mod</button>
           </div>
+          <button type="button" class="btn btn-sm" id="btnCombatRulesDiff" data-i18n="combatRulesDiffBtn">Rules Diff</button>
         </div>
+      </nav>
 
-        <div class="custom-mod-row">
-          <span class="custom-mod-label" id="customModStatus" data-i18n="noCustomMod">Optional additional mod: none</span>
-          <div class="step-actions">
-            <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModFolder" data-i18n="btnCustomFolder">+ Mod Folder</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnLoadCustomModZip" data-i18n="btnCustomZip">+ Mod .zip</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnClearCustomMod" data-i18n="btnClear" hidden>Clear</button>
-          </div>
-          <input type="file" id="customModFolderInput" webkitdirectory multiple hidden />
-          <input type="file" id="customModZipInput" accept=".zip" hidden />
-        </div>
-      </article>
-    </section>
-
-    <nav class="tab-bar" aria-label="Analyzer views">
-      <div class="tab-list" role="tablist">
-        <button type="button" class="tab-btn active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">Nation Overview &amp; Ranking</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="compare" aria-selected="false" data-i18n="tabCompare">Head-to-Head</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="inspector" aria-selected="false" data-i18n="tabInspector">Country Inspector</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="moddiff" aria-selected="false" data-i18n="tabModDiff">Mod Diff</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="export" aria-selected="false" data-i18n="tabExport">CSV / JSON Export</button>
+      <div class="combat-status-strip">
+        <div id="ruleset-status-pills" class="c-flex-row" style="gap: 6px;"></div>
+        <div id="combat-toast" class="text-xs val-gold"></div>
       </div>
 
-      <label class="drill-switch" for="chkIncludeDrill" title="Include army average drill combat modifiers (+10% Fire/Shock Dmg, -25% Fire/Shock Dmg Recv. at 100% drill)">
-        <input type="checkbox" id="chkIncludeDrill" />
-        <span data-i18n="includeAvgDrill">Include Avg. Drill</span>
-      </label>
-    </nav>
-
-    <main class="main-content">
-      <section class="tab-panel active" id="tab-overview">
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <input type="search" id="searchCountry" class="input-search" placeholder="Search nation, tag or player..." data-i18n-placeholder="searchPlaceholder" />
-            <div class="pill-group" role="group">
-              <button type="button" class="pill-btn" id="filterAll" data-filter="all" data-i18n="filterAll">All Nations</button>
-              <button type="button" class="pill-btn active" id="filterPlayers" data-filter="players" data-i18n="filterPlayers">Players Only</button>
-              <button type="button" class="pill-btn" id="filterGreatPowers" data-filter="gp" data-i18n="filterGP">Great Powers</button>
-            </div>
-            <label class="inline-check" for="chkHideTiny">
-              <input type="checkbox" id="chkHideTiny" checked />
-              <span data-i18n="hideOpms">Hide dead</span>
-            </label>
-          </div>
-          <div class="subtab-bar" role="tablist" aria-label="Overview categories">
-            <button type="button" class="subtab-btn active" role="tab" data-subtab="main" aria-selected="true" data-i18n="subtabMain">Main</button>
-            <button type="button" class="subtab-btn" role="tab" data-subtab="military" aria-selected="false" data-i18n="subtabMilitary">Military</button>
-            <button type="button" class="subtab-btn" role="tab" data-subtab="economy" aria-selected="false" data-i18n="subtabEconomy">Economy</button>
-          </div>
-        </div>
-
-        <div class="table-card">
-          <div class="table-scroll">
-            <table class="data-table" id="overviewTable">
-              <thead id="overviewThead"></thead>
-              <tbody id="overviewTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="tab-panel" id="tab-compare">
-        <div class="compare-controls panel-card">
-          <div class="select-group">
-            <label for="compareSelectA" data-i18n="nationA">Nation A</label>
-            <select id="compareSelectA" class="select-control"></select>
-          </div>
-          <button type="button" class="btn btn-sm" id="btnSwapCompare" title="Swap">&#8646; <span data-i18n="btnSwap">Swap</span></button>
-          <div class="select-group">
-            <label for="compareSelectB" data-i18n="nationB">Nation B</label>
-            <select id="compareSelectB" class="select-control"></select>
-          </div>
-        </div>
-        <div id="compareContent" class="compare-content"></div>
-      </section>
-
-      <section class="tab-panel" id="tab-inspector">
-        <div class="inspector-controls panel-card">
-          <div class="select-group">
-            <label for="inspectorSelect" data-i18n="selectCountry">Select Country</label>
-            <select id="inspectorSelect" class="select-control"></select>
-          </div>
-          <div class="inspector-badges" id="inspectorHeaderBadges"></div>
-        </div>
-        <div id="inspectorContent" class="inspector-content"></div>
-      </section>
-
-      <section class="tab-panel" id="tab-moddiff">
-        <div class="diff-controls panel-card">
-          <div class="pill-group" role="group">
-            <button type="button" class="pill-btn active" id="btnDiffModeVanilla" data-diff-mode="vanilla" data-i18n="diffVanillaVsMod">Vanilla vs. Active Mod</button>
-            <button type="button" class="pill-btn" id="btnDiffModeUpdate" data-diff-mode="update" data-i18n="diffPinguUpdate">Pinguin Workshop Update Diff</button>
-          </div>
-          <select id="diffCategoryFilter" class="select-control select-sm"></select>
-          <input type="search" id="diffSearchInput" class="input-search" placeholder="Filter modifier or key..." data-i18n-placeholder="diffSearchPlaceholder" />
-          <div class="diff-summary-pills" id="diffSummaryPills"></div>
-        </div>
-        <div id="modDiffContent" class="diff-content"></div>
-      </section>
-
-      <section class="tab-panel" id="tab-export">
-        <div class="panel-card export-card">
-          <div class="export-header">
+      <section id="combat-view-battle" class="combat-section-stack">
+        <div class="panel-card">
+          <div class="combat-grid-5" style="align-items: end;">
             <div>
-              <h2 class="section-title" data-i18n="exportTitle">Export Analysis Data</h2>
-              <p class="section-sub" data-i18n="exportDesc">Download or copy structured CSV and JSON data for spreadsheets or external tools.</p>
+              <label class="combat-field-label" for="global-terrain" data-i18n="combatTerrainLabel">Terrain (Defender Advantage)</label>
+              <select class="combat-input" id="global-terrain">
+                <option value="0" data-i18n="combatTerrain0">Plains / Farmland (0)</option>
+                <option value="-1" data-i18n="combatTerrain1">Woods / Hills / Marsh (-1)</option>
+                <option value="-2" data-i18n="combatTerrain2">Mountains (-2)</option>
+              </select>
             </div>
-            <div class="select-group">
-              <label for="exportScopeSelect" data-i18n="exportScope">Scope</label>
-              <select id="exportScopeSelect" class="select-control select-sm">
-                <option value="filtered" data-i18n="scopeFiltered">Current Filtered Table</option>
-                <option value="all" data-i18n="scopeAll">All Active Countries</option>
+            <div>
+              <label class="combat-field-label" for="global-crossing" data-i18n="combatCrossingLabel">Crossing (Attacker Penalty)</label>
+              <select class="combat-input" id="global-crossing">
+                <option value="0" data-i18n="combatCrossing0">No Crossing (0)</option>
+                <option value="-1" data-i18n="combatCrossing1">River Crossing (-1)</option>
+                <option value="-2" data-i18n="combatCrossing2">Strait / Amphibious (-2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="global-dice-mode" data-i18n="combatDiceModeLabel">Dice Mode (Live Battle)</label>
+              <select class="combat-input" id="global-dice-mode">
+                <option value="random" data-i18n="combatDiceRandom">Random Dice (EU4 Default)</option>
+                <option value="fixed" data-i18n="combatDiceFixed">Fixed Dice (Deterministic)</option>
+              </select>
+            </div>
+            <div id="fixed-dice-wrap" hidden>
+              <label class="combat-field-label" data-i18n="combatFixedDiceLabel">Fixed Dice (A / B)</label>
+              <div class="c-flex-row" style="gap: 6px; flex-wrap: nowrap;">
+                <input class="combat-input" id="fixed-dice-a" type="number" min="0" max="5" value="2" />
+                <input class="combat-input" id="fixed-dice-b" type="number" min="0" max="5" value="2" />
+              </div>
+            </div>
+            <div class="c-flex-row">
+              <button type="button" class="btn btn-primary" style="flex: 1;" id="btnQuickMonteCarlo" data-i18n="combatQuickMcBtn">Monte-Carlo</button>
+              <button type="button" class="btn" id="btnSwapArmies" title="Swap Armies" aria-label="Swap Armies">&#8646;</button>
+            </div>
+          </div>
+
+          <div class="c-flex-between combat-divider-row">
+            <span class="text-xs text-muted">
+              <span data-i18n="combatResHintPre">Reserve morale dmg: base</span>
+              <strong class="mono" style="color:var(--text);">2%/day</strong>
+              (<code>RESERVE_DAILY_MORALE_DAMAGE</code>
+              <span data-i18n="combatResHintMid">applies in Vanilla &amp; Mod; scalable via</span>
+              <strong>Res. Morale Rec. %</strong>
+              <span data-i18n="combatResHintPost">from 0% to -200%.</span>)
+            </span>
+            <div class="c-flex-row" style="gap: 6px;">
+              <span class="text-xs text-muted" data-i18n="combatRfBothLabel">Reinforcement (both, 1–10× CW):</span>
+              <button type="button" class="btn btn-xs" id="btnGlobalRfOff" data-i18n="combatRfOffBtn">Off</button>
+              <select class="combat-input" id="global-rf-select" style="width: auto; padding: 3px 8px; font-size: 12px;">
+                <option value="off" data-i18n="combatRfOffOpt">Off (Unlimited)</option>
+                <option value="mixed" hidden data-i18n="combatRfMixedOpt">Custom (A / B)</option>
+                <option value="1">1× CW</option>
+                <option value="2">2× CW</option>
+                <option value="3">3× CW</option>
+                <option value="4">4× CW</option>
+                <option value="5">5× CW</option>
+                <option value="6">6× CW</option>
+                <option value="7">7× CW</option>
+                <option value="8">8× CW</option>
+                <option value="9">9× CW</option>
+                <option value="10">10× CW</option>
               </select>
             </div>
           </div>
-          <div class="export-actions">
-            <button type="button" class="btn btn-primary" id="btnExportCsv" data-i18n="btnDownloadCsv">Download CSV</button>
-            <button type="button" class="btn" id="btnCopyCsv" data-i18n="btnCopyCsv">Copy CSV</button>
-            <button type="button" class="btn btn-primary" id="btnExportJson" data-i18n="btnDownloadJson">Download JSON</button>
-            <button type="button" class="btn" id="btnCopyJson" data-i18n="btnCopyJson">Copy JSON</button>
+        </div>
+
+        <div class="combat-grid-2">
+          <div id="cfg-attacker" class="panel-card combat-army-card is-attacker"></div>
+          <div id="cfg-defender" class="panel-card combat-army-card is-defender"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="c-flex-between" style="margin-bottom: 12px;">
+            <div class="c-flex-row">
+              <h2 class="section-title" data-i18n="combatBfTitle">Live Battlefield</h2>
+              <span id="bf-phase-badge" class="c-badge c-badge-fire">FIRE</span>
+              <span class="c-status-pill mono"><span data-i18n="combatDayLabel">Day</span> <strong id="bf-day">0</strong></span>
+              <span class="c-status-pill mono">CW <strong id="bf-cw">30</strong></span>
+              <span class="c-status-pill mono"><span data-i18n="combatDiceLabel">Dice</span> <strong class="c-text-att" id="bf-dice-a">-</strong> : <strong class="c-text-def" id="bf-dice-b">-</strong></span>
+            </div>
+            <div class="c-flex-row">
+              <button type="button" class="btn btn-sm" id="btnBattleReset" data-i18n="combatResetBtn">Reset</button>
+              <button type="button" class="btn btn-sm" id="btnBattleStep" data-i18n="combatStepBtn">+1 Day</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-play" data-i18n="combatStartBtn">Start</button>
+              <select class="combat-input" id="bf-speed" style="width: auto; padding: 4px 8px; font-size: 12px;">
+                <option value="550" data-i18n="combatSpeedSlow">Slow</option>
+                <option value="220" selected data-i18n="combatSpeedNormal">Normal</option>
+                <option value="70" data-i18n="combatSpeedFast">Fast</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="btnBattleFinish" data-i18n="combatToEndBtn">To End</button>
+            </div>
           </div>
-          <div class="export-preview-wrap">
-            <label for="exportPreview" class="preview-label" data-i18n="exportPreviewLabel">Live Export Preview</label>
-            <textarea id="exportPreview" class="export-preview mono" readonly></textarea>
+
+          <div id="bf-winner-banner" class="combat-subpanel combat-winner-banner" hidden></div>
+
+          <div class="combat-grid-2" style="margin-bottom: 12px;">
+            <div class="combat-subpanel" style="border-color: rgba(96, 165, 250, 0.35);">
+              <div class="c-flex-between" style="margin-bottom: 4px;">
+                <strong id="bf-att-name" class="c-text-att" data-i18n="combatAttackerDefault">Attacker</strong>
+                <div class="c-flex-row" style="gap: 6px;">
+                  <span id="bf-att-insuff" class="c-badge c-badge-warn" hidden>Insuff. Support</span>
+                  <span class="mono text-xs"><strong id="bf-att-men">0</strong> <span data-i18n="combatMenUnit">men</span> · <span class="c-text-def">-<span id="bf-att-loss">0</span></span></span>
+                </div>
+              </div>
+              <div class="c-bar-track" style="margin-bottom: 5px;"><div id="bf-att-str-bar" class="c-bar-fill" style="width: 100%; background: var(--sky);"></div></div>
+              <div class="c-flex-between text-xs text-muted" style="margin-bottom: 3px;">
+                <span><span data-i18n="combatFrontMorale">Front Morale</span>: <strong id="bf-att-mor-txt" class="mono val-pos">0.00</strong></span>
+                <span><span data-i18n="combatReserveLabel">Reserve</span>: <strong id="bf-att-res" class="mono" style="color:var(--text);">0</strong> (Ø <span id="bf-att-res-mor" class="mono">0.00</span>)</span>
+              </div>
+              <div class="c-bar-track"><div id="bf-att-mor-bar" class="c-bar-fill" style="width: 100%; background: var(--emerald);"></div></div>
+              <div id="bf-mult-att" class="text-xs text-muted mono" style="margin-top: 6px;"></div>
+            </div>
+
+            <div class="combat-subpanel" style="border-color: rgba(248, 113, 113, 0.35);">
+              <div class="c-flex-between" style="margin-bottom: 4px;">
+                <strong id="bf-def-name" class="c-text-def" data-i18n="combatDefenderDefault">Defender</strong>
+                <div class="c-flex-row" style="gap: 6px;">
+                  <span id="bf-def-insuff" class="c-badge c-badge-warn" hidden>Insuff. Support</span>
+                  <span class="mono text-xs"><strong id="bf-def-men">0</strong> <span data-i18n="combatMenUnit">men</span> · <span class="c-text-def">-<span id="bf-def-loss">0</span></span></span>
+                </div>
+              </div>
+              <div class="c-bar-track" style="margin-bottom: 5px;"><div id="bf-def-str-bar" class="c-bar-fill" style="width: 100%; background: var(--crimson);"></div></div>
+              <div class="c-flex-between text-xs text-muted" style="margin-bottom: 3px;">
+                <span><span data-i18n="combatFrontMorale">Front Morale</span>: <strong id="bf-def-mor-txt" class="mono val-pos">0.00</strong></span>
+                <span><span data-i18n="combatReserveLabel">Reserve</span>: <strong id="bf-def-res" class="mono" style="color:var(--text);">0</strong> (Ø <span id="bf-def-res-mor" class="mono">0.00</span>)</span>
+              </div>
+              <div class="c-bar-track"><div id="bf-def-mor-bar" class="c-bar-fill" style="width: 100%; background: var(--emerald);"></div></div>
+              <div id="bf-mult-def" class="text-xs text-muted mono" style="margin-top: 6px;"></div>
+            </div>
+          </div>
+
+          <div class="combat-subpanel" style="margin-bottom: 12px;">
+            <div class="c-flex-between text-xs text-muted" style="margin-bottom: 4px;">
+              <span class="c-text-att font-semibold">▲ <span data-i18n="combatAttBackRow">Attacker — Backrow (Artillery)</span></span>
+              <span class="mono" data-i18n="combatUnitLegend">I = Inf · C = Cav · A = Art</span>
+            </div>
+            <div id="bf-row-att-back" class="bf-row"></div>
+            <div class="text-xs c-text-att font-semibold" style="margin: 6px 0 2px;">▲ <span data-i18n="combatAttFrontRow">Attacker — Frontrow</span></div>
+            <div id="bf-row-att-front" class="bf-row"></div>
+            <div class="bf-divider"></div>
+            <div class="text-xs c-text-def font-semibold" style="margin: 2px 0 4px;">▼ <span data-i18n="combatDefFrontRow">Defender — Frontrow</span></div>
+            <div id="bf-row-def-front" class="bf-row"></div>
+            <div class="text-xs c-text-def font-semibold" style="margin: 6px 0 2px;">▼ <span data-i18n="combatDefBackRow">Defender — Backrow (Artillery)</span></div>
+            <div id="bf-row-def-back" class="bf-row"></div>
+          </div>
+
+          <div class="combat-grid-2" style="margin-bottom: 12px;">
+            <div id="bf-res-panel-att" class="combat-subpanel"></div>
+            <div id="bf-res-panel-def" class="combat-subpanel"></div>
+          </div>
+
+          <div class="combat-grid-2">
+            <div class="combat-subpanel">
+              <div class="c-flex-between" style="margin-bottom: 6px;">
+                <strong class="text-xs val-gold" data-i18n="combatChartTitle">Morale Progression (Front &amp; Reserve)</strong>
+                <div class="c-flex-row text-xs text-muted mono" style="gap: 8px;">
+                  <span style="color:#60a5fa;">━ A Front</span>
+                  <span style="color:#93c5fd;">╌ A Res.</span>
+                  <span style="color:#f87171;">━ B Front</span>
+                  <span style="color:#fca5a5;">╌ B Res.</span>
+                </div>
+              </div>
+              <div id="bf-morale-chart" style="width: 100%; height: 185px;"></div>
+            </div>
+
+            <div class="combat-subpanel">
+              <div class="c-flex-between" style="margin-bottom: 6px;">
+                <strong class="text-xs val-gold" data-i18n="combatLogTitle">Combat Log</strong>
+                <span class="text-xs text-muted" data-i18n="combatLogSub">Live daily evaluation</span>
+              </div>
+              <div id="bf-log" class="combat-log-box mono"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="c-flex-between" style="margin-bottom: 12px;">
+            <div>
+              <h2 class="section-title" data-i18n="combatMcTitle">Statistical Monte-Carlo Analysis</h2>
+              <p class="section-sub" data-i18n="combatMcDesc">Simulates hundreds of random battles for exact win rates, loss distribution &amp; ruleset comparison.</p>
+            </div>
+            <div class="c-flex-row">
+              <select class="combat-input" id="mc-runs" style="width: auto;">
+                <option value="100" data-i18n="combatRuns100">100 runs</option>
+                <option value="250" selected data-i18n="combatRuns250">250 runs</option>
+                <option value="500" data-i18n="combatRuns500">500 runs</option>
+                <option value="1000" data-i18n="combatRuns1000">1,000 runs</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="btnRunMonteCarlo" data-i18n="combatMcStartBtn">Run Simulation</button>
+              <button type="button" class="btn" id="btnRunRulesetCompare" data-i18n="combatRulesetCompareBtn">Vanilla vs. Pinguin Mod Direct Comparison</button>
+            </div>
+          </div>
+          <div id="mc-results" class="text-xs text-muted" data-i18n="combatMcEmpty">Click "Run Simulation" to compute statistical battle results.</div>
+          <div id="mc-compare-results" hidden style="margin-top: 12px;"></div>
+        </div>
+      </section>
+
+      <section id="combat-view-tourney" class="combat-section-stack" hidden>
+        <div class="panel-card">
+          <div class="c-flex-between" style="margin-bottom: 12px;">
+            <div>
+              <h2 class="section-title" data-i18n="combatTourneyTitle">Round-Robin Army Tournament</h2>
+              <p class="section-sub" data-i18n="combatTourneyDesc">Pit 2 to 8 armies against each other and compare win rate, K/D, reserve routs &amp; cost efficiency.</p>
+            </div>
+            <div class="c-flex-row">
+              <button type="button" class="btn btn-sm" id="btnImport1v1" data-i18n="combatImport1v1Btn">Import 1v1 Armies</button>
+              <button type="button" class="btn btn-primary" id="btnRunTourney" data-i18n="combatStartTourneyBtn">Start Tournament</button>
+            </div>
+          </div>
+
+          <div class="combat-grid-5" style="align-items: end; margin-bottom: 14px;">
+            <div>
+              <label class="combat-field-label" for="t-runs" data-i18n="combatTRunsLabel">Runs per Matchup</label>
+              <select class="combat-input" id="t-runs">
+                <option value="20" data-i18n="combatTRuns20">20 runs (Fast)</option>
+                <option value="50" selected data-i18n="combatTRuns50">50 runs (Default)</option>
+                <option value="100" data-i18n="combatTRuns100">100 runs (Accurate)</option>
+                <option value="200" data-i18n="combatTRuns200">200 runs (Very accurate)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="t-terrain" data-i18n="combatTTerrainLabel">Terrain (all matchups)</label>
+              <select class="combat-input" id="t-terrain">
+                <option value="0" data-i18n="combatTerrain0">Plains / Farmland (0)</option>
+                <option value="-1" data-i18n="combatTerrain1">Woods / Hills / Marsh (-1)</option>
+                <option value="-2" data-i18n="combatTerrain2">Mountains (-2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="t-crossing" data-i18n="combatTCrossingLabel">Crossing</label>
+              <select class="combat-input" id="t-crossing">
+                <option value="0" data-i18n="combatCrossing0">No Crossing (0)</option>
+                <option value="-1" data-i18n="combatCrossing1">River Crossing (-1)</option>
+                <option value="-2" data-i18n="combatCrossing2">Strait / Amphibious (-2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" data-i18n="combatTModeLabel">Mode</label>
+              <label class="c-flex-row combat-subpanel text-xs" style="padding: 7px 10px; cursor: pointer;">
+                <input id="t-home-away" type="checkbox" checked />
+                <span data-i18n="combatTHomeAway">Home &amp; Away (A/B swap)</span>
+              </label>
+            </div>
+            <div class="c-flex-row" style="flex-wrap: nowrap;">
+              <select class="combat-input" id="t-add-preset" style="flex: 1;"></select>
+              <button type="button" class="btn btn-sm" id="btnAddTourneyArmy" data-i18n="combatTAddBtn">+ Add</button>
+            </div>
+          </div>
+
+          <div class="c-flex-between" style="margin-bottom: 8px;">
+            <strong class="text-xs text-muted"><span data-i18n="combatTArmiesLabel">Participating Armies</span> (<span id="t-army-count">0</span> / 8)</strong>
+            <span class="text-xs text-muted" data-i18n="combatTArmiesHint">All modifiers, reserve morale &amp; reinforcement apply per army.</span>
+          </div>
+          <div id="t-army-grid" class="combat-grid-3"></div>
+        </div>
+
+        <div id="t-results" class="combat-section-stack" hidden>
+          <div class="panel-card">
+            <div class="c-flex-between" style="margin-bottom: 10px;">
+              <h3 class="section-title" data-i18n="combatLeaderboardTitle">Leaderboard &amp; Efficiency</h3>
+              <div class="c-flex-row">
+                <span class="text-xs text-muted" data-i18n="combatSortByLabel">Sort by:</span>
+                <select class="combat-input" id="t-sort" style="width: auto;">
+                  <option value="winRate" data-i18n="combatSortWinRate">Win Rate (%)</option>
+                  <option value="kd" data-i18n="combatSortKd">Avg. K/D Ratio</option>
+                  <option value="costEff" data-i18n="combatSortCostEff">Cost Efficiency (Kills/Ducat)</option>
+                  <option value="avgLosses" data-i18n="combatSortAvgLosses">Lowest Avg. Losses</option>
+                  <option value="avgResRouted" data-i18n="combatSortResRouted">Lowest Reserve Routs</option>
+                </select>
+              </div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="combat-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="combatThRank">Rank</th>
+                    <th data-i18n="combatThArmy">Army</th>
+                    <th class="text-right" data-i18n="combatThWinRate">Win Rate</th>
+                    <th class="text-right" data-i18n="combatThKd">Avg. K/D</th>
+                    <th class="text-right" data-i18n="combatThAvgLosses">Avg. Losses</th>
+                    <th class="text-right" data-i18n="combatThResRouted">Avg. Res. Rout</th>
+                    <th class="text-right" data-i18n="combatThUpkeep">Upkeep/mo</th>
+                    <th class="text-right" data-i18n="combatThCostEff">Cost Eff.</th>
+                  </tr>
+                </thead>
+                <tbody id="t-lb-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="combat-grid-2">
+            <div class="panel-card">
+              <div class="c-flex-between" style="margin-bottom: 8px;">
+                <h3 class="section-title" style="font-size: 14px;" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column Win Rate)</h3>
+                <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+              </div>
+              <div id="t-heatmap" style="overflow-x: auto;"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="c-flex-between" style="margin-bottom: 8px;">
+                <h3 class="section-title" style="font-size: 14px;" data-i18n="combatCompChartTitle">Comparison Chart</h3>
+                <div class="pill-group" role="group">
+                  <button type="button" class="pill-btn chart-metric-btn active" data-metric="winRate" data-i18n="combatMetricWinRate">Win Rate</button>
+                  <button type="button" class="pill-btn chart-metric-btn" data-metric="kd" data-i18n="combatMetricKd">K/D</button>
+                  <button type="button" class="pill-btn chart-metric-btn" data-metric="costEff" data-i18n="combatMetricCostEff">Efficiency</button>
+                </div>
+              </div>
+              <div id="t-chart" style="width: 100%; height: 260px;"></div>
+            </div>
           </div>
         </div>
       </section>
-    </main>
+    </div>
+  </div>
+
+  <div id="combatRulesModal" class="combat-modal-backdrop" hidden>
+    <div class="combat-modal-card" role="dialog" aria-modal="true" aria-labelledby="combatRulesModalTitle">
+      <div class="c-flex-between" style="margin-bottom: 12px;">
+        <h3 class="section-title" id="combatRulesModalTitle" data-i18n="combatRulesModalTitle">Rules Diff: Vanilla EU4 vs. Paradoxe Pinguine Mod</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseRulesModal" data-i18n="combatCloseBtn">Close</button>
+      </div>
+      <p class="text-xs text-muted" style="margin-bottom: 12px;" data-i18n="combatRulesModalDesc">
+        Combat changes extracted directly from mod files (defines/00_dummy.lua, static_modifiers/00_static_modifiers.txt &amp; units/ha_*.txt):
+      </p>
+      <div style="overflow-x: auto; margin-bottom: 14px;">
+        <table class="combat-table">
+          <thead>
+            <tr>
+              <th data-i18n="combatRulesThDefine">Define / Mechanic</th>
+              <th data-i18n="combatRuleVanilla">Vanilla EU4</th>
+              <th data-i18n="combatRulePinguin">Paradoxe Pinguine Mod</th>
+              <th data-i18n="combatRulesThImpact">Combat Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">COMBAT_DICE_SIDE</td>
+              <td class="mono" data-i18n="combatRuleDiceVan">10 (dice 0–9)</td>
+              <td class="mono" style="color: var(--sky); font-weight: 700;" data-i18n="combatRuleDiceMod">6 (dice 0–5)</td>
+              <td data-i18n="combatRuleDiceImpact">Lower randomness; generals, pips &amp; terrain weigh much more heavily.</td>
+            </tr>
+            <tr>
+              <td class="mono">DAYS_PER_PHASE</td>
+              <td class="mono" data-i18n="combatRulePhaseVan">3 days</td>
+              <td class="mono" style="color: var(--sky); font-weight: 700;" data-i18n="combatRulePhaseMod">2 days</td>
+              <td data-i18n="combatRulePhaseImpact">Faster alternation between Fire &amp; Shock phases.</td>
+            </tr>
+            <tr>
+              <td class="mono">BACK_LINE_MORALE_DAMAGE_TAKEN_MODIFIER</td>
+              <td class="mono" data-i18n="combatRuleBackVan">0.40 (40%)</td>
+              <td class="mono" style="color: var(--sky); font-weight: 700;" data-i18n="combatRuleBackMod">0.00 (0%)</td>
+              <td data-i18n="combatRuleBackImpact">Backrow artillery takes no morale damage and does not rout.</td>
+            </tr>
+            <tr>
+              <td class="mono">BATTLE_DAILY_MORALE_DAMAGE</td>
+              <td class="mono" data-i18n="combatRuleDailyVan">0.01 (1%/day)</td>
+              <td class="mono" style="color: var(--sky); font-weight: 700;" data-i18n="combatRuleDailyMod">0.00 (0%/day)</td>
+              <td data-i18n="combatRuleDailyImpact">No passive daily morale decay for active front &amp; backline.</td>
+            </tr>
+            <tr>
+              <td class="mono">RESERVE_DAILY_MORALE_DAMAGE</td>
+              <td class="mono" data-i18n="combatRuleResVan">0.02 (2%/day)</td>
+              <td class="mono" data-i18n="combatRuleResMod">0.02 (2%/day, unchanged)</td>
+              <td data-i18n="combatRuleResImpact">Unchanged in 00_dummy.lua — reserves still lose 2%/day.</td>
+            </tr>
+            <tr>
+              <td class="mono">units/ha_*.txt</td>
+              <td class="mono" data-i18n="combatRuleHaVan">Original High American</td>
+              <td class="mono" style="color: var(--sky); font-weight: 700;" data-i18n="combatRuleHaMod">Nerfed (-1 to -6 pips)</td>
+              <td data-i18n="combatRuleHaImpact">All 8 High American infantry units adjusted (Tech 1–32).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="combat-subpanel text-xs text-muted">
+        <strong style="color: var(--text);" data-i18n="combatRulesNoteTitle">Note on Drill, Reserve Morale &amp; Reinforcement:</strong>
+        <span data-i18n="combatRulesNoteBody">From 00_static_modifiers.txt, 100% regiment drill grants exactly +10% Fire/Shock Damage and -25% Fire/Shock Damage Received. Reserve regiments lose 2% × Enemy Max Morale × (1 + Res. Morale Dmg Rec. % / 100) daily in both Vanilla and Mod (clamped 0% to -200%; at -100% zero loss, below -100% daily morale gain capped at 3× max morale). With Reinforcement enabled, the active reserve is capped at X× combat width; waiting supply troops take 0% morale damage until entering reserve.</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="combatEditModal" class="combat-modal-backdrop" hidden>
+    <div class="combat-modal-card" role="dialog" aria-modal="true" aria-labelledby="combatEditModalTitle">
+      <div class="c-flex-between" style="margin-bottom: 12px;">
+        <h3 class="section-title" id="combatEditModalTitle" data-i18n="combatEditModalTitle">Edit Tournament Army</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseEditModal">✕</button>
+      </div>
+      <div id="edit-modal-body"></div>
+      <div class="c-flex-row" style="justify-content: flex-end; margin-top: 14px;">
+        <button type="button" class="btn" id="btnCancelEditModal" data-i18n="combatCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSaveEditModal" data-i18n="combatSaveBtn">Save</button>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="./src/ui.js"></script>
