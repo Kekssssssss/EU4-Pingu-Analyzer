@@ -110,6 +110,7 @@ export const COMBAT_I18N = {
     combatThCostEff: 'Cost Eff.',
     combatHeatmapTitle: 'Matchup Heatmap (Row vs. Column Win Rate)',
     combatHeatmapHint: 'Click loads matchup into 1v1',
+    combatExpandHeatmap: 'Enlarge Matchup Heatmap',
     combatCompChartTitle: 'Comparison Chart',
     combatMetricWinRate: 'Win Rate',
     combatMetricKd: 'K/D',
@@ -243,6 +244,7 @@ export const COMBAT_I18N = {
     combatThCostEff: 'Kosteneffizienz',
     combatHeatmapTitle: 'Matchup-Heatmap (Siegrate Zeile vs. Spalte)',
     combatHeatmapHint: 'Klick lädt Paarung in 1v1',
+    combatExpandHeatmap: 'Matchup-Heatmap vergrößern',
     combatCompChartTitle: 'Vergleichsdiagramm',
     combatMetricWinRate: 'Siegrate',
     combatMetricKd: 'K/D',
@@ -3152,11 +3154,49 @@ function renderTourneyChart(sorted) {
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${bars}</svg>`;
 }
 
+function buildHeatmapHtml(rows, matrix, isLarge = false) {
+  const de = isDe();
+  const n = rows.length;
+  const isDense = isLarge && n > 12;
+  const rowMax = isLarge ? (isDense ? 20 : 28) : 18;
+  const decimals = (isLarge && n <= 10) ? 1 : 0;
+  const tblCls = isLarge
+    ? `combat-table combat-table-heatmap-lg${isDense ? ' is-dense' : ''}`
+    : 'combat-table';
+  const stickyCls = isLarge ? ' class="hm-sticky-col"' : '';
+
+  const getColLabel = (r) => r.army.tag || r.army.name.slice(0, isLarge ? 6 : 8);
+  const getRowLabel = (r) => isLarge ? r.army.name.slice(0, rowMax) : (r.army.tag || r.army.name.slice(0, 12));
+
+  let hm = `<table class="${tblCls}"><thead><tr><th${stickyCls}>${de ? 'Armee' : 'Army'}</th>${rows
+    .map((r) => `<th style="text-align:center;" title="${escHtml(`${r.army.name} (${r.army.inf}/${r.army.cav}/${r.army.art})`)}">${escHtml(getColLabel(r))}</th>`)
+    .join('')}</tr></thead><tbody>`;
+  for (let i = 0; i < n; i++) {
+    const r = rows[i];
+    const rowTitle = r.army.name;
+    hm += `<tr><td${stickyCls} title="${escHtml(rowTitle)}"><strong>${escHtml(getRowLabel(r))}</strong></td>`;
+    for (let j = 0; j < n; j++) {
+      if (i === j) {
+        hm += '<td class="heatmap-cell mono text-muted" style="text-align:center;">—</td>';
+      } else {
+        const val = matrix[i][j];
+        const hue = clamp((val / 100) * 120, 0, 120);
+        const tip = de
+          ? `Klick: ${r.army.name} vs. ${rows[j].army.name} in 1v1 laden (${val.toFixed(1)}%)`
+          : `Click: load ${r.army.name} vs. ${rows[j].army.name} into 1v1 (${val.toFixed(1)}%)`;
+        hm += `<td class="heatmap-cell mono" style="background:hsla(${hue}, 65%, 34%, 0.5); color:#f8fafc;" data-hm-i="${i}" data-hm-j="${j}" title="${escHtml(tip)}">${val.toFixed(decimals)}%</td>`;
+      }
+    }
+    hm += '</tr>';
+  }
+  hm += '</tbody></table>';
+  return hm;
+}
+
 function renderTourneyResults() {
   if (!combatState.tourneyData) return;
   const { rows, matrix } = combatState.tourneyData;
   const sortBy = document.getElementById('t-sort')?.value || 'winRate';
-  const de = isDe();
 
   const sorted = [...rows].sort((a, b) => {
     if (sortBy === 'avgLosses' || sortBy === 'avgResRouted') return a[sortBy] - b[sortBy];
@@ -3180,28 +3220,10 @@ function renderTourneyResults() {
   }
 
   const hmEl = document.getElementById('t-heatmap');
-  if (hmEl) {
-    const n = rows.length;
-    let hm = `<table class="combat-table"><thead><tr><th>${de ? 'Armee' : 'Army'}</th>${rows.map((r) => `<th style="text-align:center;">${escHtml(r.army.name.slice(0, 12))}</th>`).join('')}</tr></thead><tbody>`;
-    for (let i = 0; i < n; i++) {
-      hm += `<tr><td><strong>${escHtml(rows[i].army.name.slice(0, 18))}</strong></td>`;
-      for (let j = 0; j < n; j++) {
-        if (i === j) {
-          hm += '<td class="mono text-muted" style="text-align:center;">—</td>';
-        } else {
-          const val = matrix[i][j];
-          const hue = clamp((val / 100) * 120, 0, 120);
-          const tip = de
-            ? `Klick: ${rows[i].army.name} vs. ${rows[j].army.name} in 1v1 laden`
-            : `Click: load ${rows[i].army.name} vs. ${rows[j].army.name} into 1v1`;
-          hm += `<td class="heatmap-cell mono" style="background:hsla(${hue}, 65%, 34%, 0.5); color:#f8fafc;" data-hm-i="${i}" data-hm-j="${j}" title="${escHtml(tip)}">${val.toFixed(0)}%</td>`;
-        }
-      }
-      hm += '</tr>';
-    }
-    hm += '</tbody></table>';
-    hmEl.innerHTML = hm;
-  }
+  if (hmEl) hmEl.innerHTML = buildHeatmapHtml(rows, matrix, false);
+
+  const hmLargeEl = document.getElementById('t-heatmap-large');
+  if (hmLargeEl) hmLargeEl.innerHTML = buildHeatmapHtml(rows, matrix, true);
 
   renderTourneyChart(sorted);
 }
@@ -3229,6 +3251,21 @@ function openRulesModal() {
 
 function closeRulesModal() {
   const modal = document.getElementById('combatRulesModal');
+  if (modal) modal.hidden = true;
+}
+
+function openHeatmapModal() {
+  if (!combatState.tourneyData) return;
+  const hmLargeEl = document.getElementById('t-heatmap-large');
+  if (hmLargeEl) {
+    hmLargeEl.innerHTML = buildHeatmapHtml(combatState.tourneyData.rows, combatState.tourneyData.matrix, true);
+  }
+  const modal = document.getElementById('combatHeatmapModal');
+  if (modal) modal.hidden = false;
+}
+
+function closeHeatmapModal() {
+  const modal = document.getElementById('combatHeatmapModal');
   if (modal) modal.hidden = true;
 }
 
@@ -3344,7 +3381,14 @@ function bindCombatEvents() {
     if (e.key !== 'Escape') return;
     closeRulesModal();
     closeEditModal();
+    closeHeatmapModal();
     closeImportMenu();
+  });
+
+  document.getElementById('btnExpandHeatmap')?.addEventListener('click', openHeatmapModal);
+  document.getElementById('btnCloseHeatmapModal')?.addEventListener('click', closeHeatmapModal);
+  document.getElementById('combatHeatmapModal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeHeatmapModal();
   });
 
   document.getElementById('global-terrain')?.addEventListener('change', resetBattle);
@@ -3451,6 +3495,13 @@ function bindCombatEvents() {
   document.getElementById('t-heatmap')?.addEventListener('click', (e) => {
     const cell = e.target.closest('td[data-hm-i]');
     if (!cell) return;
+    loadMatchupTo1v1(Number(cell.getAttribute('data-hm-i')), Number(cell.getAttribute('data-hm-j')));
+  });
+
+  document.getElementById('t-heatmap-large')?.addEventListener('click', (e) => {
+    const cell = e.target.closest('td[data-hm-i]');
+    if (!cell) return;
+    closeHeatmapModal();
     loadMatchupTo1v1(Number(cell.getAttribute('data-hm-i')), Number(cell.getAttribute('data-hm-j')));
   });
 

@@ -627,7 +627,14 @@
             <div class="panel-card">
               <div class="c-flex-between" style="margin-bottom: 8px;">
                 <h3 class="section-title" style="font-size: 14px;" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column Win Rate)</h3>
-                <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+                <div class="c-flex-row" style="gap: 8px;">
+                  <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+                  <button type="button" class="btn btn-xs heatmap-expand-btn" id="btnExpandHeatmap" data-i18n-title="combatExpandHeatmap" aria-label="Enlarge Matchup Heatmap" title="Enlarge Matchup Heatmap">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div id="t-heatmap" style="overflow-x: auto;"></div>
             </div>
@@ -726,6 +733,19 @@
         <button type="button" class="btn" id="btnCancelEditModal" data-i18n="combatCancelBtn">Cancel</button>
         <button type="button" class="btn btn-primary" id="btnSaveEditModal" data-i18n="combatSaveBtn">Save</button>
       </div>
+    </div>
+  </div>
+
+  <div id="combatHeatmapModal" class="combat-modal-backdrop combat-modal-backdrop-fullscreen" hidden>
+    <div class="combat-modal-card combat-modal-wide" role="dialog" aria-modal="true" aria-labelledby="combatHeatmapModalTitle">
+      <div class="c-flex-between" style="margin-bottom: 8px; flex-shrink: 0;">
+        <h3 class="section-title" id="combatHeatmapModalTitle" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column Win Rate)</h3>
+        <div class="c-flex-row" style="gap: 10px;">
+          <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+          <button type="button" class="btn btn-sm" id="btnCloseHeatmapModal" data-i18n="combatCloseBtn">Close</button>
+        </div>
+      </div>
+      <div id="t-heatmap-large" class="heatmap-large-scroll"></div>
     </div>
   </div>
 

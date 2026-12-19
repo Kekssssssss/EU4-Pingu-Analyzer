@@ -711,6 +711,12 @@ function applyI18nStatic() {
     const key = el.getAttribute('data-i18n-placeholder');
     el.setAttribute('placeholder', t(key));
   });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    const txt = t(key);
+    el.setAttribute('title', txt);
+    el.setAttribute('aria-label', txt);
+  });
 
   document.getElementById('btnLangEn').classList.toggle('active', state.lang === 'en');
   document.getElementById('btnLangDe').classList.toggle('active', state.lang === 'de');
