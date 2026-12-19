@@ -147,6 +147,7 @@ const I18N = {
     navyComposition: 'Fleet Composition',
     economyAndDebt: 'Economy & Total Debt',
     estatesTitle: 'Estates & Land Share',
+    crownland: 'Crownland',
     monumentsTitle: 'Active Monuments (Tier 1-3)',
     specialUnits: 'Special Units',
     infantry: 'Infantry',
@@ -306,6 +307,7 @@ const I18N = {
     navyComposition: 'Flotten-Zusammensetzung',
     economyAndDebt: 'Wirtschaft & Gesamtschulden',
     estatesTitle: 'Stände & Landanteil',
+    crownland: 'Kronland',
     monumentsTitle: 'Aktive Monumente (Stufe 1–3)',
     specialUnits: 'Spezialeinheiten',
     infantry: 'Infanterie',
@@ -932,6 +934,35 @@ function renderCompare() {
    7. RENDER: COUNTRY DETAIL INSPECTOR
    ========================================================================= */
 
+const ESTATE_LABELS = {
+  estate_church: { en: 'Clergy', de: 'Klerus' },
+  estate_nobles: { en: 'Nobility', de: 'Adel' },
+  estate_burghers: { en: 'Burghers', de: 'Bürger' },
+  estate_cossacks: { en: 'Cossacks', de: 'Kosaken' },
+  estate_dhimmi: { en: 'Dhimmi', de: 'Dhimmi' },
+  estate_nomadic_tribes: { en: 'Tribes', de: 'Stämme' },
+  estate_brahmins: { en: 'Brahmins', de: 'Brahmanen' },
+  estate_maratha: { en: 'Marathas', de: 'Marathen' },
+  estate_rajput: { en: 'Rajputs', de: 'Rajputen' },
+  estate_vaisyas: { en: 'Vaisyas', de: 'Vaishyas' },
+  estate_jains: { en: 'Jains', de: 'Jainas' },
+  estate_janissaries: { en: 'Janissaries', de: 'Janitscharen' },
+  estate_eunuchs: { en: 'Eunuchs', de: 'Eunuchen' },
+  estate_qizilbash: { en: 'Qizilbash', de: 'Kizilbasch' },
+  estate_ghulams: { en: 'Ghulams', de: 'Ghulams' }
+};
+
+function formatEstateName(type) {
+  const entry = ESTATE_LABELS[type];
+  if (entry) return entry[state.lang] || entry.en;
+  return String(type || '')
+    .replace(/^estate_/, '')
+    .split('_')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
 function renderInspector() {
   const badgesEl = document.getElementById('inspectorHeaderBadges');
   const container = document.getElementById('inspectorContent');
@@ -962,12 +993,24 @@ function renderInspector() {
   const specialList = Object.entries(c.army.specialUnits || {});
   const specialStr = specialList.length ? specialList.map(([k, v]) => `${k}: ${v}`).join(', ') : '—';
 
+  const estateTerritorySum = c.estatesDetail.reduce((sum, e) => sum + Number(e.territory || 0), 0);
+  const crownlandPct = Math.max(0, 100 - estateTerritorySum);
+  const crownlandHtml = `
+    <div class="kv-row crownland-row">
+      <span>${escapeHtml(t('crownland'))}</span>
+      <strong class="estate-row-vals">
+        <span></span><span class="sep"></span><span></span><span class="sep"></span><span class="val-gold">${crownlandPct.toFixed(1)}%</span>
+      </strong>
+    </div>
+  `;
   const estatesHtml = c.estatesDetail.length === 0
-    ? `<div class="val-muted">${escapeHtml(t('noEstates'))}</div>`
-    : c.estatesDetail.map((e) => `
+    ? `${crownlandHtml}<div class="val-muted">${escapeHtml(t('noEstates'))}</div>`
+    : crownlandHtml + c.estatesDetail.map((e) => `
       <div class="kv-row">
-        <span>${escapeHtml(e.type)} (${escapeHtml(e.state)}, ${e.privileges.length} ${escapeHtml(t('privileges'))})</span>
-        <strong>${e.loyalty.toFixed(0)}% / ${e.influence.toFixed(0)}% / ${e.territory.toFixed(1)}%</strong>
+        <span>${escapeHtml(formatEstateName(e.type))} (${escapeHtml(e.state)}, ${e.privileges.length} ${escapeHtml(t('privileges'))})</span>
+        <strong class="estate-row-vals">
+          <span>${e.loyalty.toFixed(0)}%</span><span class="sep">/</span><span>${e.influence.toFixed(0)}%</span><span class="sep">/</span><span>${e.territory.toFixed(1)}%</span>
+        </strong>
       </div>
     `).join('');
 
