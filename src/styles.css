@@ -1094,6 +1094,17 @@ body {
   padding-bottom: 6px;
 }
 
+.summary-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.summary-total {
+  font-family: var(--font-mono);
+}
+
 .kv-list {
   display: flex;
   flex-direction: column;
@@ -1115,12 +1126,45 @@ body {
   font-family: var(--font-mono);
 }
 
-.crownland-row {
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--border);
+.estates-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: 10px;
+  row-gap: 5px;
+  align-items: center;
+  font-size: 12px;
 }
 
-.crownland-row span:first-child {
+.estate-grid-row {
+  display: contents;
+}
+
+.estate-name {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estate-state {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.estate-privs {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.estate-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--border);
+  margin: 1px 0 2px;
+}
+
+.crownland-row .estate-name {
   color: var(--text-main);
   font-weight: 600;
 }

@@ -996,23 +996,28 @@ function renderInspector() {
   const estateTerritorySum = c.estatesDetail.reduce((sum, e) => sum + Number(e.territory || 0), 0);
   const crownlandPct = Math.max(0, 100 - estateTerritorySum);
   const crownlandHtml = `
-    <div class="kv-row crownland-row">
-      <span>${escapeHtml(t('crownland'))}</span>
+    <div class="estate-grid-row crownland-row">
+      <span class="estate-name">${escapeHtml(t('crownland'))}</span>
+      <span class="estate-state"></span>
+      <span class="estate-privs"></span>
       <strong class="estate-row-vals">
         <span></span><span class="sep"></span><span></span><span class="sep"></span><span class="val-gold">${crownlandPct.toFixed(1)}%</span>
       </strong>
     </div>
+    <div class="estate-divider"></div>
   `;
   const estatesHtml = c.estatesDetail.length === 0
     ? `${crownlandHtml}<div class="val-muted">${escapeHtml(t('noEstates'))}</div>`
-    : crownlandHtml + c.estatesDetail.map((e) => `
-      <div class="kv-row">
-        <span>${escapeHtml(formatEstateName(e.type))} (${escapeHtml(e.state)}, ${e.privileges.length} ${escapeHtml(t('privileges'))})</span>
+    : `<div class="estates-grid">${crownlandHtml}${c.estatesDetail.map((e) => `
+      <div class="estate-grid-row">
+        <span class="estate-name">${escapeHtml(formatEstateName(e.type))}</span>
+        <span class="estate-state">${escapeHtml(e.state)}</span>
+        <span class="estate-privs">${e.privileges.length} ${escapeHtml(t('privileges'))}</span>
         <strong class="estate-row-vals">
           <span>${e.loyalty.toFixed(0)}%</span><span class="sep">/</span><span>${e.influence.toFixed(0)}%</span><span class="sep">/</span><span>${e.territory.toFixed(1)}%</span>
         </strong>
       </div>
-    `).join('');
+    `).join('')}</div>`;
 
   const monumentsHtml = c.monumentsDetail.length === 0
     ? `<div class="val-muted">${escapeHtml(t('noMonuments'))}</div>`
@@ -1029,25 +1034,24 @@ function renderInspector() {
   const summaryHtml = `
     <div class="inspector-summary-grid">
       <div class="summary-box">
-        <h3>${escapeHtml(t('armyComposition'))}</h3>
+        <h3 class="summary-box-header"><span>${escapeHtml(t('armyComposition'))}</span><span class="summary-total">${c.army.total}</span></h3>
         <div class="kv-list">
           <div class="kv-row"><span>${escapeHtml(t('infantry'))}</span><strong>${c.army.infantry}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('cavalry'))}</span><strong>${c.army.cavalry}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('artillery'))}</span><strong>${c.army.artillery}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('mercenaries'))}</span><strong>${c.army.mercenaries}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('specialUnits'))}</span><strong>${escapeHtml(specialStr)}</strong></div>
-          <div class="kv-row"><span>${escapeHtml(t('avgDrill'))}</span><strong class="val-gold">${c.avgDrill.toFixed(1)}%</strong></div>
+          <div class="kv-row"><span>${escapeHtml(t('avgDrill'))}</span><strong>${c.avgDrill.toFixed(1)}%</strong></div>
         </div>
       </div>
 
       <div class="summary-box">
-        <h3>${escapeHtml(t('navyComposition'))}</h3>
+        <h3 class="summary-box-header"><span>${escapeHtml(t('navyComposition'))}</span><span class="summary-total">${c.navy.total}</span></h3>
         <div class="kv-list">
           <div class="kv-row"><span>${escapeHtml(t('heavyShips'))}</span><strong>${c.navy.heavy}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('lightShips'))}</span><strong>${c.navy.light}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('galleys'))}</span><strong>${c.navy.galley}</strong></div>
           <div class="kv-row"><span>${escapeHtml(t('transports'))}</span><strong>${c.navy.transport}</strong></div>
-          <div class="kv-row"><span>Total</span><strong class="val-gold">${c.navy.total}</strong></div>
         </div>
       </div>
 
@@ -1105,13 +1109,13 @@ function renderInspector() {
         let cls = 'val-pos';
         if (item.isBaseMorale) {
           valText = item.value.toFixed(2);
-          cls = 'val-gold';
+          cls = '';
         } else if (spec.isFlat) {
           valText = `${item.value >= 0 ? '+' : ''}${item.value.toFixed(1)}`;
           cls = item.value >= 0 ? 'val-pos' : 'val-neg';
         } else if (spec.isDisc && item.category === 'base') {
           valText = '100.0%';
-          cls = 'val-gold';
+          cls = '';
         } else {
           const pct = item.value * 100;
           valText = fmtSignedPct(pct);
