@@ -1412,6 +1412,156 @@ body {
   color: #a7f3d0;
 }
 
+/* Split Import Button & Hover Dropdown */
+.import-split-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.import-split-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.import-split-arrow {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding: 6px 8px;
+  border-left: 1px solid rgba(212, 168, 75, 0.45);
+}
+
+.import-split-arrow.is-open,
+.import-split-arrow:hover {
+  background: linear-gradient(180deg, rgba(212, 168, 75, 0.45) 0%, rgba(212, 168, 75, 0.25) 100%);
+  border-color: var(--gold);
+}
+
+.import-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 320px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.import-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.import-dropdown-all-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 168, 75, 0.55);
+  background: linear-gradient(180deg, rgba(212, 168, 75, 0.22) 0%, rgba(212, 168, 75, 0.1) 100%);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.import-dropdown-all-btn:hover {
+  background: linear-gradient(180deg, rgba(212, 168, 75, 0.36) 0%, rgba(212, 168, 75, 0.18) 100%);
+  border-color: var(--gold);
+}
+
+.import-dropdown-search {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.import-dropdown-list {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.import-dropdown-group-hdr {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+  padding: 4px 6px 2px;
+}
+
+.import-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.import-dropdown-item:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+.import-dropdown-item.is-imported {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.import-dropdown-item-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.import-dropdown-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.import-dropdown-empty {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding: 8px 6px;
+  text-align: center;
+}
+
 .combat-subpanel {
   background: rgba(11, 15, 23, 0.65);
   border: 1px solid var(--border);

@@ -300,7 +300,22 @@
         </div>
 
         <div class="c-flex-row">
-          <button type="button" class="btn btn-primary btn-sm" id="btnImportPlayerPresets" data-i18n="combatImportPlayersBtn">Import Player Presets</button>
+          <div class="import-split-group" id="importSplitGroup">
+            <button type="button" class="btn btn-primary btn-sm import-split-main" id="btnImportPlayerPresets" data-i18n="combatImportPlayersBtn">Import Player Presets</button>
+            <button type="button" class="btn btn-primary btn-sm import-split-arrow" id="btnImportPresetsArrow" aria-haspopup="true" aria-expanded="false" aria-label="Import all nations menu">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4"/>
+              </svg>
+            </button>
+            <div class="import-dropdown-menu" id="importPresetsMenu" role="menu" hidden>
+              <button type="button" class="import-dropdown-all-btn" id="btnImportAllNationsPresets" role="menuitem">
+                <span data-i18n="combatImportAllNationsBtn">Import All Nations Presets</span>
+                <span class="c-badge c-badge-gold mono" id="importAllNationsCount">0</span>
+              </button>
+              <input type="search" class="combat-input import-dropdown-search" id="importDropdownSearch" placeholder="Filter nation or tag..." data-i18n-placeholder="combatImportFilterPlaceholder" hidden />
+              <div class="import-dropdown-list" id="importDropdownNationList"></div>
+            </div>
+          </div>
           <div class="pill-group" role="group" aria-label="Combat ruleset">
             <button type="button" class="pill-btn combat-rule-btn" id="btn-rule-vanilla" data-ruleset="vanilla" data-i18n="combatRuleVanilla">Vanilla EU4</button>
             <button type="button" class="pill-btn combat-rule-btn active" id="btn-rule-pinguin" data-ruleset="pinguin" data-i18n="combatRulePinguin">Paradoxe Pinguine Mod</button>

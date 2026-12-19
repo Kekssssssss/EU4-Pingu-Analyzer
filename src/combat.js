@@ -76,6 +76,8 @@ export const COMBAT_I18N = {
     combatTourneyTitle: 'Round-Robin Army Tournament',
     combatTourneyDesc: 'Pit 2 to 32 armies against each other and compare win rate, K/D, reserve routs & cost efficiency.',
     combatImportPlayersBtn: 'Import Player Presets',
+    combatImportAllNationsBtn: 'Import All Nations Presets',
+    combatImportFilterPlaceholder: 'Filter nation or tag...',
     combatLoadImportedTourneyBtn: 'Load Player Presets',
     combatImport1v1Btn: 'Import 1v1 Armies',
     combatStartTourneyBtn: 'Start Tournament',
@@ -207,6 +209,8 @@ export const COMBAT_I18N = {
     combatTourneyTitle: 'Jeder-gegen-Jeden Armee-Turnier',
     combatTourneyDesc: 'Lasse 2 bis 32 Armeen gegeneinander antreten und vergleiche Siegrate, K/D, Reserve-Fluchten & Kosteneffizienz.',
     combatImportPlayersBtn: 'Spieler-Presets importieren',
+    combatImportAllNationsBtn: 'Presets aller Nationen importieren',
+    combatImportFilterPlaceholder: 'Nation oder Tag filtern...',
     combatLoadImportedTourneyBtn: 'Spieler-Presets laden',
     combatImport1v1Btn: '1v1-Armeen übernehmen',
     combatStartTourneyBtn: 'Turnier starten',
@@ -536,7 +540,7 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   return a;
 }
 
-export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin') {
+export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOverride = null) {
   const rawCavRatio = Number(c.cavToInfRatio ?? 50);
   const isCavPreset = rawCavRatio > 90;
   const inf = isCavPreset ? 0 : 200;
@@ -582,22 +586,41 @@ export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin') {
 
   army.id = `player_${c.tag}`;
   army.tag = c.tag;
+  army.countryName = String(c.name || c.tag || '');
+  army.isPlayer = isPlayerOverride !== null ? Boolean(isPlayerOverride) : Boolean(c.human);
   army.playerNames = Array.isArray(c.playerNames) ? [...c.playerNames] : [];
   army.sourceCavRatio = Number(rawCavRatio.toFixed(1));
   army.isCavPreset = isCavPreset;
   return army;
 }
 
-export function extractPlayerPresetsFromCountries(countries, rulesetKey = 'pinguin') {
+export function sortPresetsPlayersFirstAlpha(presets, lang = 'en') {
+  const locale = lang === 'de' ? 'de' : 'en';
+  return (Array.isArray(presets) ? presets : []).slice().sort((a, b) => {
+    const aPlayer = a?.isPlayer ? 1 : 0;
+    const bPlayer = b?.isPlayer ? 1 : 0;
+    if (aPlayer !== bPlayer) return bPlayer - aPlayer;
+    const nameCmp = String(a?.countryName || a?.name || '').localeCompare(String(b?.countryName || b?.name || ''), locale);
+    if (nameCmp !== 0) return nameCmp;
+    return String(a?.tag || '').localeCompare(String(b?.tag || ''), locale);
+  });
+}
+
+export function extractAllNationPresetsFromCountries(countries, rulesetKey = 'pinguin', lang = 'en') {
   const list = Array.isArray(countries) ? countries : [];
-  let players = list.filter((c) => c && c.human && (c.numCities > 0 || c.isDemo));
-  if (players.length === 0) {
-    players = list.filter((c) => c && (c.wasPlayer || (Array.isArray(c.playerNames) && c.playerNames.length > 0)) && c.numCities > 0);
-  }
-  return players
-    .slice()
-    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')))
-    .map((c) => buildPlayerQualityPreset(c, rulesetKey));
+  const active = list.filter((c) => c && (c.numCities > 0 || c.human || c.isDemo));
+  const hasHuman = active.some((c) => c.human);
+  const presets = active.map((c) => {
+    const isPlayer = hasHuman
+      ? Boolean(c.human)
+      : Boolean(c.wasPlayer || (Array.isArray(c.playerNames) && c.playerNames.length > 0));
+    return buildPlayerQualityPreset(c, rulesetKey, isPlayer);
+  });
+  return sortPresetsPlayersFirstAlpha(presets, lang);
+}
+
+export function extractPlayerPresetsFromCountries(countries, rulesetKey = 'pinguin', lang = 'en') {
+  return extractAllNationPresetsFromCountries(countries, rulesetKey, lang).filter((p) => p.isPlayer);
 }
 
 export function countryToCombatArmy(c, rulesetKey = 'pinguin') {
@@ -1408,6 +1431,11 @@ const combatState = {
   currentSaveKey: null,
   importedPresets: [],
   hasImportedPlayerPresets: false,
+  importMode: 'none', // 'none' | 'players' | 'all' | 'custom'
+  importedTags: [],
+  importMenuOpen: false,
+  importMenuFilter: '',
+  importMenuCloseTimer: null,
   lastMcResult: null,
   lastCompareResult: null,
   toastTimer: null,
@@ -1487,24 +1515,165 @@ function updateImportButtonLabel() {
   btn.textContent = count > 0 ? `${base} (${count})` : base;
 }
 
+function rebuildImportedPresetsFromCurrentState() {
+  if (combatState.importMode === 'none' || !combatState.currentSaveKey || combatState.countries.length === 0) {
+    combatState.importedPresets = [];
+    combatState.hasImportedPlayerPresets = false;
+    return;
+  }
+  const all = extractAllNationPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
+  if (combatState.importMode === 'players') {
+    combatState.importedPresets = all.filter((p) => p.isPlayer);
+    combatState.importedTags = combatState.importedPresets.map((p) => p.tag);
+  } else if (combatState.importMode === 'all') {
+    combatState.importedPresets = all;
+    combatState.importedTags = all.map((p) => p.tag);
+  } else if (combatState.importMode === 'custom') {
+    const tagSet = new Set(combatState.importedTags);
+    combatState.importedPresets = all.filter((p) => tagSet.has(p.tag));
+  }
+  combatState.hasImportedPlayerPresets = combatState.importedPresets.length > 0;
+}
+
+function cancelCloseImportMenu() {
+  if (combatState.importMenuCloseTimer) {
+    clearTimeout(combatState.importMenuCloseTimer);
+    combatState.importMenuCloseTimer = null;
+  }
+}
+
+function openImportMenu() {
+  cancelCloseImportMenu();
+  const menu = document.getElementById('importPresetsMenu');
+  const arrow = document.getElementById('btnImportPresetsArrow');
+  if (!menu || !arrow) return;
+  combatState.importMenuOpen = true;
+  menu.hidden = false;
+  arrow.classList.add('is-open');
+  arrow.setAttribute('aria-expanded', 'true');
+  renderImportDropdownMenu();
+}
+
+function closeImportMenu() {
+  cancelCloseImportMenu();
+  const menu = document.getElementById('importPresetsMenu');
+  const arrow = document.getElementById('btnImportPresetsArrow');
+  if (menu) menu.hidden = true;
+  if (arrow) {
+    arrow.classList.remove('is-open');
+    arrow.setAttribute('aria-expanded', 'false');
+  }
+  combatState.importMenuOpen = false;
+}
+
+function scheduleCloseImportMenu() {
+  cancelCloseImportMenu();
+  combatState.importMenuCloseTimer = setTimeout(() => {
+    closeImportMenu();
+  }, 160);
+}
+
+function renderImportDropdownNationList() {
+  const listEl = document.getElementById('importDropdownNationList');
+  if (!listEl) return;
+  const de = isDe();
+
+  if (!combatState.currentSaveKey || combatState.countries.length === 0) {
+    listEl.innerHTML = `<div class="import-dropdown-empty">${escHtml(
+      de
+        ? 'Zuerst ein Savegame oder die Demo in „EU4 Nation Overview“ laden.'
+        : 'Load a savegame or Demo in "EU4 Nation Overview" first.'
+    )}</div>`;
+    return;
+  }
+
+  const allPresets = extractAllNationPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
+  const q = combatState.importMenuFilter.trim().toLowerCase();
+  const filtered = q
+    ? allPresets.filter((p) => {
+      const hay = `${p.countryName} ${p.tag} ${(p.playerNames || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    })
+    : allPresets;
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="import-dropdown-empty">${escHtml(
+      de ? 'Keine passenden Nationen gefunden.' : 'No matching nations found.'
+    )}</div>`;
+    return;
+  }
+
+  const importedSet = new Set(combatState.importedPresets.map((p) => p.tag));
+  const cavLbl = de ? 'Kav' : 'Cav';
+  const renderItems = (items) => items.map((p) => {
+    const isImp = importedSet.has(p.tag);
+    const comp = p.isCavPreset ? `200 ${cavLbl}` : '200 Inf';
+    const playerPart = p.playerNames?.length > 0 ? ` <span class="player-tag">${escHtml(p.playerNames.join(', '))}</span>` : '';
+    return `
+      <button type="button" class="import-dropdown-item${isImp ? ' is-imported' : ''}" role="menuitem" data-import-tag="${escHtml(p.tag)}">
+        <span class="import-dropdown-item-main">
+          <span class="tag-badge">${escHtml(p.tag)}</span>
+          <span>${escHtml(p.countryName)}</span>${playerPart}
+        </span>
+        <span class="import-dropdown-item-meta mono">${comp}${isImp ? ' ✓' : ''}</span>
+      </button>
+    `;
+  }).join('');
+
+  const players = filtered.filter((p) => p.isPlayer);
+  const ais = filtered.filter((p) => !p.isPlayer);
+  let html = '';
+  if (players.length > 0) {
+    html += `<div class="import-dropdown-group-hdr">${escHtml(de ? `Spielernationen (${players.length})` : `Player Nations (${players.length})`)}</div>`;
+    html += renderItems(players);
+  }
+  if (ais.length > 0) {
+    html += `<div class="import-dropdown-group-hdr">${escHtml(de ? `KI-Nationen (${ais.length})` : `AI Nations (${ais.length})`)}</div>`;
+    html += renderItems(ais);
+  }
+  listEl.innerHTML = html;
+}
+
+function renderImportDropdownMenu() {
+  const countEl = document.getElementById('importAllNationsCount');
+  const searchEl = document.getElementById('importDropdownSearch');
+  const hasSave = Boolean(combatState.currentSaveKey && combatState.countries.length > 0);
+  const totalCount = hasSave
+    ? extractAllNationPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang).length
+    : 0;
+  if (countEl) countEl.textContent = String(totalCount);
+  if (searchEl) searchEl.hidden = !hasSave;
+  renderImportDropdownNationList();
+}
+
 function buildPresetOptionsHtml(includePlaceholder = true) {
   const de = isDe();
   const placeholder = includePlaceholder
     ? `<option value="">${de ? 'Preset laden…' : 'Load preset…'}</option>`
     : '';
   const cavLbl = de ? 'Kav' : 'Cav';
+  const sortedImported = sortPresetsPlayersFirstAlpha(combatState.importedPresets, combatState.lang);
+  const playerPresets = sortedImported.filter((p) => p.isPlayer);
+  const aiPresets = sortedImported.filter((p) => !p.isPlayer);
 
-  let importedGroup = '';
-  if (combatState.importedPresets.length > 0) {
+  const renderGroupOpts = (items) => items.map((p) => {
+    const pTag = p.playerNames?.length > 0 ? ` [${p.playerNames.join(', ')}]` : '';
+    const comp = p.isCavPreset ? `200 ${cavLbl}` : '200 Inf';
+    return `<option value="imported:${escHtml(p.id)}">${escHtml(p.name)}${escHtml(pTag)} · ${comp} / 40 Art (T${p.tech})</option>`;
+  }).join('');
+
+  let importedGroups = '';
+  if (playerPresets.length > 0) {
     const label = de
-      ? `Importierte Spieler-Presets (${combatState.importedPresets.length})`
-      : `Imported Player Presets (${combatState.importedPresets.length})`;
-    const opts = combatState.importedPresets.map((p) => {
-      const pTag = p.playerNames?.length > 0 ? ` [${p.playerNames.join(', ')}]` : '';
-      const comp = p.isCavPreset ? `200 ${cavLbl}` : '200 Inf';
-      return `<option value="imported:${escHtml(p.id)}">${escHtml(p.name)}${escHtml(pTag)} · ${comp} / 40 Art (T${p.tech})</option>`;
-    }).join('');
-    importedGroup = `<optgroup label="${escHtml(label)}">${opts}</optgroup>`;
+      ? `Importierte Spieler-Presets (${playerPresets.length})`
+      : `Imported Player Presets (${playerPresets.length})`;
+    importedGroups += `<optgroup label="${escHtml(label)}">${renderGroupOpts(playerPresets)}</optgroup>`;
+  }
+  if (aiPresets.length > 0) {
+    const label = de
+      ? `Importierte KI-Presets (${aiPresets.length})`
+      : `Imported AI Presets (${aiPresets.length})`;
+    importedGroups += `<optgroup label="${escHtml(label)}">${renderGroupOpts(aiPresets)}</optgroup>`;
   }
 
   const presetGroupLabel = de ? 'Standard-Presets' : 'Built-in Presets';
@@ -1512,7 +1681,7 @@ function buildPresetOptionsHtml(includePlaceholder = true) {
     .map((p) => `<option value="preset:${p.id}">${escHtml(getPresetLabel(p))} (T${p.tech})</option>`)
     .join('');
 
-  return `${placeholder}${importedGroup}<optgroup label="${escHtml(presetGroupLabel)}">${presetOpts}</optgroup>`;
+  return `${placeholder}${importedGroups}<optgroup label="${escHtml(presetGroupLabel)}">${presetOpts}</optgroup>`;
 }
 
 function resolveSelectionToArmy(value) {
@@ -1547,7 +1716,7 @@ function importPlayerPresetsFromSave(silent = false) {
     return false;
   }
 
-  const presets = extractPlayerPresetsFromCountries(combatState.countries, combatState.ruleset);
+  const presets = extractPlayerPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
   if (presets.length === 0) {
     if (!silent) {
       showCombatToast(
@@ -1559,7 +1728,9 @@ function importPlayerPresetsFromSave(silent = false) {
     return false;
   }
 
+  combatState.importMode = 'players';
   combatState.importedPresets = presets;
+  combatState.importedTags = presets.map((p) => p.tag);
   combatState.hasImportedPlayerPresets = true;
 
   syncTourneyPresetSelect();
@@ -1567,6 +1738,7 @@ function importPlayerPresetsFromSave(silent = false) {
   renderArmyConfig('defender');
   renderRulesetStatus();
   updateImportButtonLabel();
+  renderImportDropdownMenu();
 
   if (!silent) {
     const cavCount = presets.filter((p) => p.isCavPreset).length;
@@ -1578,6 +1750,90 @@ function importPlayerPresetsFromSave(silent = false) {
     );
   }
   return true;
+}
+
+function importAllNationsPresetsFromSave(silent = false) {
+  const de = isDe();
+  if (!combatState.currentSaveKey || combatState.countries.length === 0) {
+    if (!silent) {
+      showCombatToast(
+        de
+          ? 'Bitte zuerst ein Savegame oder die Demo in „EU4 Nation Overview“ laden.'
+          : 'Please load a savegame or Demo in "EU4 Nation Overview" first.'
+      );
+    }
+    return false;
+  }
+
+  const presets = extractAllNationPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
+  if (presets.length === 0) {
+    if (!silent) {
+      showCombatToast(
+        de
+          ? 'Keine Nationen im aktuellen Savegame gefunden.'
+          : 'No nations found in the current savegame.'
+      );
+    }
+    return false;
+  }
+
+  combatState.importMode = 'all';
+  combatState.importedPresets = presets;
+  combatState.importedTags = presets.map((p) => p.tag);
+  combatState.hasImportedPlayerPresets = true;
+
+  syncTourneyPresetSelect();
+  renderArmyConfig('attacker');
+  renderArmyConfig('defender');
+  renderRulesetStatus();
+  updateImportButtonLabel();
+  renderImportDropdownMenu();
+
+  if (!silent) {
+    const playerCount = presets.filter((p) => p.isPlayer).length;
+    const aiCount = presets.length - playerCount;
+    const cavCount = presets.filter((p) => p.isCavPreset).length;
+    const infCount = presets.length - cavCount;
+    showCombatToast(
+      de
+        ? `${presets.length} Nationen als Preset importiert (${playerCount} Spieler, ${aiCount} KI · ${infCount}× 200 Inf, ${cavCount}× 200 Kav).`
+        : `${presets.length} nations imported as presets (${playerCount} players, ${aiCount} AI · ${infCount}× 200 Inf, ${cavCount}× 200 Cav).`
+    );
+  }
+  return true;
+}
+
+function importSingleNationPresetByTag(tag) {
+  const de = isDe();
+  if (!tag || !combatState.currentSaveKey || combatState.countries.length === 0) return;
+  const all = extractAllNationPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
+  const target = all.find((p) => p.tag === tag);
+  if (!target) return;
+
+  const existingIdx = combatState.importedPresets.findIndex((p) => p.tag === tag);
+  if (existingIdx >= 0) {
+    combatState.importedPresets[existingIdx] = target;
+  } else {
+    combatState.importedPresets.push(target);
+  }
+  combatState.importedPresets = sortPresetsPlayersFirstAlpha(combatState.importedPresets, combatState.lang);
+  combatState.importedTags = combatState.importedPresets.map((p) => p.tag);
+  combatState.importMode = 'custom';
+  combatState.hasImportedPlayerPresets = true;
+
+  syncTourneyPresetSelect();
+  renderArmyConfig('attacker');
+  renderArmyConfig('defender');
+  renderRulesetStatus();
+  updateImportButtonLabel();
+  renderImportDropdownMenu();
+
+  const comp = target.isCavPreset ? (de ? '200 Kav/40 Art' : '200 Cav/40 Art') : '200 Inf/40 Art';
+  showCombatToast(
+    de
+      ? `Preset „${target.name}“ (${comp}) importiert.`
+      : `Imported preset "${target.name}" (${comp}).`
+  );
 }
 
 function loadImportedPresetsToTourney() {
@@ -1644,9 +1900,16 @@ function renderRulesetStatus() {
   const el = document.getElementById('ruleset-status-pills');
   if (!el) return;
   const modCls = r.key === 'pinguin' ? 'is-pinguin' : '';
-  const importedPill = combatState.importedPresets.length > 0
-    ? `<span class="c-status-pill is-imported">${de ? 'Spieler-Presets' : 'Player Presets'}: <strong class="mono">${combatState.importedPresets.length}</strong></span>`
-    : '';
+  let importedPill = '';
+  if (combatState.importedPresets.length > 0) {
+    const pCount = combatState.importedPresets.filter((p) => p.isPlayer).length;
+    const aCount = combatState.importedPresets.length - pCount;
+    if (aCount > 0) {
+      importedPill = `<span class="c-status-pill is-imported">${de ? 'Importierte Presets' : 'Imported Presets'}: <strong class="mono">${combatState.importedPresets.length}</strong> (${pCount} ${de ? 'Spieler' : 'Players'}, ${aCount} ${de ? 'KI' : 'AI'})</span>`;
+    } else {
+      importedPill = `<span class="c-status-pill is-imported">${de ? 'Spieler-Presets' : 'Player Presets'}: <strong class="mono">${combatState.importedPresets.length}</strong></span>`;
+    }
+  }
   el.innerHTML = `
     <span class="c-status-pill ${modCls}">${de ? 'Würfel' : 'Dice'}: <strong class="mono">0–${r.diceSide - 1} (${de ? 'W' : 'd'}${r.diceSide})</strong></span>
     <span class="c-status-pill ${modCls}">${de ? 'Phase' : 'Phase'}: <strong class="mono">${r.daysPerPhase} ${de ? 'Tage' : 'days'}</strong></span>
@@ -3081,6 +3344,7 @@ function bindCombatEvents() {
     if (e.key !== 'Escape') return;
     closeRulesModal();
     closeEditModal();
+    closeImportMenu();
   });
 
   document.getElementById('global-terrain')?.addEventListener('change', resetBattle);
@@ -3112,7 +3376,52 @@ function bindCombatEvents() {
   document.getElementById('btnRunMonteCarlo')?.addEventListener('click', runMonteCarlo);
   document.getElementById('btnRunRulesetCompare')?.addEventListener('click', runRulesetCompare);
 
-  document.getElementById('btnImportPlayerPresets')?.addEventListener('click', () => importPlayerPresetsFromSave(false));
+  document.getElementById('btnImportPlayerPresets')?.addEventListener('click', () => {
+    closeImportMenu();
+    importPlayerPresetsFromSave(false);
+  });
+
+  const importArrowBtn = document.getElementById('btnImportPresetsArrow');
+  const importMenuEl = document.getElementById('importPresetsMenu');
+  const importGroupEl = document.getElementById('importSplitGroup');
+
+  importArrowBtn?.addEventListener('mouseenter', openImportMenu);
+  importArrowBtn?.addEventListener('mouseleave', scheduleCloseImportMenu);
+  importArrowBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (combatState.importMenuOpen) closeImportMenu();
+    else openImportMenu();
+  });
+
+  importMenuEl?.addEventListener('mouseenter', cancelCloseImportMenu);
+  importMenuEl?.addEventListener('mouseleave', () => {
+    const searchEl = document.getElementById('importDropdownSearch');
+    if (searchEl && document.activeElement === searchEl) searchEl.blur();
+    scheduleCloseImportMenu();
+  });
+
+  document.getElementById('btnImportAllNationsPresets')?.addEventListener('click', () => {
+    importAllNationsPresetsFromSave(false);
+    closeImportMenu();
+  });
+
+  document.getElementById('importDropdownSearch')?.addEventListener('input', (e) => {
+    combatState.importMenuFilter = e.target.value;
+    renderImportDropdownNationList();
+  });
+
+  document.getElementById('importDropdownNationList')?.addEventListener('click', (e) => {
+    const item = e.target.closest('button[data-import-tag]');
+    if (!item) return;
+    importSingleNationPresetByTag(item.getAttribute('data-import-tag'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (combatState.importMenuOpen && importGroupEl && !importGroupEl.contains(e.target)) {
+      closeImportMenu();
+    }
+  });
+
   document.getElementById('btnLoadImportedToTourney')?.addEventListener('click', loadImportedPresetsToTourney);
   document.getElementById('btnImport1v1')?.addEventListener('click', import1v1ToTourney);
   document.getElementById('btnRunTourney')?.addEventListener('click', runTournament);
@@ -3163,11 +3472,10 @@ function bindCombatEvents() {
 export function setCombatLanguage(lang) {
   combatState.lang = lang === 'de' ? 'de' : 'en';
   if (!combatState.initialized) return;
-  if (combatState.hasImportedPlayerPresets && combatState.countries.length > 0) {
-    combatState.importedPresets = extractPlayerPresetsFromCountries(combatState.countries, combatState.ruleset);
-  }
+  rebuildImportedPresetsFromCurrentState();
   renderRulesetStatus();
   updateImportButtonLabel();
+  renderImportDropdownMenu();
   syncTourneyPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
@@ -3189,12 +3497,18 @@ export function setAvailableCountries(countries, saveKey = null) {
   if (saveKey !== combatState.currentSaveKey) {
     combatState.currentSaveKey = saveKey;
     combatState.importedPresets = [];
+    combatState.importedTags = [];
+    combatState.importMode = 'none';
     combatState.hasImportedPlayerPresets = false;
-  } else if (combatState.hasImportedPlayerPresets && combatState.countries.length > 0) {
-    combatState.importedPresets = extractPlayerPresetsFromCountries(combatState.countries, combatState.ruleset);
+    combatState.importMenuFilter = '';
+    const searchEl = document.getElementById('importDropdownSearch');
+    if (searchEl) searchEl.value = '';
+  } else {
+    rebuildImportedPresetsFromCurrentState();
   }
   if (!combatState.initialized) return;
   updateImportButtonLabel();
+  renderImportDropdownMenu();
   renderRulesetStatus();
   syncTourneyPresetSelect();
   renderArmyConfig('attacker');
