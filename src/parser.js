@@ -32,6 +32,7 @@ const KNOWN_MIL_KEYS = new Set([
   'global_regiment_recruit_speed', 'infantry_cost', 'cavalry_cost', 'artillery_cost',
   'mercenary_cost', 'mercenary_manpower', 'merc_maintenance_modifier',
   'cav_to_inf_ratio', 'cavalry_flanking', 'special_unit_forcelimit',
+  'reserves_organisation',
   'assault_fort_cost_modifier', 'war_exhaustion', 'global_unrest',
   'manpower_in_true_faith_provinces', 'manpower_in_own_culture_provinces',
   'manpower_in_accepted_culture_provinces', 'global_tax_modifier',
@@ -40,7 +41,7 @@ const KNOWN_MIL_KEYS = new Set([
   'country_military_power'
 ]);
 
-const MIL_INCLUDE_RE = /(discipline|morale|infantry|cavalry|artillery|fire_damage|shock_damage|siege_ability|manpower|forcelimit|tactics|drill|mercenary|leader_land|garrison|attrition|reinforce|movement_speed|combat_width|army_tradition|professionalism|mil_tech|land_maintenance|regiment|assault|fort_defense|defensiveness|offensive_fire|defensive_fire|offensive_shock|defensive_shock|offensive_morale|defensive_morale|cav_to_inf_ratio|cavalry_flanking|artillery_levels_available_vs_fort|artillery_fire|artillery_shock|infantry_fire|infantry_shock|cavalry_fire|cavalry_shock|special_unit_forcelimit|vassal_forcelimit)/;
+const MIL_INCLUDE_RE = /(discipline|morale|infantry|cavalry|artillery|fire_damage|shock_damage|siege_ability|manpower|forcelimit|tactics|drill|mercenary|leader_land|garrison|attrition|reinforce|movement_speed|combat_width|army_tradition|professionalism|mil_tech|land_maintenance|regiment|assault|fort_defense|defensiveness|offensive_fire|defensive_fire|offensive_shock|defensive_shock|offensive_morale|defensive_morale|cav_to_inf_ratio|cavalry_flanking|reserves_organisation|artillery_levels_available_vs_fort|artillery_fire|artillery_shock|infantry_fire|infantry_shock|cavalry_fire|cavalry_shock|special_unit_forcelimit|vassal_forcelimit)/;
 const MIL_EXCLUDE_RE = /(naval|ship|galley|heavy_ship|light_ship|transport|sailors|admiral|blockade|privateer)/;
 
 const BUILDING_KEYS = new Set([
@@ -600,7 +601,9 @@ function parseCountryBlock(tag, blockBody, advisorMap, playerMap) {
     religion: typeof c.religion === 'string' ? c.religion : '',
     secondaryReligion: typeof c.secondary_religion === 'string' ? c.secondary_religion : '',
     technologyGroup: typeof c.technology_group === 'string' ? c.technology_group : 'western',
-    unitType: typeof c.unit_type === 'string' ? c.unit_type : 'western',
+    unitType: typeof c.unit_type === 'string'
+      ? c.unit_type
+      : (typeof c.technology_group === 'string' ? c.technology_group : 'western'),
     tech: {
       adm: Number(tech.adm_tech || 0),
       dip: Number(tech.dip_tech || 0),

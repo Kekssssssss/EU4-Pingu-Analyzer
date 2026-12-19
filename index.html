@@ -300,6 +300,7 @@
         </div>
 
         <div class="c-flex-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btnImportPlayerPresets" data-i18n="combatImportPlayersBtn">Import Player Presets</button>
           <div class="pill-group" role="group" aria-label="Combat ruleset">
             <button type="button" class="pill-btn combat-rule-btn" id="btn-rule-vanilla" data-ruleset="vanilla" data-i18n="combatRuleVanilla">Vanilla EU4</button>
             <button type="button" class="pill-btn combat-rule-btn active" id="btn-rule-pinguin" data-ruleset="pinguin" data-i18n="combatRulePinguin">Paradoxe Pinguine Mod</button>
@@ -518,9 +519,10 @@
           <div class="c-flex-between" style="margin-bottom: 12px;">
             <div>
               <h2 class="section-title" data-i18n="combatTourneyTitle">Round-Robin Army Tournament</h2>
-              <p class="section-sub" data-i18n="combatTourneyDesc">Pit 2 to 8 armies against each other and compare win rate, K/D, reserve routs &amp; cost efficiency.</p>
+              <p class="section-sub" data-i18n="combatTourneyDesc">Pit 2 to 32 armies against each other and compare win rate, K/D, reserve routs &amp; cost efficiency.</p>
             </div>
             <div class="c-flex-row">
+              <button type="button" class="btn btn-sm" id="btnLoadImportedToTourney" data-i18n="combatLoadImportedTourneyBtn">Load Player Presets</button>
               <button type="button" class="btn btn-sm" id="btnImport1v1" data-i18n="combatImport1v1Btn">Import 1v1 Armies</button>
               <button type="button" class="btn btn-primary" id="btnRunTourney" data-i18n="combatStartTourneyBtn">Start Tournament</button>
             </div>
@@ -566,7 +568,7 @@
           </div>
 
           <div class="c-flex-between" style="margin-bottom: 8px;">
-            <strong class="text-xs text-muted"><span data-i18n="combatTArmiesLabel">Participating Armies</span> (<span id="t-army-count">0</span> / 8)</strong>
+            <strong class="text-xs text-muted"><span data-i18n="combatTArmiesLabel">Participating Armies</span> (<span id="t-army-count">0</span> / 32)</strong>
             <span class="text-xs text-muted" data-i18n="combatTArmiesHint">All modifiers, reserve morale &amp; reinforcement apply per army.</span>
           </div>
           <div id="t-army-grid" class="combat-grid-3"></div>
@@ -624,7 +626,7 @@
                   <button type="button" class="pill-btn chart-metric-btn" data-metric="costEff" data-i18n="combatMetricCostEff">Efficiency</button>
                 </div>
               </div>
-              <div id="t-chart" style="width: 100%; height: 260px;"></div>
+              <div id="t-chart" style="width: 100%; min-height: 250px;"></div>
             </div>
           </div>
         </div>

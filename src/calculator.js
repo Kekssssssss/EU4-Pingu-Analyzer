@@ -1479,6 +1479,7 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     religion: country.religion || '',
     secondaryReligion: country.secondaryReligion || '',
     technologyGroup: country.technologyGroup || 'western',
+    unitType: country.unitType || country.technologyGroup || 'western',
     governmentType: country.government?.type || '',
     governmentReforms: country.government?.reforms || [],
     governmentMechanics: country.government?.mechanics || {},
@@ -1515,7 +1516,11 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     backrowArtilleryDmg: Number(sums.backrow_artillery_damage || 0) * 100,
     mercenaryDiscipline: Number(sums.mercenary_discipline || 0) * 100,
     landMaintenance: Number(sums.land_maintenance_modifier || 0) * 100,
-    cavToInfRatio: clamp(50 + Number(sums.cav_to_inf_ratio || 0) * 100, 0, 100),
+    cavToInfRatio: clamp(
+      Number(staticMods.base_values?.cav_to_inf_ratio ?? 0.5) * 100 + Number(sums.cav_to_inf_ratio || 0) * 100,
+      0,
+      100
+    ),
     reservesOrganisation: Number(sums.reserves_organisation || 0) * 100,
     flModifierPct: flMod * 100,
     mpModifierPct: mpMod * 100,
@@ -1735,6 +1740,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'POL', human: true, wasPlayer: true, playerNames: ['WingedLancer'], isGreatPower: true, gpRank: 5,
+        technologyGroup: 'eastern',
         numCities: 74, development: 1180, religion: 'catholic', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 76, armyTradition: 86, armyProfessionalism: 0.54, absolutism: 0, powerProjection: 64,
         activeAgeAbilities: ['ab_cavalry_armies'],
@@ -1757,6 +1763,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'UKR', human: true, wasPlayer: true, playerNames: ['Kekssssss'], isGreatPower: true, gpRank: 6,
+        technologyGroup: 'eastern',
         numCities: 80, development: 1066, religion: 'orthodox', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 35.5, armyTradition: 99.1, armyProfessionalism: 0.536, absolutism: 0, powerProjection: 52,
         currentIcon: 0, patriarchAuthority: 0.915,
@@ -1777,6 +1784,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'TUR', human: true, wasPlayer: true, playerNames: ['SultanTariq'], isGreatPower: true, gpRank: 1,
+        technologyGroup: 'ottoman',
         numCities: 122, development: 1840, religion: 'sunni', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 84, armyTradition: 91, armyProfessionalism: 0.61, absolutism: 0, powerProjection: 88,
         religiousSchool: 'hanafi_school', piety: -0.75,
@@ -1835,6 +1843,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'RUS', human: true, wasPlayer: true, playerNames: ['TsarIvan'], isGreatPower: true, gpRank: 3,
+        technologyGroup: 'eastern',
         numCities: 138, development: 1610, religion: 'orthodox', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 71, armyTradition: 84, armyProfessionalism: 0.58, absolutism: 0, powerProjection: 68,
         currentIcon: 0, patriarchAuthority: 0.88,
@@ -1854,6 +1863,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'PER', human: true, wasPlayer: true, playerNames: ['ShahAbbas'], isGreatPower: true, gpRank: 8,
+        technologyGroup: 'muslim',
         numCities: 84, development: 1290, religion: 'shiite', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 91, armyTradition: 93, armyProfessionalism: 0.78, absolutism: 0, powerProjection: 70,
         religiousSchool: 'jafari_school', piety: -0.60,
@@ -1894,6 +1904,7 @@ export function createDemoSaveData() {
       },
       {
         tag: 'YUA', human: true, wasPlayer: true, playerNames: ['Khagan'], isGreatPower: false, gpRank: 0,
+        technologyGroup: 'nomad_group',
         numCities: 98, development: 1320, religion: 'tengri_pagan_reformed', secondaryReligion: 'confucianism', tech: { adm: 15, dip: 15, mil: 15 },
         prestige: 64, armyTradition: 81, armyProfessionalism: 0.42, absolutism: 0, powerProjection: 60,
         ideaGroups: [['YUA_ideas', 7], ['horde_gov_ideas', 7], ['offensive_ideas', 7], ['administrative_ideas', 7]],

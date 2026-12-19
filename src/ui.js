@@ -607,8 +607,11 @@ function rebuildDatabasesAndRecalculate() {
 
   syncCountrySelectors();
   updateTopBadges();
+  const saveKey = state.saveData
+    ? `${state.saveData.isDemo ? 'demo' : (state.saveData.filename || 'save')}:${state.saveData.date || ''}`
+    : null;
   setCombatLanguage(state.lang);
-  setAvailableCountries(state.countries);
+  setAvailableCountries(state.countries, saveKey);
   renderAll();
 }
 
