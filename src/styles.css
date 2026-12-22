@@ -1105,6 +1105,60 @@ body {
   font-family: var(--font-mono);
 }
 
+.unit-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  line-height: 1.15;
+}
+
+.unit-cell-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.eu4-pip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  gap: 8px;
+  align-items: center;
+}
+
+.eu4-pip-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 40px;
+}
+
+.eu4-pip-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 5px;
+}
+
+.eu4-pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.eu4-pip.is-off {
+  background: #e89b3c;
+}
+
+.eu4-pip.is-def {
+  background: #4bc46d;
+}
+
 .kv-list {
   display: flex;
   flex-direction: column;

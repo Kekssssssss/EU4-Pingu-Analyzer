@@ -531,10 +531,65 @@ const OVERVIEW_COLUMNS = {
   armyProfessionalism: { labelKey: 'colProf', getValue: (c) => Number(c.armyProfessionalism || 0), render: (c) => `${c.armyProfessionalism.toFixed(1)}%` },
   avgDrill: { labelKey: 'colAvgDrill', getValue: (c) => Number(c.avgDrill || 0), render: (c) => `${c.avgDrill.toFixed(1)}%` },
   unitType: { labelKey: 'colUnitGroup', getValue: (c) => String(c.unitType || ''), render: (c) => escapeHtml(formatUnitName(c.unitType || c.technologyGroup || '')) },
-  infUnit: { labelKey: 'colInfUnit', getValue: (c) => String(c.selectedUnits?.infantry || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.infantry || '')) },
-  cavUnit: { labelKey: 'colCavUnit', getValue: (c) => String(c.selectedUnits?.cavalry || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.cavalry || '')) },
-  artUnit: { labelKey: 'colArtUnit', getValue: (c) => String(c.selectedUnits?.artillery || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.artillery || '')) }
+  infUnit: { labelKey: 'colInfUnit', isHtml: true, getValue: (c) => String(c.selectedUnits?.infantry || ''), render: (c) => renderUnitCell(c.selectedUnits?.infantry || '') },
+  cavUnit: { labelKey: 'colCavUnit', isHtml: true, getValue: (c) => String(c.selectedUnits?.cavalry || ''), render: (c) => renderUnitCell(c.selectedUnits?.cavalry || '') },
+  artUnit: { labelKey: 'colArtUnit', isHtml: true, getValue: (c) => String(c.selectedUnits?.artillery || ''), render: (c) => renderUnitCell(c.selectedUnits?.artillery || '') }
 };
+
+function getResolvedUnitPips(id) {
+  if (!id) return null;
+  const modUnit = state.activeDb?.categories?.units?.[id];
+  if (modUnit && typeof modUnit === 'object') {
+    return {
+      fOff: Number(modUnit.offensive_fire || 0),
+      fDef: Number(modUnit.defensive_fire || 0),
+      sOff: Number(modUnit.offensive_shock || 0),
+      sDef: Number(modUnit.defensive_shock || 0),
+      mOff: Number(modUnit.offensive_morale || 0),
+      mDef: Number(modUnit.defensive_morale || 0)
+    };
+  }
+  const vUnit = state.vanillaUnits?.[id];
+  if (!vUnit) return null;
+  return {
+    fOff: Number(vUnit.fOff || 0),
+    fDef: Number(vUnit.fDef || 0),
+    sOff: Number(vUnit.sOff || 0),
+    sDef: Number(vUnit.sDef || 0),
+    mOff: Number(vUnit.mOff || 0),
+    mDef: Number(vUnit.mDef || 0)
+  };
+}
+
+function renderPipDots(count, cls) {
+  const n = Math.max(0, Math.min(6, Math.round(Number(count || 0))));
+  let html = '';
+  for (let i = 0; i < n; i++) html += `<span class="eu4-pip ${cls}"></span>`;
+  return html;
+}
+
+function renderUnitCell(id) {
+  const name = formatUnitName(id);
+  const pips = getResolvedUnitPips(id);
+  if (!pips) return `<div class="unit-cell"><span class="unit-cell-name">${escapeHtml(name)}</span></div>`;
+  const tip = `Fire: ${pips.fOff}/${pips.fDef} | Shock: ${pips.sOff}/${pips.sDef} | Morale: ${pips.mOff}/${pips.mDef}`;
+  const group = (label, off, def) => `
+    <div class="eu4-pip-group" title="${escapeHtml(label)}">
+      <div class="eu4-pip-row">${renderPipDots(off, 'is-off')}</div>
+      <div class="eu4-pip-row">${renderPipDots(def, 'is-def')}</div>
+    </div>
+  `;
+  return `
+    <div class="unit-cell" title="${escapeHtml(tip)}">
+      <span class="unit-cell-name">${escapeHtml(name)}</span>
+      <div class="eu4-pip-grid">
+        ${group(`Fire: ${pips.fOff} / ${pips.fDef}`, pips.fOff, pips.fDef)}
+        ${group(`Shock: ${pips.sOff} / ${pips.sDef}`, pips.sOff, pips.sDef)}
+        ${group(`Morale: ${pips.mOff} / ${pips.mDef}`, pips.mOff, pips.mDef)}
+      </div>
+    </div>
+  `;
+}
 
 function formatUnitName(id) {
   const s = String(id || '').trim();
@@ -837,7 +892,8 @@ function renderOverview() {
       const col = OVERVIEW_COLUMNS[key];
       const cls = col.cls ? col.cls(c) : '';
       const titleAttr = col.title ? ` title="${escapeHtml(col.title(c))}"` : '';
-      return `<td class="num ${cls}"${titleAttr}>${escapeHtml(col.render(c))}</td>`;
+      const content = col.isHtml ? col.render(c) : escapeHtml(col.render(c));
+      return `<td class="num ${cls}"${titleAttr}>${content}</td>`;
     }).join('');
 
     return `
