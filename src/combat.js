@@ -358,16 +358,16 @@ export const MIL_TECH = {
   20: { cw: 34, tac: 2.25, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
   21: { cw: 34, tac: 2.50, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.65, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
   22: { cw: 36, tac: 2.50, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 3.0, artF: 4.4, artS: 0.35 },
-  23: { cw: 36, tac: 2.75, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
-  24: { cw: 38, tac: 3.00, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
-  25: { cw: 38, tac: 3.00, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  26: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  27: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  28: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  29: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  30: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.00, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  31: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.00, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 6.4, artS: 0.45 },
-  32: { cw: 40, tac: 3.50, morale: 6.0, flank: 1.00, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 8.4, artS: 0.55 }
+  23: { cw: 36, tac: 2.75, morale: 4.0, flank: 1.00, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
+  24: { cw: 38, tac: 3.00, morale: 4.0, flank: 1.00, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
+  25: { cw: 38, tac: 3.00, morale: 4.0, flank: 1.00, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  26: { cw: 40, tac: 3.00, morale: 5.0, flank: 1.00, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  27: { cw: 40, tac: 3.00, morale: 5.0, flank: 1.00, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  28: { cw: 40, tac: 3.00, morale: 5.0, flank: 1.25, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  29: { cw: 40, tac: 3.00, morale: 5.0, flank: 1.25, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  30: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.50, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  31: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.50, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 6.4, artS: 0.45 },
+  32: { cw: 40, tac: 3.50, morale: 6.0, flank: 1.50, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 8.4, artS: 0.55 }
 };
 
 export const TECH_GROUPS = [
@@ -626,6 +626,14 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   if (typeof a.shockDamageReceived !== 'number') a.shockDamageReceived = 0;
   if (typeof a.moraleDamage !== 'number') a.moraleDamage = 0;
   if (typeof a.moraleDamageReceived !== 'number') a.moraleDamageReceived = 0;
+  if (typeof a.tacticsMod !== 'number') a.tacticsMod = 0;
+  if (typeof a.backrowArtDmg !== 'number') a.backrowArtDmg = 0;
+  if (typeof a.infFire !== 'number') a.infFire = 0;
+  if (typeof a.infShock !== 'number') a.infShock = 0;
+  if (typeof a.cavFire !== 'number') a.cavFire = 0;
+  if (typeof a.cavShock !== 'number') a.cavShock = 0;
+  if (typeof a.artFire !== 'number') a.artFire = 0;
+  if (typeof a.artShock !== 'number') a.artShock = 0;
   if (typeof a.reinforceEnabled !== 'boolean') a.reinforceEnabled = false;
   a.reinforceFactor = normReinforceFactor(a.reinforceFactor ?? 1);
   a.inf = clamp(Math.round(a.inf ?? 0), 0, 2000);
@@ -634,6 +642,14 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   a.tech = clamp(Math.round(a.tech ?? 16), 3, 32);
   a.disc = clamp(a.disc ?? 100, 50, 250);
   a.moraleMod = clamp(a.moraleMod ?? 0, -90, 250);
+  a.tacticsMod = clamp(a.tacticsMod ?? 0, -50, 200);
+  a.backrowArtDmg = clamp(a.backrowArtDmg ?? 0, -50, 200);
+  a.infFire = clamp(a.infFire ?? 0, -5, 10);
+  a.infShock = clamp(a.infShock ?? 0, -5, 10);
+  a.cavFire = clamp(a.cavFire ?? 0, -5, 10);
+  a.cavShock = clamp(a.cavShock ?? 0, -5, 10);
+  a.artFire = clamp(a.artFire ?? 0, -5, 10);
+  a.artShock = clamp(a.artShock ?? 0, -5, 10);
   a.infCA = clamp(a.infCA ?? 0, -50, 200);
   a.cavCA = clamp(a.cavCA ?? 0, -50, 200);
   a.artCA = clamp(a.artCA ?? 0, -50, 200);
@@ -682,9 +698,17 @@ export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOver
     art,
     disc: Number((c.discipline || 100).toFixed(1)),
     moraleMod: Number((c.moraleBonusPct || 0).toFixed(1)),
+    tacticsMod: Number((c.tacticsMod || 0).toFixed(1)),
     infCA: Number((c.infCA || 0).toFixed(1)),
     cavCA: Number((c.cavCA || 0).toFixed(1)),
     artCA: Number((c.artCA || 0).toFixed(1)),
+    backrowArtDmg: Number((c.backrowArtilleryDmg || 0).toFixed(1)),
+    infFire: Number((c.infFire || 0).toFixed(2)),
+    infShock: Number((c.infShock || 0).toFixed(2)),
+    cavFire: Number((c.cavFire || 0).toFixed(2)),
+    cavShock: Number((c.cavShock || 0).toFixed(2)),
+    artFire: Number((c.artFire || 0).toFixed(2)),
+    artShock: Number((c.artShock || 0).toFixed(2)),
     genF: 0,
     genS: 0,
     maxCavRatio,
@@ -754,11 +778,12 @@ export function countryToCombatArmy(c, rulesetKey = 'pinguin') {
 export function getArmyDerived(a) {
   const mt = MIL_TECH[clamp(a.tech, 3, 32)] || MIL_TECH[16];
   const maxMorale = mt.morale * Math.max(0.1, 1 + (a.moraleMod / 100));
+  const tactics = mt.tac * Math.max(0.1, 1 + ((a.tacticsMod || 0) / 100)) * ((a.disc || 100) / 100);
   const totalReg = (a.inf || 0) + (a.cav || 0) + (a.art || 0);
   const totalMen = totalReg * 1000;
   const techCostScale = 1 + 0.02 * (clamp(a.tech, 3, 32) - 3);
   const monthly = ((a.inf || 0) * 0.20 + (a.cav || 0) * 0.50 + (a.art || 0) * 0.60) * techCostScale;
-  return { mt, maxMorale, totalReg, totalMen, monthly };
+  return { mt, maxMorale, tactics, totalReg, totalMen, monthly };
 }
 
 export function getEffectiveMultipliers(a) {
@@ -975,7 +1000,7 @@ export class BattleEngine {
     return false;
   }
 
-  reinforceSide(side) {
+  reinforceSide(side, maxBackReinforce = 2) {
     const order = this.getCenterOrder();
     const pullBest = (arr) => {
       if (arr.length === 0) return null;
@@ -989,9 +1014,13 @@ export class BattleEngine {
       return reg;
     };
 
+    // EU4 defines.lua: BACK_LINE_REINFORCE_SPEED = 2 regiments per day
+    let backReinforced = 0;
     for (const idx of order) {
+      if (backReinforced >= maxBackReinforce) break;
       if (!side.back[idx] && side.resArt.length > 0) {
         side.back[idx] = pullBest(side.resArt);
+        backReinforced++;
       }
     }
 
@@ -1009,6 +1038,7 @@ export class BattleEngine {
         }
       }
     }
+    return backReinforced;
   }
 
   updateInsufficientSupport() {
@@ -1062,11 +1092,17 @@ export class BattleEngine {
 
   computeAttackDamage(unit, isBackline, target, targetBackArt, attCfg, attDer, attMult, defCfg, defDer, defMult, defInsuff, dice, isAttacker) {
     const isFire = this.phase === 'fire';
-    const techMult = unit.type === 'inf'
+    const baseTechMult = unit.type === 'inf'
       ? (isFire ? attDer.mt.infF : attDer.mt.infS)
       : unit.type === 'cav'
         ? (isFire ? attDer.mt.cavF : attDer.mt.cavS)
         : (isFire ? attDer.mt.artF : attDer.mt.artS);
+    const flatTechBonus = unit.type === 'inf'
+      ? (isFire ? (attCfg.infFire || 0) : (attCfg.infShock || 0))
+      : unit.type === 'cav'
+        ? (isFire ? (attCfg.cavFire || 0) : (attCfg.cavShock || 0))
+        : (isFire ? (attCfg.artFire || 0) : (attCfg.artShock || 0));
+    const techMult = Math.max(0, baseTechMult + flatTechBonus);
 
     if (techMult <= 0) return { cas: 0, mor: 0 };
 
@@ -1087,24 +1123,32 @@ export class BattleEngine {
     const casRoll = dice + leaderAdv + terrainPen + (unitOff - unitDef);
     const morRoll = dice + leaderAdv + terrainPen + (morOff - morDef);
 
-    const baseCas = Math.max(0, 15 + 5 * casRoll);
-    const baseMorCas = Math.max(0, 15 + 5 * morRoll);
+    const baseCas = Math.max(5, 15 + 5 * casRoll);
+    const baseMorCas = Math.max(5, 15 + 5 * morRoll);
 
     const ca = unit.type === 'inf' ? attCfg.infCA : unit.type === 'cav' ? attCfg.cavCA : attCfg.artCA;
     const caMult = Math.max(0.1, 1 + ca / 100);
     const attDisc = attCfg.disc / 100;
-    const defTactics = Math.max(0.1, defDer.mt.tac * (defCfg.disc / 100) * (defInsuff ? 0.75 : 1.0));
+    const defTacticsMod = Math.max(0.1, 1 + (defCfg.tacticsMod || 0) / 100);
+    const defTactics = Math.max(0.1, Math.trunc(defDer.mt.tac * defTacticsMod * (defCfg.disc / 100) * (defInsuff ? 0.75 : 1.0) * 1000) / 1000);
+    const discTacRatio = Math.trunc((attDisc / defTactics) * 1000) / 1000;
     const strMult = unit.str / 1000;
-    const backMult = isBackline ? 0.5 : 1.0;
-    const dayMult = 1 + 0.01 * this.day;
+    const backMult = isBackline ? 0.5 * Math.max(0.1, 1 + (attCfg.backrowArtDmg || 0) / 100) : 1.0;
+    const dayMult = 1 + 0.01 * Math.max(0, this.day - 1);
 
     const phaseOut = isFire ? attMult.fireOut : attMult.shockOut;
     const phaseIn = isFire ? defMult.fireIn : defMult.shockIn;
 
     const targetArtFrontMult = target.type === 'art' ? 2.0 : 1.0;
-    const common = strMult * techMult * caMult * (attDisc / defTactics) * phaseOut * phaseIn * backMult * dayMult * targetArtFrontMult;
+    const coreCommon = strMult * techMult * caMult * discTacRatio * backMult * dayMult * targetArtFrontMult;
+    const common = coreCommon * phaseOut * phaseIn;
 
-    const cas = baseCas * common;
+    let cas = 0;
+    if (baseCas > 0) {
+      const coreCas = Math.floor(baseCas * coreCommon);
+      const outCas = Math.floor(coreCas * phaseOut);
+      cas = Math.max(1, Math.floor(outCas * phaseIn));
+    }
     const mor = baseMorCas * common * (attDer.maxMorale / 540) * attMult.moraleOut * defMult.moraleIn;
     return { cas, mor };
   }
@@ -1272,17 +1316,17 @@ export class BattleEngine {
     clearRouted(this.att);
     clearRouted(this.def);
 
-    this.reinforceSide(this.att);
+    const attBackUsed = this.reinforceSide(this.att, 2);
     let arrivedAtt = this.topUpReserve(this.att, false);
     if (arrivedAtt > 0 && this.hasLineGaps(this.att)) {
-      this.reinforceSide(this.att);
+      this.reinforceSide(this.att, Math.max(0, 2 - attBackUsed));
       arrivedAtt += this.topUpReserve(this.att, false);
     }
 
-    this.reinforceSide(this.def);
+    const defBackUsed = this.reinforceSide(this.def, 2);
     let arrivedDef = this.topUpReserve(this.def, false);
     if (arrivedDef > 0 && this.hasLineGaps(this.def)) {
-      this.reinforceSide(this.def);
+      this.reinforceSide(this.def, Math.max(0, 2 - defBackUsed));
       arrivedDef += this.topUpReserve(this.def, false);
     }
 
@@ -2297,10 +2341,14 @@ function renderArmyConfig(sideKey) {
       </div>
     </div>
 
-    <div class="combat-grid-5" style="margin-bottom: 10px;">
+    <div class="combat-grid-6" style="margin-bottom: 10px;">
       <div>
         <label class="combat-field-label">${de ? 'Disziplin (%)' : 'Discipline (%)'}</label>
         <input class="combat-input" type="number" min="50" max="250" step="0.5" value="${a.disc}" data-action="field" data-side="${sideKey}" data-field="disc" />
+      </div>
+      <div>
+        <label class="combat-field-label">${de ? 'Taktik-Mod (%)' : 'Tactics Mod (%)'}</label>
+        <input class="combat-input" type="number" min="-50" max="200" step="0.5" value="${a.tacticsMod || 0}" data-action="field" data-side="${sideKey}" data-field="tacticsMod" />
       </div>
       <div>
         <label class="combat-field-label">${de ? 'Moral-Mod (%)' : 'Morale Mod (%)'}</label>
@@ -2320,7 +2368,7 @@ function renderArmyConfig(sideKey) {
       </div>
     </div>
 
-    <div class="combat-grid-5" style="margin-bottom: 10px;">
+    <div class="combat-grid-6" style="margin-bottom: 10px;">
       <div>
         <label class="combat-field-label">General Fire</label>
         <input class="combat-input" type="number" min="0" max="6" value="${a.genF}" data-action="field" data-side="${sideKey}" data-field="genF" />
@@ -2336,6 +2384,10 @@ function renderArmyConfig(sideKey) {
       <div>
         <label class="combat-field-label">Drill (0–100%)</label>
         <input class="combat-input" type="number" min="0" max="100" step="0.5" value="${a.drill}" data-action="field" data-side="${sideKey}" data-field="drill" />
+      </div>
+      <div>
+        <label class="combat-field-label" title="${de ? 'Artillerie-Schaden aus der Hinterreihe (backrow_artillery_damage)' : 'Artillery damage from backrow (backrow_artillery_damage)'}">${de ? 'Backrow Art %' : 'Backrow Art %'}</label>
+        <input class="combat-input" type="number" min="-50" max="200" step="1" value="${a.backrowArtDmg || 0}" data-action="field" data-side="${sideKey}" data-field="backrowArtDmg" />
       </div>
       <div>
         <label class="combat-field-label" style="color:${rmdCol};" title="${de ? 'Begrenzt von 0% bis -200%. -100% = immun, < -100% = Moralgewinn' : 'Clamped 0% to -200%. -100% = immune, < -100% = morale gain'}">${de ? 'Res.-Moral Rec. %' : 'Res. Morale Rec. %'}</label>
@@ -2372,6 +2424,32 @@ function renderArmyConfig(sideKey) {
         <div>
           <label class="combat-field-label" style="color:${mdRecCol};">Morale Rec. %</label>
           <input class="combat-input" type="number" min="-90" max="200" step="0.5" value="${a.moraleDamageReceived}" style="color:${mdRecCol};" data-action="field" data-side="${sideKey}" data-field="moraleDamageReceived" />
+        </div>
+      </div>
+      <div class="combat-grid-6" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06);">
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Infanterie-Feuer (infantry_fire)' : 'Flat infantry fire modifier (infantry_fire)'}">+Inf Fire</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.infFire || 0}" data-action="field" data-side="${sideKey}" data-field="infFire" />
+        </div>
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Infanterie-Nahkampf (infantry_shock)' : 'Flat infantry shock modifier (infantry_shock)'}">+Inf Shock</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.infShock || 0}" data-action="field" data-side="${sideKey}" data-field="infShock" />
+        </div>
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Kavallerie-Feuer (cavalry_fire)' : 'Flat cavalry fire modifier (cavalry_fire)'}">${de ? '+Kav Fire' : '+Cav Fire'}</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.cavFire || 0}" data-action="field" data-side="${sideKey}" data-field="cavFire" />
+        </div>
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Kavallerie-Nahkampf (cavalry_shock)' : 'Flat cavalry shock modifier (cavalry_shock)'}">${de ? '+Kav Shock' : '+Cav Shock'}</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.cavShock || 0}" data-action="field" data-side="${sideKey}" data-field="cavShock" />
+        </div>
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Artillerie-Feuer (artillery_fire)' : 'Flat artillery fire modifier (artillery_fire)'}">+Art Fire</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.artFire || 0}" data-action="field" data-side="${sideKey}" data-field="artFire" />
+        </div>
+        <div>
+          <label class="combat-field-label" title="${de ? 'Flacher Bonus auf Artillerie-Nahkampf (artillery_shock)' : 'Flat artillery shock modifier (artillery_shock)'}">+Art Shock</label>
+          <input class="combat-input" type="number" min="-5" max="10" step="0.05" value="${a.artShock || 0}" data-action="field" data-side="${sideKey}" data-field="artShock" />
         </div>
       </div>
     </div>
@@ -2435,6 +2513,9 @@ function setArmyField(sideKey, field, rawVal, isCheckbox = false) {
     if (field === 'tech') a.tech = clamp(Math.round(n), 3, 32);
     else if (field === 'inf' || field === 'cav' || field === 'art') a[field] = clamp(Math.round(n), 0, 2000);
     else if (field === 'disc') a.disc = clamp(n, 50, 250);
+    else if (field === 'tacticsMod') a.tacticsMod = clamp(n, -50, 200);
+    else if (field === 'backrowArtDmg') a.backrowArtDmg = clamp(n, -50, 200);
+    else if (field === 'infFire' || field === 'infShock' || field === 'cavFire' || field === 'cavShock' || field === 'artFire' || field === 'artShock') a[field] = clamp(n, -5, 10);
     else if (field === 'moraleMod') a.moraleMod = clamp(n, -90, 250);
     else if (field === 'infCA' || field === 'cavCA' || field === 'artCA') a[field] = clamp(n, -50, 200);
     else if (field === 'genF' || field === 'genS') a[field] = clamp(Math.round(n), 0, 6);
@@ -3099,19 +3180,29 @@ function openEditModal(idx, targetList = 'tourney') {
       <div><label class="combat-field-label">${de ? 'Kavallerie (0–2000)' : 'Cavalry (0–2000)'}</label><input class="combat-input" id="m-cav" type="number" min="0" max="2000" value="${a.cav}" /></div>
       <div><label class="combat-field-label">${de ? 'Artillerie (0–2000)' : 'Artillery (0–2000)'}</label><input class="combat-input" id="m-art" type="number" min="0" max="2000" value="${a.art}" /></div>
     </div>
-    <div class="combat-grid-5" style="margin-bottom: 10px;">
+    <div class="combat-grid-6" style="margin-bottom: 10px;">
       <div><label class="combat-field-label">${de ? 'Disziplin %' : 'Discipline %'}</label><input class="combat-input" id="m-disc" type="number" min="50" max="250" step="0.5" value="${a.disc}" /></div>
+      <div><label class="combat-field-label">${de ? 'Taktik-Mod %' : 'Tactics Mod %'}</label><input class="combat-input" id="m-tac" type="number" min="-50" max="200" step="0.5" value="${a.tacticsMod || 0}" /></div>
       <div><label class="combat-field-label">${de ? 'Moral-Mod %' : 'Morale Mod %'}</label><input class="combat-input" id="m-mor" type="number" min="-90" max="250" step="0.5" value="${a.moraleMod}" /></div>
       <div><label class="combat-field-label">Inf CA %</label><input class="combat-input" id="m-ica" type="number" min="-50" max="200" step="0.5" value="${a.infCA}" /></div>
       <div><label class="combat-field-label">${de ? 'Kav CA %' : 'Cav CA %'}</label><input class="combat-input" id="m-cca" type="number" min="-50" max="200" step="0.5" value="${a.cavCA}" /></div>
       <div><label class="combat-field-label">Art CA %</label><input class="combat-input" id="m-aca" type="number" min="-50" max="200" step="0.5" value="${a.artCA}" /></div>
     </div>
-    <div class="combat-grid-5" style="margin-bottom: 10px;">
+    <div class="combat-grid-6" style="margin-bottom: 10px;">
       <div><label class="combat-field-label">Gen Fire</label><input class="combat-input" id="m-gf" type="number" min="0" max="6" value="${a.genF}" /></div>
       <div><label class="combat-field-label">Gen Shock</label><input class="combat-input" id="m-gs" type="number" min="0" max="6" value="${a.genS}" /></div>
       <div><label class="combat-field-label">${de ? 'Max Kav %' : 'Max Cav %'}</label><input class="combat-input" id="m-mcr" type="number" min="0" max="100" value="${a.maxCavRatio}" /></div>
       <div><label class="combat-field-label">Drill %</label><input class="combat-input" id="m-drill" type="number" min="0" max="100" step="0.5" value="${a.drill || 0}" /></div>
+      <div><label class="combat-field-label">Backrow Art %</label><input class="combat-input" id="m-bra" type="number" min="-50" max="200" step="1" value="${a.backrowArtDmg || 0}" /></div>
       <div><label class="combat-field-label">${de ? 'Res.-Moral Rec. %' : 'Res. Morale Rec. %'}</label><input class="combat-input" id="m-rmd" type="number" min="-200" max="0" step="5" value="${clamp(a.reserveMoraleDmgReceived ?? 0, -200, 0)}" /></div>
+    </div>
+    <div class="combat-grid-6" style="margin-bottom: 10px;">
+      <div><label class="combat-field-label">+Inf Fire</label><input class="combat-input" id="m-if" type="number" min="-5" max="10" step="0.05" value="${a.infFire || 0}" /></div>
+      <div><label class="combat-field-label">+Inf Shock</label><input class="combat-input" id="m-is" type="number" min="-5" max="10" step="0.05" value="${a.infShock || 0}" /></div>
+      <div><label class="combat-field-label">${de ? '+Kav Fire' : '+Cav Fire'}</label><input class="combat-input" id="m-cf" type="number" min="-5" max="10" step="0.05" value="${a.cavFire || 0}" /></div>
+      <div><label class="combat-field-label">${de ? '+Kav Shock' : '+Cav Shock'}</label><input class="combat-input" id="m-cs" type="number" min="-5" max="10" step="0.05" value="${a.cavShock || 0}" /></div>
+      <div><label class="combat-field-label">+Art Fire</label><input class="combat-input" id="m-af" type="number" min="-5" max="10" step="0.05" value="${a.artFire || 0}" /></div>
+      <div><label class="combat-field-label">+Art Shock</label><input class="combat-input" id="m-as" type="number" min="-5" max="10" step="0.05" value="${a.artShock || 0}" /></div>
     </div>
     <div class="combat-grid-3" style="margin-bottom: 10px;">
       <div><label class="combat-field-label">Fire Dmg %</label><input class="combat-input" id="m-fd" type="number" min="-90" max="200" step="0.5" value="${a.fireDamage || 0}" /></div>
@@ -3205,6 +3296,7 @@ function saveEditModal() {
   a.cav = clamp(Math.round(Number(document.getElementById('m-cav').value)), 0, 2000);
   a.art = clamp(Math.round(Number(document.getElementById('m-art').value)), 0, 2000);
   a.disc = clamp(Number(document.getElementById('m-disc').value), 50, 250);
+  a.tacticsMod = clamp(Number(document.getElementById('m-tac').value), -50, 200);
   a.moraleMod = clamp(Number(document.getElementById('m-mor').value), -90, 250);
   a.infCA = clamp(Number(document.getElementById('m-ica').value), -50, 200);
   a.cavCA = clamp(Number(document.getElementById('m-cca').value), -50, 200);
@@ -3213,7 +3305,14 @@ function saveEditModal() {
   a.genS = clamp(Math.round(Number(document.getElementById('m-gs').value)), 0, 6);
   a.maxCavRatio = clamp(Number(document.getElementById('m-mcr').value), 0, 100);
   a.drill = clamp(Number(document.getElementById('m-drill').value), 0, 100);
+  a.backrowArtDmg = clamp(Number(document.getElementById('m-bra').value), -50, 200);
   a.reserveMoraleDmgReceived = clamp(Number(document.getElementById('m-rmd').value), -200, 0);
+  a.infFire = clamp(Number(document.getElementById('m-if').value), -5, 10);
+  a.infShock = clamp(Number(document.getElementById('m-is').value), -5, 10);
+  a.cavFire = clamp(Number(document.getElementById('m-cf').value), -5, 10);
+  a.cavShock = clamp(Number(document.getElementById('m-cs').value), -5, 10);
+  a.artFire = clamp(Number(document.getElementById('m-af').value), -5, 10);
+  a.artShock = clamp(Number(document.getElementById('m-as').value), -5, 10);
   a.fireDamage = clamp(Number(document.getElementById('m-fd').value), -90, 200);
   a.fireDamageReceived = clamp(Number(document.getElementById('m-fdr').value), -90, 200);
   a.shockDamage = clamp(Number(document.getElementById('m-sd').value), -90, 200);
