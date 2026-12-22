@@ -296,8 +296,9 @@
     <div id="tool-view-combat" class="tool-view" data-ruleset="pinguin" hidden>
       <nav class="tab-bar" aria-label="Combat simulator views">
         <div class="tab-list" role="tablist">
-          <button type="button" class="tab-btn combat-subtab-btn active" role="tab" data-combat-tab="battle" aria-selected="true" data-i18n="combatTabBattle">1v1 Battle</button>
-          <button type="button" class="tab-btn combat-subtab-btn" role="tab" data-combat-tab="tourney" aria-selected="false" data-i18n="combatTabTourney">Army Tournament</button>
+          <button type="button" class="tab-btn combat-subtab-btn active" role="tab" data-combat-tab="battle" aria-selected="true" data-i18n="combatTabBattle">Battle</button>
+          <button type="button" class="tab-btn combat-subtab-btn" role="tab" data-combat-tab="tourney" aria-selected="false" data-i18n="combatTabTourney">Tournament</button>
+          <button type="button" class="tab-btn combat-subtab-btn" role="tab" data-combat-tab="finder" aria-selected="false" data-i18n="combatTabFinder">Unit Finder</button>
         </div>
 
         <div class="c-flex-row">
@@ -631,9 +632,13 @@
           <div class="combat-grid-2">
             <div class="panel-card">
               <div class="c-flex-between" style="margin-bottom: 8px;">
-                <h3 class="section-title" style="font-size: 14px;" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column Win Rate)</h3>
+                <h3 class="section-title" style="font-size: 14px;" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column)</h3>
                 <div class="c-flex-row" style="gap: 8px;">
                   <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+                  <select class="combat-input" id="t-hm-metric" style="width: auto; padding: 3px 8px; font-size: 12px;">
+                    <option value="kd" selected data-i18n="combatHmMetricKd">K/D</option>
+                    <option value="winRate" data-i18n="combatHmMetricWinRate">Win Rate (%)</option>
+                  </select>
                   <button type="button" class="btn btn-xs heatmap-expand-btn" id="btnExpandHeatmap" data-i18n-title="combatExpandHeatmap" aria-label="Enlarge Matchup Heatmap" title="Enlarge Matchup Heatmap">
                     <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/>
@@ -655,6 +660,131 @@
               </div>
               <div id="t-chart" style="width: 100%; min-height: 250px;"></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="combat-view-finder" class="combat-section-stack" hidden>
+        <div class="panel-card">
+          <div class="c-flex-between" style="margin-bottom: 12px;">
+            <div>
+              <h2 class="section-title" data-i18n="combatFinderTitle">Unit Finder</h2>
+              <p class="section-sub" data-i18n="combatFinderDesc">Select a country and test all unit types available at its current MIL Tech against all opponent presets.</p>
+            </div>
+            <div class="c-flex-row">
+              <button type="button" class="btn btn-sm" id="btnLoadImportedToFinder" data-i18n="combatLoadImportedTourneyBtn">Load Player Presets</button>
+              <button type="button" class="btn btn-sm" id="btnSyncTourneyToFinder" data-i18n="combatFinderSyncTourneyBtn">Use Tournament Pool</button>
+              <button type="button" class="btn btn-primary" id="btnRunFinder" data-i18n="combatStartFinderBtn">Run Unit Finder</button>
+            </div>
+          </div>
+
+          <div class="combat-grid-5" style="align-items: end; margin-bottom: 12px;">
+            <div>
+              <label class="combat-field-label" for="uf-target-select" data-i18n="combatFinderTargetLabel">Target Country</label>
+              <select class="combat-input" id="uf-target-select"></select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="uf-runs" data-i18n="combatTRunsLabel">Runs per Matchup</label>
+              <select class="combat-input" id="uf-runs">
+                <option value="20" data-i18n="combatTRuns20">20 runs (Fast)</option>
+                <option value="50" selected data-i18n="combatTRuns50">50 runs (Default)</option>
+                <option value="100" data-i18n="combatTRuns100">100 runs (Accurate)</option>
+                <option value="200" data-i18n="combatTRuns200">200 runs (Very accurate)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="uf-terrain" data-i18n="combatTTerrainLabel">Terrain (all matchups)</label>
+              <select class="combat-input" id="uf-terrain">
+                <option value="0" data-i18n="combatTerrain0">Plains / Farmland (0)</option>
+                <option value="-1" data-i18n="combatTerrain1">Woods / Hills / Marsh (-1)</option>
+                <option value="-2" data-i18n="combatTerrain2">Mountains (-2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="combat-field-label" for="uf-crossing" data-i18n="combatTCrossingLabel">Crossing</label>
+              <select class="combat-input" id="uf-crossing">
+                <option value="0" data-i18n="combatCrossing0">No Crossing (0)</option>
+                <option value="-1" data-i18n="combatCrossing1">River Crossing (-1)</option>
+                <option value="-2" data-i18n="combatCrossing2">Strait / Amphibious (-2)</option>
+              </select>
+            </div>
+            <div>
+              <div class="combat-subpanel uf-options-box">
+                <label class="c-flex-row text-xs" style="cursor: pointer; gap: 6px;">
+                  <input id="uf-home-away" type="checkbox" checked />
+                  <span data-i18n="combatTHomeAway">Home &amp; Away (A/B swap)</span>
+                </label>
+                <label class="c-flex-row text-xs" style="cursor: pointer; gap: 6px;" data-i18n-title="combatFinderOutdatedHint" title="Also test non-dominated older units from earlier MIL Techs.">
+                  <input id="uf-include-outdated" type="checkbox" />
+                  <span data-i18n="combatFinderOutdated">Include outdated units</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="uf-target-summary" class="combat-subpanel" style="margin-bottom: 12px;"></div>
+
+          <div class="c-flex-between" style="margin-bottom: 8px;">
+            <div class="c-flex-row" style="gap: 8px;">
+              <strong class="text-xs text-muted"><span data-i18n="combatFinderOpponentsLabel">Preset Pool &amp; Opponents</span> (<span id="uf-opponent-count">0</span>)</strong>
+              <span class="text-xs text-muted" data-i18n="combatFinderOpponentsHint">Only Target vs. each Opponent is simulated; opponents keep their preset unit types.</span>
+            </div>
+            <div class="c-flex-row" style="flex-wrap: nowrap;">
+              <select class="combat-input" id="uf-add-preset" style="width: auto; max-width: 260px;"></select>
+              <button type="button" class="btn btn-sm" id="btnAddFinderArmy" data-i18n="combatTAddBtn">+ Add</button>
+            </div>
+          </div>
+          <div id="uf-army-grid" class="combat-grid-3"></div>
+          <div id="uf-progress" class="tourney-progress" hidden>
+            <div class="tourney-progress-head">
+              <span id="uf-progress-label" class="tourney-progress-label"></span>
+              <span id="uf-progress-stats" class="tourney-progress-stats mono">0%</span>
+            </div>
+            <div class="tourney-progress-track">
+              <div id="uf-progress-fill" class="tourney-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="uf-results" class="combat-section-stack" hidden>
+          <div class="panel-card">
+            <div id="uf-best-summary"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="c-flex-between" style="margin-bottom: 10px;">
+              <h3 class="section-title" data-i18n="combatFinderLbTitle">Unit Type Ranking</h3>
+              <div class="c-flex-row">
+                <span class="text-xs text-muted" data-i18n="combatSortByLabel">Sort by:</span>
+                <select class="combat-input" id="uf-sort" style="width: auto;">
+                  <option value="winRate" data-i18n="combatSortWinRate">Win Rate (%)</option>
+                  <option value="kd" data-i18n="combatSortKd">Avg. K/D Ratio</option>
+                  <option value="avgLosses" data-i18n="combatSortAvgLosses">Lowest Avg. Losses</option>
+                  <option value="avgKills" data-i18n="combatSortAvgKills">Highest Avg. Kills</option>
+                  <option value="avgResRouted" data-i18n="combatSortResRouted">Lowest Reserve Routs</option>
+                </select>
+              </div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="combat-table">
+                <thead id="uf-lb-head"></thead>
+                <tbody id="uf-lb-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="c-flex-between" style="margin-bottom: 8px;">
+              <h3 class="section-title" style="font-size: 14px;" data-i18n="combatFinderMatrixTitle">Unit Combination vs. Opponent Heatmap</h3>
+              <div class="c-flex-row" style="gap: 8px;">
+                <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+                <select class="combat-input" id="uf-hm-metric" style="width: auto; padding: 3px 8px; font-size: 12px;">
+                  <option value="kd" selected data-i18n="combatHmMetricKd">K/D</option>
+                  <option value="winRate" data-i18n="combatHmMetricWinRate">Win Rate (%)</option>
+                </select>
+              </div>
+            </div>
+            <div id="uf-heatmap" style="overflow-x: auto;"></div>
           </div>
         </div>
       </section>
@@ -744,9 +874,13 @@
   <div id="combatHeatmapModal" class="combat-modal-backdrop combat-modal-backdrop-fullscreen" hidden>
     <div class="combat-modal-card combat-modal-wide" role="dialog" aria-modal="true" aria-labelledby="combatHeatmapModalTitle">
       <div class="c-flex-between" style="margin-bottom: 8px; flex-shrink: 0;">
-        <h3 class="section-title" id="combatHeatmapModalTitle" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column Win Rate)</h3>
+        <h3 class="section-title" id="combatHeatmapModalTitle" data-i18n="combatHeatmapTitle">Matchup Heatmap (Row vs. Column)</h3>
         <div class="c-flex-row" style="gap: 10px;">
           <span class="text-xs text-muted" data-i18n="combatHeatmapHint">Click loads matchup into 1v1</span>
+          <select class="combat-input" id="t-hm-metric-modal" style="width: auto; padding: 3px 8px; font-size: 12px;">
+            <option value="kd" selected data-i18n="combatHmMetricKd">K/D</option>
+            <option value="winRate" data-i18n="combatHmMetricWinRate">Win Rate (%)</option>
+          </select>
           <button type="button" class="btn btn-sm" id="btnCloseHeatmapModal" data-i18n="combatCloseBtn">Close</button>
         </div>
       </div>

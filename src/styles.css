@@ -2259,6 +2259,28 @@ body {
   transition: width 0.08s linear;
 }
 
+.unit-cell.is-left {
+  align-items: flex-start;
+}
+
+.uf-options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 10px;
+}
+
+.uf-card-target {
+  border-color: rgba(212, 168, 75, 0.72);
+  background: rgba(212, 168, 75, 0.08);
+}
+
+.uf-best-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
 @media (max-width: 1120px) {
   .combat-grid-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

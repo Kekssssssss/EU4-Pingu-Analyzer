@@ -632,7 +632,7 @@ function getActiveOverviewColKeys() {
 function getFilteredSortedCountries() {
   const q = state.search.trim().toLowerCase();
   const list = state.countries.filter((c) => {
-    if (state.hideTiny && c.numCities <= 0 && !c.human) return false;
+    if (state.hideTiny && c.numCities <= 0 && !c.isDemo) return false;
     if (state.filterMode === 'players' && !c.human) return false;
     if (state.filterMode === 'gp' && !c.isGreatPower) return false;
     if (q) {

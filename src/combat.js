@@ -13,8 +13,9 @@ export const COMBAT_I18N = {
   en: {
     toolOverview: 'EU4 Nation Overview',
     toolCombat: 'EU4 Combat Simulator',
-    combatTabBattle: '1v1 Battle',
-    combatTabTourney: 'Army Tournament',
+    combatTabBattle: 'Battle',
+    combatTabTourney: 'Tournament',
+    combatTabFinder: 'Unit Finder',
     combatRuleVanilla: 'Vanilla EU4',
     combatRulePinguin: 'Paradoxe Pinguine Mod',
     combatRulesDiffBtn: 'Rules Diff',
@@ -108,8 +109,10 @@ export const COMBAT_I18N = {
     combatThResRouted: 'Avg. Res. Rout',
     combatThUpkeep: 'Upkeep/mo',
     combatThCostEff: 'Cost Eff.',
-    combatHeatmapTitle: 'Matchup Heatmap (Row vs. Column Win Rate)',
+    combatHeatmapTitle: 'Matchup Heatmap (Row vs. Column)',
     combatHeatmapHint: 'Click loads matchup into 1v1',
+    combatHmMetricKd: 'K/D',
+    combatHmMetricWinRate: 'Win Rate (%)',
     combatExpandHeatmap: 'Enlarge Matchup Heatmap',
     combatCompChartTitle: 'Comparison Chart',
     combatMetricWinRate: 'Win Rate',
@@ -142,13 +145,26 @@ export const COMBAT_I18N = {
     combatRulesNoteBody: 'From 00_static_modifiers.txt, 100% regiment drill grants exactly +10% Fire/Shock Damage and -25% Fire/Shock Damage Received. Reserve regiments lose 2% × Enemy Max Morale × (1 + Res. Morale Dmg Rec. % / 100) daily in both Vanilla and Mod (clamped 0% to -200%; at -100% zero loss, below -100% daily morale gain capped at 3× max morale). With Reinforcement enabled, the active reserve is capped at X× combat width; waiting supply troops take 0% morale damage until entering reserve.',
     combatEditModalTitle: 'Edit Tournament Army',
     combatCancelBtn: 'Cancel',
-    combatSaveBtn: 'Save'
+    combatSaveBtn: 'Save',
+    combatFinderTitle: 'Unit Finder',
+    combatFinderDesc: 'Select a country and test all unit types available at its current MIL Tech against all opponent presets.',
+    combatFinderSyncTourneyBtn: 'Use Tournament Pool',
+    combatStartFinderBtn: 'Run Unit Finder',
+    combatFinderTargetLabel: 'Target Country',
+    combatFinderOutdated: 'Include outdated units',
+    combatFinderOutdatedHint: 'Also test non-dominated older units from earlier MIL Techs.',
+    combatFinderOpponentsLabel: 'Preset Pool & Opponents',
+    combatFinderOpponentsHint: 'Only Target vs. each Opponent is simulated; opponents keep their preset unit types.',
+    combatFinderLbTitle: 'Unit Type Ranking',
+    combatSortAvgKills: 'Highest Avg. Kills',
+    combatFinderMatrixTitle: 'Unit Combination vs. Opponent Heatmap'
   },
   de: {
     toolOverview: 'EU4 Nation Overview',
     toolCombat: 'EU4 Kampfsimulator',
-    combatTabBattle: '1v1 Schlacht',
-    combatTabTourney: 'Armee-Turnier',
+    combatTabBattle: 'Schlacht',
+    combatTabTourney: 'Turnier',
+    combatTabFinder: 'Unit Finder',
     combatRuleVanilla: 'Vanilla EU4',
     combatRulePinguin: 'Paradoxe Pinguine Mod',
     combatRulesDiffBtn: 'Regel-Diff',
@@ -242,8 +258,10 @@ export const COMBAT_I18N = {
     combatThResRouted: 'Ø Res.-Flucht',
     combatThUpkeep: 'Unterhalt/Mt',
     combatThCostEff: 'Kosteneffizienz',
-    combatHeatmapTitle: 'Matchup-Heatmap (Siegrate Zeile vs. Spalte)',
+    combatHeatmapTitle: 'Matchup-Heatmap (Zeile vs. Spalte)',
     combatHeatmapHint: 'Klick lädt Paarung in 1v1',
+    combatHmMetricKd: 'K/D',
+    combatHmMetricWinRate: 'Siegrate (%)',
     combatExpandHeatmap: 'Matchup-Heatmap vergrößern',
     combatCompChartTitle: 'Vergleichsdiagramm',
     combatMetricWinRate: 'Siegrate',
@@ -276,7 +294,19 @@ export const COMBAT_I18N = {
     combatRulesNoteBody: 'Aus 00_static_modifiers.txt wirkt 100% Regiment-Drill exakt mit +10% Fire/Shock Damage und -25% Fire/Shock Damage Received. Reserve-Regimenter verlieren sowohl in Vanilla als auch in der Mod täglich 2% × Gegner-Max-Moral × (1 + Res.-Moral Dmg Rec. % / 100) (begrenzt von 0% bis -200%; bei -100% kein Verlust, unter -100% täglicher Moralgewinn gedeckelt auf 3× Max-Moral). Mit aktivem Reinforcement wird die Reserve auf das X-fache der Gefechtslinie begrenzt; wartende Truppen erleiden erst nach Eintritt in die Reserve Moralschaden.',
     combatEditModalTitle: 'Turnier-Armee bearbeiten',
     combatCancelBtn: 'Abbrechen',
-    combatSaveBtn: 'Speichern'
+    combatSaveBtn: 'Speichern',
+    combatFinderTitle: 'Unit Finder',
+    combatFinderDesc: 'Wähle ein Land und teste alle auf dem aktuellen MIL-Tech verfügbaren Einheitentypen gegen alle Gegner-Presets.',
+    combatFinderSyncTourneyBtn: 'Turnier-Pool übernehmen',
+    combatStartFinderBtn: 'Unit Finder starten',
+    combatFinderTargetLabel: 'Zielland',
+    combatFinderOutdated: 'Veraltete Einheiten',
+    combatFinderOutdatedHint: 'Testet zusätzlich nicht-dominierte ältere Einheiten aus früheren MIL-Techs.',
+    combatFinderOpponentsLabel: 'Preset-Pool & Gegner',
+    combatFinderOpponentsHint: 'Nur Zielland gegen jeden Gegner wird simuliert; Gegner behalten ihre Preset-Einheiten.',
+    combatFinderLbTitle: 'Einheiten-Rangliste',
+    combatSortAvgKills: 'Höchste Ø Kills',
+    combatFinderMatrixTitle: 'Einheiten-Kombination vs. Gegner Heatmap'
   }
 };
 
@@ -450,10 +480,29 @@ function mapTechGroup(rawGroup) {
   if (g === 'indian') return 'Indian';
   if (g === 'chinese') return 'Chinese';
   if (g === 'nomad_group' || g === 'nomadic') return 'Nomadic';
-  if (g === 'sub_saharan') return 'Sub-Saharan';
+  if (g === 'sub_saharan' || g === 'east_african' || g === 'central_african') return 'Sub-Saharan';
   if (g === 'high_american') return 'High American';
-  if (g === 'andean' || g === 'mesoamerican' || g === 'north_american' || g === 'south_american' || g === 'new_world') return 'New World';
+  if (g === 'andean' || g === 'mesoamerican' || g === 'north_american' || g === 'south_american' || g === 'aboriginal_tech' || g === 'polynesian_tech' || g === 'new_world') return 'New World';
   return 'Western';
+}
+
+function resolveRawUnitType(raw) {
+  const g = String(raw || '').toLowerCase();
+  if (g === 'western') return 'western';
+  if (g === 'eastern') return 'eastern';
+  if (g === 'ottoman' || g === 'anatolian') return 'ottoman';
+  if (g === 'muslim') return 'muslim';
+  if (g === 'indian') return 'indian';
+  if (g === 'chinese') return 'chinese';
+  if (g === 'nomad_group' || g === 'nomadic') return 'nomad_group';
+  if (g === 'sub_saharan' || g === 'east_african' || g === 'central_african') return 'sub_saharan';
+  if (g === 'high_american') return 'high_american';
+  if (g === 'mesoamerican') return 'mesoamerican';
+  if (g === 'south_american' || g === 'andean') return 'south_american';
+  if (g === 'aboriginal_tech') return 'aboriginal_tech';
+  if (g === 'polynesian_tech') return 'polynesian_tech';
+  if (g === 'north_american' || g === 'new_world') return 'north_american';
+  return 'western';
 }
 
 export function getAutoPips(tech, group, rulesetKey = 'vanilla') {
@@ -506,11 +555,30 @@ let unitDatabase = {};
 
 export function setUnitDatabase(db) {
   unitDatabase = (db && typeof db === 'object') ? db : {};
+  if (combatState.initialized) {
+    renderFinderView();
+  }
 }
 
 function getUnitInfo(id) {
   if (!id || !unitDatabase) return null;
   return unitDatabase[id] || null;
+}
+
+function getUnitPipsForRuleset(id, rulesetKey = 'vanilla') {
+  const info = getUnitInfo(id);
+  if (!info) return null;
+  if (Boolean(RULESETS[rulesetKey]?.haMod) && info.pinguin) {
+    return { ...info.pinguin };
+  }
+  return {
+    fOff: Number(info.fOff || 0),
+    fDef: Number(info.fDef || 0),
+    sOff: Number(info.sOff || 0),
+    sDef: Number(info.sDef || 0),
+    mOff: Number(info.mOff || 0),
+    mDef: Number(info.mDef || 0)
+  };
 }
 
 export function refreshArmyPips(a, rulesetKey = 'vanilla') {
@@ -527,14 +595,9 @@ export function refreshArmyPips(a, rulesetKey = 'vanilla') {
         const info = getUnitInfo(id);
         if (info) {
           savedNames.push(info[lang] || info.en || formatSavedUnitName(id));
-          // Keep mod's High American nerf overrides in Pinguin ruleset
-          const isHaMod = Boolean(RULESETS[rulesetKey]?.haMod) && k === 'inf' && String(id).startsWith('ha_');
-          if (!isHaMod) {
-            pips[k] = {
-              fOff: info.fOff, fDef: info.fDef,
-              sOff: info.sOff, sDef: info.sDef,
-              mOff: info.mOff, mDef: info.mDef
-            };
+          const resolvedPips = getUnitPipsForRuleset(id, rulesetKey);
+          if (resolvedPips) {
+            pips[k] = resolvedPips;
           }
         } else {
           savedNames.push(formatSavedUnitName(id));
@@ -578,6 +641,7 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   a.genS = clamp(Math.round(a.genS ?? 0), 0, 6);
   a.maxCavRatio = clamp(a.maxCavRatio ?? 50, 0, 100);
   a.drill = clamp(a.drill ?? 0, 0, 100);
+  a.unitType = resolveRawUnitType(a.unitType || a.group);
   refreshArmyPips(a, rulesetKey);
   return a;
 }
@@ -612,6 +676,7 @@ export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOver
     name: `${c.name} (${c.tag})`,
     tech: clamp(Math.round(c.tech?.mil || 16), 3, 32),
     group: mapTechGroup(c.unitType || c.technologyGroup),
+    unitType: resolveRawUnitType(c.unitType || c.technologyGroup),
     inf,
     cav,
     art,
@@ -1471,6 +1536,7 @@ export function simulateBatch(attCfg, defCfg, runs, optsBase = {}) {
    ========================================================================= */
 
 const MAX_TOURNEY_ARMIES = 32;
+const MAX_FINDER_ARMIES = 64;
 
 const combatState = {
   lang: 'en',
@@ -1483,8 +1549,14 @@ const combatState = {
   playTimer: null,
   tourneyArmies: [],
   tourneyData: null,
+  tourneyHmMetric: 'kd',
+  finderArmies: [],
+  finderTargetIdx: 0,
+  finderData: null,
+  finderHmMetric: 'kd',
   chartMetric: 'winRate',
   editingIdx: -1,
+  editingTarget: 'tourney',
   editingAutoPips: true,
   countries: [],
   currentSaveKey: null,
@@ -1792,9 +1864,16 @@ function importPlayerPresetsFromSave(silent = false) {
   combatState.importedTags = presets.map((p) => p.tag);
   combatState.hasImportedPlayerPresets = true;
 
+  if (combatState.finderArmies.length <= 2 && combatState.finderArmies.every((a) => !a.tag)) {
+    combatState.finderArmies = presets.slice(0, MAX_FINDER_ARMIES).map((p) => cloneArmy(p, combatState.ruleset));
+    combatState.finderTargetIdx = 0;
+  }
+
   syncTourneyPresetSelect();
+  syncFinderPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
+  renderFinderView();
   renderRulesetStatus();
   updateImportButtonLabel();
   renderImportDropdownMenu();
@@ -1841,9 +1920,16 @@ function importAllNationsPresetsFromSave(silent = false) {
   combatState.importedTags = presets.map((p) => p.tag);
   combatState.hasImportedPlayerPresets = true;
 
+  if (combatState.finderArmies.length <= 2 && combatState.finderArmies.every((a) => !a.tag)) {
+    combatState.finderArmies = presets.slice(0, MAX_FINDER_ARMIES).map((p) => cloneArmy(p, combatState.ruleset));
+    combatState.finderTargetIdx = 0;
+  }
+
   syncTourneyPresetSelect();
+  syncFinderPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
+  renderFinderView();
   renderRulesetStatus();
   updateImportButtonLabel();
   renderImportDropdownMenu();
@@ -2001,12 +2087,14 @@ function setRuleset(key) {
   refreshArmyPips(combatState.attacker, key);
   refreshArmyPips(combatState.defender, key);
   combatState.tourneyArmies.forEach((a) => refreshArmyPips(a, key));
+  combatState.finderArmies.forEach((a) => refreshArmyPips(a, key));
   combatState.importedPresets.forEach((p) => refreshArmyPips(p, key));
 
   renderRulesetStatus();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
   renderTourneyArmies();
+  renderFinderView();
   resetBattle();
   showCombatToast(isDe() ? `Regelwerk umgestellt auf ${r.name}.` : `Ruleset switched to ${r.name}.`);
 }
@@ -2015,14 +2103,17 @@ function switchCombatTab(tab) {
   combatState.tab = tab;
   const battleView = document.getElementById('combat-view-battle');
   const tourneyView = document.getElementById('combat-view-tourney');
+  const finderView = document.getElementById('combat-view-finder');
   if (battleView) battleView.hidden = tab !== 'battle';
   if (tourneyView) tourneyView.hidden = tab !== 'tourney';
+  if (finderView) finderView.hidden = tab !== 'finder';
   document.querySelectorAll('#tool-view-combat .combat-subtab-btn').forEach((btn) => {
     const active = btn.getAttribute('data-combat-tab') === tab;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
   });
-  if (tab === 'tourney') stopCombatPlay();
+  if (tab !== 'battle') stopCombatPlay();
+  if (tab === 'finder') renderFinderView();
 }
 
 function toggleDiceMode() {
@@ -2031,6 +2122,27 @@ function toggleDiceMode() {
   if (!modeEl || !wrapEl) return;
   wrapEl.hidden = modeEl.value !== 'fixed';
   resetBattle();
+}
+
+function buildUnitTypeOptions(unitType, selectedId = '', de = false) {
+  const autoLbl = de ? 'Auto (Tech-Gruppe)' : 'Auto (Tech Group)';
+  const lang = de ? 'de' : 'en';
+  const entries = Object.entries(unitDatabase || {})
+    .filter(([, u]) => u && u.type === unitType)
+    .map(([id, u]) => ({
+      id,
+      tech: typeof u.tech === 'number' ? u.tech : null,
+      name: u[lang] || u.en || formatSavedUnitName(id)
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
+  let html = `<option value="" ${!selectedId ? 'selected' : ''}>${escHtml(autoLbl)}</option>`;
+  for (const item of entries) {
+    const techPrefix = item.tech !== null
+      ? `(${String(item.tech).padStart(2, '\u00A0')})\u00A0`
+      : '(--)\u00A0';
+    html += `<option value="${escHtml(item.id)}" ${item.id === selectedId ? 'selected' : ''}>${escHtml(techPrefix + item.name)}</option>`;
+  }
+  return html;
 }
 
 function renderPipEditorHtml(sideKey, a) {
@@ -2048,6 +2160,20 @@ function renderPipEditorHtml(sideKey, a) {
           ${de ? 'Auto-Pips nach Tech, Tech-Gruppe & Regelwerk' : 'Auto-pips by Tech, Tech Group & Ruleset'}
         </label>
         <span class="text-xs text-muted mono">${escHtml(a.unitName || '')}</span>
+      </div>
+      <div class="combat-grid-3" style="margin-bottom: 8px; gap: 6px;">
+        <div>
+          <label class="combat-field-label">${de ? 'Infanterie-Einheit' : 'Infantry Unit'}</label>
+          <select class="combat-input mono" data-action="unit-select" data-side="${sideKey}" data-field="infantry">${buildUnitTypeOptions('infantry', a.selectedUnits?.infantry || '', de)}</select>
+        </div>
+        <div>
+          <label class="combat-field-label">${de ? 'Kavallerie-Einheit' : 'Cavalry Unit'}</label>
+          <select class="combat-input mono" data-action="unit-select" data-side="${sideKey}" data-field="cavalry">${buildUnitTypeOptions('cavalry', a.selectedUnits?.cavalry || '', de)}</select>
+        </div>
+        <div>
+          <label class="combat-field-label">${de ? 'Artillerie-Einheit' : 'Artillery Unit'}</label>
+          <select class="combat-input mono" data-action="unit-select" data-side="${sideKey}" data-field="artillery">${buildUnitTypeOptions('artillery', a.selectedUnits?.artillery || '', de)}</select>
+        </div>
       </div>
       <div class="combat-grid-6 text-xs text-muted" style="margin-bottom: 4px; font-weight: 700;">
         <span>${de ? 'Typ' : 'Type'}</span><span>F-Off</span><span>F-Def</span><span>S-Off</span><span>S-Def</span><span>M-Off/Def</span>
@@ -2299,6 +2425,7 @@ function setArmyField(sideKey, field, rawVal, isCheckbox = false) {
     a.name = String(rawVal || '').trim() || (sideKey === 'attacker' ? 'Attacker' : 'Defender');
   } else if (field === 'group') {
     a.group = String(rawVal);
+    a.unitType = resolveRawUnitType(a.group);
     refreshArmyPips(a, combatState.ruleset);
   } else if (field === 'autoPips' || field === 'reinforceEnabled') {
     a[field] = Boolean(isCheckbox ? rawVal : false);
@@ -2937,10 +3064,12 @@ function import1v1ToTourney() {
   showCombatToast(isDe() ? 'Beide 1v1-Armeen ins Turnier übernommen.' : 'Both 1v1 armies imported into tournament.');
 }
 
-function openEditModal(idx) {
-  const a = combatState.tourneyArmies[idx];
+function openEditModal(idx, targetList = 'tourney') {
+  const list = targetList === 'finder' ? combatState.finderArmies : combatState.tourneyArmies;
+  const a = list[idx];
   if (!a) return;
   combatState.editingIdx = idx;
+  combatState.editingTarget = targetList === 'finder' ? 'finder' : 'tourney';
   combatState.editingAutoPips = Boolean(a.autoPips);
   const de = isDe();
 
@@ -3013,6 +3142,20 @@ function openEditModal(idx) {
           ${de ? 'Auto-Pips nach Tech, Tech-Gruppe & Regelwerk' : 'Auto-pips by Tech, Tech Group & Ruleset'}
         </label>
       </div>
+      <div class="combat-grid-3" style="margin-bottom: 8px; gap: 6px;">
+        <div>
+          <label class="combat-field-label">${de ? 'Infanterie-Einheit' : 'Infantry Unit'}</label>
+          <select class="combat-input mono" id="m-unit-inf">${buildUnitTypeOptions('infantry', a.selectedUnits?.infantry || '', de)}</select>
+        </div>
+        <div>
+          <label class="combat-field-label">${de ? 'Kavallerie-Einheit' : 'Cavalry Unit'}</label>
+          <select class="combat-input mono" id="m-unit-cav">${buildUnitTypeOptions('cavalry', a.selectedUnits?.cavalry || '', de)}</select>
+        </div>
+        <div>
+          <label class="combat-field-label">${de ? 'Artillerie-Einheit' : 'Artillery Unit'}</label>
+          <select class="combat-input mono" id="m-unit-art">${buildUnitTypeOptions('artillery', a.selectedUnits?.artillery || '', de)}</select>
+        </div>
+      </div>
       <div id="m-pips-grid" ${a.autoPips ? 'hidden' : ''}>
         <div class="combat-grid-6 text-xs text-muted" style="margin-bottom: 4px; font-weight: 700;">
           <span>${de ? 'Typ' : 'Type'}</span><span>F-Off</span><span>F-Def</span><span>S-Off</span><span>S-Def</span><span>M-Off/Def</span>
@@ -3050,11 +3193,14 @@ function closeEditModal() {
 }
 
 function saveEditModal() {
-  const a = combatState.tourneyArmies[combatState.editingIdx];
+  const isFinder = combatState.editingTarget === 'finder';
+  const list = isFinder ? combatState.finderArmies : combatState.tourneyArmies;
+  const a = list[combatState.editingIdx];
   if (!a) return;
   a.name = document.getElementById('m-name').value.trim() || (isDe() ? 'Armee' : 'Army');
   a.tech = clamp(Math.round(Number(document.getElementById('m-tech').value)), 3, 32);
   a.group = document.getElementById('m-group').value;
+  a.unitType = resolveRawUnitType(a.group);
   a.inf = clamp(Math.round(Number(document.getElementById('m-inf').value)), 0, 2000);
   a.cav = clamp(Math.round(Number(document.getElementById('m-cav').value)), 0, 2000);
   a.art = clamp(Math.round(Number(document.getElementById('m-art').value)), 0, 2000);
@@ -3076,6 +3222,11 @@ function saveEditModal() {
   a.moraleDamageReceived = clamp(Number(document.getElementById('m-mdr').value), -90, 200);
   a.reinforceEnabled = document.getElementById('m-rf-on').checked;
   a.reinforceFactor = normReinforceFactor(document.getElementById('m-rf-fac').value);
+  a.selectedUnits = {
+    infantry: document.getElementById('m-unit-inf')?.value || '',
+    cavalry: document.getElementById('m-unit-cav')?.value || '',
+    artillery: document.getElementById('m-unit-art')?.value || ''
+  };
   a.autoPips = document.getElementById('m-autopips').checked;
   if (!a.autoPips) {
     a.pips = {};
@@ -3093,7 +3244,8 @@ function saveEditModal() {
     refreshArmyPips(a, combatState.ruleset);
   }
   closeEditModal();
-  renderTourneyArmies();
+  if (isFinder) renderFinderView();
+  else renderTourneyArmies();
 }
 
 let tourneyRunning = false;
@@ -3139,6 +3291,7 @@ async function runTournament() {
 
   try {
     const matrix = Array.from({ length: n }, () => new Array(n).fill(null));
+    const kdMatrix = Array.from({ length: n }, () => new Array(n).fill(null));
     const stats = armies.map((a, idx) => {
       const der = getArmyDerived(a);
       return {
@@ -3168,6 +3321,10 @@ async function runTournament() {
         const r1 = simulateBatch(armies[i], armies[j], runs, opts);
         let winRateIJ = r1.attWinRate;
         let winRateJI = r1.defWinRate;
+        let killsIJ = r1.avgDefLoss;
+        let lossesIJ = r1.avgAttLoss;
+        let killsJI = r1.avgAttLoss;
+        let lossesJI = r1.avgDefLoss;
 
         stats[i].wins += (r1.attWinRate / 100) * runs;
         stats[j].wins += (r1.defWinRate / 100) * runs;
@@ -3185,6 +3342,10 @@ async function runTournament() {
           const r2 = simulateBatch(armies[j], armies[i], runs, opts);
           winRateIJ = (r1.attWinRate + r2.defWinRate) / 2;
           winRateJI = (r1.defWinRate + r2.attWinRate) / 2;
+          killsIJ = (r1.avgDefLoss + r2.avgAttLoss) / 2;
+          lossesIJ = (r1.avgAttLoss + r2.avgDefLoss) / 2;
+          killsJI = lossesIJ;
+          lossesJI = killsIJ;
 
           stats[j].wins += (r2.attWinRate / 100) * runs;
           stats[i].wins += (r2.defWinRate / 100) * runs;
@@ -3201,6 +3362,8 @@ async function runTournament() {
 
         matrix[i][j] = winRateIJ;
         matrix[j][i] = winRateJI;
+        kdMatrix[i][j] = lossesIJ > 0 ? killsIJ / lossesIJ : (killsIJ > 0 ? 99 : 1);
+        kdMatrix[j][i] = lossesJI > 0 ? killsJI / lossesJI : (killsJI > 0 ? 99 : 1);
 
         const now = performance.now();
         if (now - lastYield >= 24 || doneSteps === totalSteps) {
@@ -3224,7 +3387,7 @@ async function runTournament() {
       return { ...s, winRate, avgLosses, avgKills, kd, avgResRouted, costEff };
     });
 
-    combatState.tourneyData = { rows, matrix };
+    combatState.tourneyData = { rows, matrix, kdMatrix };
     const resultsEl = document.getElementById('t-results');
     if (resultsEl) resultsEl.hidden = false;
     renderTourneyResults();
@@ -3273,7 +3436,19 @@ function renderTourneyChart(sorted) {
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${bars}</svg>`;
 }
 
-function buildHeatmapHtml(rows, matrix, isLarge = false) {
+function formatHeatmapCell(metric, winRateVal, kdVal, winRateDecimals = 0) {
+  if (metric === 'kd') {
+    const val = Number(kdVal ?? 1);
+    const hue = clamp(60 + Math.log2(Math.max(0.1, val)) * 45, 0, 120);
+    const text = val >= 10 ? val.toFixed(1) : val.toFixed(2);
+    return { hue, text };
+  }
+  const val = Number(winRateVal ?? 50);
+  const hue = clamp((val / 100) * 120, 0, 120);
+  return { hue, text: `${val.toFixed(winRateDecimals)}%` };
+}
+
+function buildHeatmapHtml(rows, matrix, kdMatrix, isLarge = false, metric = combatState.tourneyHmMetric) {
   const de = isDe();
   const n = rows.length;
   const isDense = isLarge && n > 12;
@@ -3298,12 +3473,13 @@ function buildHeatmapHtml(rows, matrix, isLarge = false) {
       if (i === j) {
         hm += '<td class="heatmap-cell mono text-muted" style="text-align:center;">—</td>';
       } else {
-        const val = matrix[i][j];
-        const hue = clamp((val / 100) * 120, 0, 120);
+        const wrVal = matrix[i][j];
+        const kdVal = kdMatrix && kdMatrix[i] ? kdMatrix[i][j] : 1;
+        const cell = formatHeatmapCell(metric, wrVal, kdVal, decimals);
         const tip = de
-          ? `Klick: ${r.army.name} vs. ${rows[j].army.name} in 1v1 laden (${val.toFixed(1)}%)`
-          : `Click: load ${r.army.name} vs. ${rows[j].army.name} into 1v1 (${val.toFixed(1)}%)`;
-        hm += `<td class="heatmap-cell mono" style="background:hsla(${hue}, 65%, 34%, 0.5); color:#f8fafc;" data-hm-i="${i}" data-hm-j="${j}" title="${escHtml(tip)}">${val.toFixed(decimals)}%</td>`;
+          ? `Klick: ${r.army.name} vs. ${rows[j].army.name} in 1v1 laden (K/D ${kdVal.toFixed(2)} · ${wrVal.toFixed(1)}%)`
+          : `Click: load ${r.army.name} vs. ${rows[j].army.name} into 1v1 (K/D ${kdVal.toFixed(2)} · ${wrVal.toFixed(1)}%)`;
+        hm += `<td class="heatmap-cell mono" style="background:hsla(${cell.hue}, 65%, 34%, 0.5); color:#f8fafc;" data-hm-i="${i}" data-hm-j="${j}" title="${escHtml(tip)}">${cell.text}</td>`;
       }
     }
     hm += '</tr>';
@@ -3314,7 +3490,7 @@ function buildHeatmapHtml(rows, matrix, isLarge = false) {
 
 function renderTourneyResults() {
   if (!combatState.tourneyData) return;
-  const { rows, matrix } = combatState.tourneyData;
+  const { rows, matrix, kdMatrix } = combatState.tourneyData;
   const sortBy = document.getElementById('t-sort')?.value || 'winRate';
 
   const sorted = [...rows].sort((a, b) => {
@@ -3339,10 +3515,10 @@ function renderTourneyResults() {
   }
 
   const hmEl = document.getElementById('t-heatmap');
-  if (hmEl) hmEl.innerHTML = buildHeatmapHtml(rows, matrix, false);
+  if (hmEl) hmEl.innerHTML = buildHeatmapHtml(rows, matrix, kdMatrix, false, combatState.tourneyHmMetric);
 
   const hmLargeEl = document.getElementById('t-heatmap-large');
-  if (hmLargeEl) hmLargeEl.innerHTML = buildHeatmapHtml(rows, matrix, true);
+  if (hmLargeEl) hmLargeEl.innerHTML = buildHeatmapHtml(rows, matrix, kdMatrix, true, combatState.tourneyHmMetric);
 
   renderTourneyChart(sorted);
 }
@@ -3377,7 +3553,13 @@ function openHeatmapModal() {
   if (!combatState.tourneyData) return;
   const hmLargeEl = document.getElementById('t-heatmap-large');
   if (hmLargeEl) {
-    hmLargeEl.innerHTML = buildHeatmapHtml(combatState.tourneyData.rows, combatState.tourneyData.matrix, true);
+    hmLargeEl.innerHTML = buildHeatmapHtml(
+      combatState.tourneyData.rows,
+      combatState.tourneyData.matrix,
+      combatState.tourneyData.kdMatrix,
+      true,
+      combatState.tourneyHmMetric
+    );
   }
   const modal = document.getElementById('combatHeatmapModal');
   if (modal) modal.hidden = false;
@@ -3386,6 +3568,659 @@ function openHeatmapModal() {
 function closeHeatmapModal() {
   const modal = document.getElementById('combatHeatmapModal');
   if (modal) modal.hidden = true;
+}
+
+/* =========================================================================
+   7b. UNIT FINDER (TARGET VS. ALL OPPONENTS ACROSS AVAILABLE TECH UNITS)
+   ========================================================================= */
+
+function unitDominates(a, b) {
+  const pa = a.pips;
+  const pb = b.pips;
+  return pa.fOff >= pb.fOff && pa.fDef >= pb.fDef
+    && pa.sOff >= pb.sOff && pa.sDef >= pb.sDef
+    && pa.mOff >= pb.mOff && pa.mDef >= pb.mDef
+    && (pa.fOff > pb.fOff || pa.fDef > pb.fDef
+      || pa.sOff > pb.sOff || pa.sDef > pb.sDef
+      || pa.mOff > pb.mOff || pa.mDef > pb.mDef);
+}
+
+function filterCandidateUnits(list, includeOutdated) {
+  if (list.length === 0) return [];
+  if (!includeOutdated) {
+    const maxTech = Math.max(...list.map((u) => u.tech));
+    return list.filter((u) => u.tech === maxTech);
+  }
+  return list.filter((b) => !list.some((a) => a.id !== b.id && unitDominates(a, b)));
+}
+
+export function getAvailableUnitCombinations(targetArmy, rulesetKey = 'pinguin', opts = {}) {
+  const includeOutdated = Boolean(opts.includeOutdated);
+  const isCavNation = Boolean(targetArmy.isCavPreset) || ((targetArmy.cav || 0) > (targetArmy.inf || 0));
+  const frontCategory = isCavNation ? 'cavalry' : 'infantry';
+  const unitType = resolveRawUnitType(targetArmy.unitType || targetArmy.group);
+  const tech = clamp(Math.round(targetArmy.tech || 16), 3, 32);
+
+  const unlockedFront = [];
+  const unlockedArt = [];
+
+  for (const [id, u] of Object.entries(unitDatabase || {})) {
+    if (!u || typeof u.tech !== 'number' || u.tech > tech) continue;
+    const pips = getUnitPipsForRuleset(id, rulesetKey);
+    if (!pips) continue;
+    if (u.type === frontCategory && u.unitType === unitType) {
+      unlockedFront.push({ id, type: u.type, unitType: u.unitType, tech: u.tech, en: u.en || id, de: u.de || u.en || id, pips });
+    } else if (u.type === 'artillery' && (targetArmy.art || 0) > 0) {
+      unlockedArt.push({ id, type: u.type, unitType: null, tech: u.tech, en: u.en || id, de: u.de || u.en || id, pips });
+    }
+  }
+
+  let frontCandidates = filterCandidateUnits(unlockedFront, includeOutdated);
+  let artCandidates = (targetArmy.art || 0) > 0 ? filterCandidateUnits(unlockedArt, includeOutdated) : [];
+
+  const byName = (a, b) => (a.en || a.id).localeCompare(b.en || b.id, 'en');
+  frontCandidates.sort((a, b) => (b.tech - a.tech) || byName(a, b));
+  artCandidates.sort((a, b) => (b.tech - a.tech) || byName(a, b));
+
+  if (frontCandidates.length === 0) frontCandidates = [null];
+  if (artCandidates.length === 0) artCandidates = [null];
+
+  const combos = [];
+  for (const fUnit of frontCandidates) {
+    for (const aUnit of artCandidates) {
+      const candidateArmy = cloneArmy(targetArmy, rulesetKey);
+      candidateArmy.autoPips = true;
+      candidateArmy.selectedUnits = {
+        infantry: candidateArmy.selectedUnits?.infantry || '',
+        cavalry: candidateArmy.selectedUnits?.cavalry || '',
+        artillery: aUnit ? aUnit.id : ''
+      };
+      if (fUnit) {
+        candidateArmy.selectedUnits[frontCategory] = fUnit.id;
+      }
+      refreshArmyPips(candidateArmy, rulesetKey);
+      combos.push({
+        key: `${fUnit ? fUnit.id : 'default'}__${aUnit ? aUnit.id : 'none'}`,
+        frontUnit: fUnit,
+        artUnit: aUnit,
+        candidateArmy
+      });
+    }
+  }
+
+  return { isCavNation, frontCategory, unitType, frontCandidates, artCandidates, combos };
+}
+
+function getFinderUnitName(u, de = isDe()) {
+  if (!u) return de ? 'Keine / Standard' : 'None / Default';
+  return (de ? (u.de || u.en) : (u.en || u.de)) || formatSavedUnitName(u.id);
+}
+
+function renderFinderPipDots(count, cls) {
+  const n = Math.max(0, Math.min(6, Math.round(Number(count || 0))));
+  let html = '';
+  for (let i = 0; i < n; i++) html += `<span class="eu4-pip ${cls}"></span>`;
+  return html;
+}
+
+function renderFinderUnitCellHtml(u, de = isDe()) {
+  if (!u) return `<span class="text-xs text-muted">${escHtml(de ? 'Keine / Standard' : 'None / Default')}</span>`;
+  const name = getFinderUnitName(u, de);
+  const p = u.pips || { fOff: 0, fDef: 0, sOff: 0, sDef: 0, mOff: 0, mDef: 0 };
+  const tip = `Fire: ${p.fOff}/${p.fDef} | Shock: ${p.sOff}/${p.sDef} | Morale: ${p.mOff}/${p.mDef}`;
+  const group = (label, off, def) => `
+    <div class="eu4-pip-group" title="${escHtml(label)}">
+      <div class="eu4-pip-row">${renderFinderPipDots(off, 'is-off')}</div>
+      <div class="eu4-pip-row">${renderFinderPipDots(def, 'is-def')}</div>
+    </div>
+  `;
+  return `
+    <div class="unit-cell is-left" title="${escHtml(tip)}">
+      <span class="unit-cell-name">${escHtml(name)} <span class="text-xs text-muted mono">T${u.tech}</span></span>
+      <div class="eu4-pip-grid">
+        ${group(`Fire: ${p.fOff} / ${p.fDef}`, p.fOff, p.fDef)}
+        ${group(`Shock: ${p.sOff} / ${p.sDef}`, p.sOff, p.sDef)}
+        ${group(`Morale: ${p.mOff} / ${p.mDef}`, p.mOff, p.mDef)}
+      </div>
+    </div>
+  `;
+}
+
+function syncFinderPresetSelect() {
+  const sel = document.getElementById('uf-add-preset');
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = buildPresetOptionsHtml(false);
+  if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+    sel.value = prev;
+  }
+}
+
+function renderFinderView() {
+  const targetSel = document.getElementById('uf-target-select');
+  const summaryEl = document.getElementById('uf-target-summary');
+  const countEl = document.getElementById('uf-opponent-count');
+  const gridEl = document.getElementById('uf-army-grid');
+  if (!targetSel && !gridEl) return;
+
+  const de = isDe();
+  const pool = combatState.finderArmies;
+  if (combatState.finderTargetIdx >= pool.length) combatState.finderTargetIdx = Math.max(0, pool.length - 1);
+  const tIdx = combatState.finderTargetIdx;
+  const target = pool[tIdx] || null;
+  const opponentsCount = Math.max(0, pool.length - (target ? 1 : 0));
+
+  if (targetSel) {
+    targetSel.innerHTML = pool.map((a, idx) => {
+      const comp = (a.isCavPreset || (a.cav > a.inf)) ? (de ? 'Kav' : 'Cav') : 'Inf';
+      return `<option value="${idx}" ${idx === tIdx ? 'selected' : ''}>${escHtml(a.name)} · ${comp} (T${a.tech})</option>`;
+    }).join('');
+  }
+
+  if (countEl) {
+    countEl.textContent = `${opponentsCount} ${de ? 'Gegner' : 'opponents'} / ${pool.length}`;
+  }
+
+  if (summaryEl) {
+    if (!target) {
+      summaryEl.innerHTML = `<span class="text-xs text-muted">${de ? 'Bitte mindestens 2 Armeen in den Pool laden.' : 'Please load at least 2 armies into the pool.'}</span>`;
+    } else {
+      const includeOutdated = Boolean(document.getElementById('uf-include-outdated')?.checked);
+      const disc = getAvailableUnitCombinations(target, combatState.ruleset, { includeOutdated });
+      const modeBadge = disc.isCavNation
+        ? `<span class="c-badge c-badge-shock">${de ? 'Kavallerie-Nation · Infanterie ignoriert' : 'Cavalry Nation · Infantry ignored'}</span>`
+        : `<span class="c-badge c-badge-info">${de ? 'Infanterie-Nation · Kavallerie ignoriert' : 'Infantry Nation · Cavalry ignored'}</span>`;
+      const frontLbl = disc.isCavNation ? (de ? 'Kavallerie' : 'Cavalry') : (de ? 'Infanterie' : 'Infantry');
+      const artLbl = de ? 'Artillerie' : 'Artillery';
+      const frontCount = disc.frontCandidates.filter(Boolean).length || 1;
+      const artCount = disc.artCandidates.filter(Boolean).length;
+      const comboCount = disc.combos.length;
+      const totalPairs = comboCount * opponentsCount;
+      const homeAwayMult = document.getElementById('uf-home-away')?.checked ? 2 : 1;
+      const runs = Number(document.getElementById('uf-runs')?.value || 50);
+      const der = getArmyDerived(target);
+      summaryEl.innerHTML = `
+        <div class="c-flex-between" style="gap: 10px;">
+          <div class="c-flex-row" style="gap: 8px;">
+            <strong style="font-size: 0.92rem;">${escHtml(target.name)}</strong>
+            <span class="c-badge c-badge-gold mono">T${target.tech} · ${escHtml(disc.unitType)}</span>
+            ${modeBadge}
+          </div>
+          <span class="mono text-xs val-gold">
+            ${frontCount} ${frontLbl} × ${artCount > 0 ? `${artCount} ${artLbl}` : (de ? 'keine Art.' : 'no Art.')}
+            = <strong>${comboCount}</strong> ${de ? 'Kombis' : 'combos'} × <strong>${opponentsCount}</strong> ${de ? 'Gegner' : 'opponents'}
+            (${totalPairs * homeAwayMult * runs} ${de ? 'Schlachten' : 'battles'})
+          </span>
+        </div>
+        <div class="mono text-xs text-muted" style="margin-top: 5px;">
+          <span style="color:#7dd3fc;">${target.inf}</span> / <span style="color:var(--amber);">${target.cav}</span> / <span style="color:#c084fc;">${target.art}</span>
+          · ${de ? 'Disz' : 'Disc'} ${target.disc}% · ${de ? 'Moral' : 'Morale'} ${der.maxMorale.toFixed(2)} · Drill ${target.drill}% · ${target.reinforceEnabled ? `Reinf. ${normReinforceFactor(target.reinforceFactor ?? 1)}×CW` : (de ? 'Reinf. Aus' : 'Reinf. Off')}
+        </div>
+      `;
+    }
+  }
+
+  if (gridEl) {
+    gridEl.innerHTML = pool.map((a, idx) => {
+      const isTarget = idx === tIdx;
+      const der = getArmyDerived(a);
+      const isCav = Boolean(a.isCavPreset) || ((a.cav || 0) > (a.inf || 0));
+      const unitInfoTxt = isTarget
+        ? (de ? 'Alle verfügbaren Tech-Einheiten werden getestet' : 'All available tech units will be tested')
+        : (a.unitName || `${a.group} T${a.tech}`);
+      return `
+        <div class="combat-subpanel ${isTarget ? 'uf-card-target' : ''}" style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+          <div>
+            <div class="c-flex-between" style="margin-bottom: 4px;">
+              <strong style="font-size:0.86rem;">${escHtml(a.name)}</strong>
+              <div class="c-flex-row" style="gap: 4px;">
+                ${isTarget ? `<span class="c-badge c-badge-gold">${de ? 'ZIEL' : 'TARGET'}</span>` : ''}
+                <span class="c-badge ${isCav ? 'c-badge-shock' : 'c-badge-info'} mono">T${a.tech} · ${a.group}</span>
+              </div>
+            </div>
+            <div class="mono text-xs text-muted" style="margin-bottom: 3px;">
+              <span style="color:#7dd3fc;">${a.inf}</span> / <span style="color:var(--amber);">${a.cav}</span> / <span style="color:#c084fc;">${a.art}</span>
+              · ${de ? 'Disz' : 'Disc'} ${a.disc}% · ${de ? 'Moral' : 'Morale'} ${der.maxMorale.toFixed(2)}
+            </div>
+            <div class="text-xs text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escHtml(unitInfoTxt)}">${escHtml(unitInfoTxt)}</div>
+          </div>
+          <div class="c-flex-row" style="justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 5px;">
+            ${!isTarget ? `<button type="button" class="btn btn-xs" data-ufaction="target" data-idx="${idx}">${de ? 'Als Ziel' : 'Set Target'}</button>` : ''}
+            <button type="button" class="btn btn-xs" data-ufaction="edit" data-idx="${idx}">${de ? 'Bearbeiten' : 'Edit'}</button>
+            <button type="button" class="btn btn-xs" data-ufaction="dup" data-idx="${idx}" ${pool.length >= MAX_FINDER_ARMIES ? 'disabled' : ''}>${de ? 'Kopieren' : 'Duplicate'}</button>
+            <button type="button" class="btn btn-xs btn-danger" data-ufaction="remove" data-idx="${idx}" ${pool.length <= 2 ? 'disabled' : ''}>${de ? 'Entfernen' : 'Remove'}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function loadImportedPresetsToFinder() {
+  const de = isDe();
+  if (!combatState.hasImportedPlayerPresets || combatState.importedPresets.length === 0) {
+    const ok = importPlayerPresetsFromSave(true);
+    if (!ok) {
+      showCombatToast(
+        de
+          ? 'Bitte zuerst ein Savegame oder die Demo in „EU4 Nation Overview“ laden.'
+          : 'Please load a savegame or Demo in "EU4 Nation Overview" first.'
+      );
+      return;
+    }
+  }
+  const prevTag = combatState.finderArmies[combatState.finderTargetIdx]?.tag || null;
+  const toLoad = combatState.importedPresets.slice(0, MAX_FINDER_ARMIES);
+  if (toLoad.length < 2) {
+    showCombatToast(
+      de
+        ? 'Mindestens 2 importierte Nationen für den Unit Finder erforderlich.'
+        : 'At least 2 imported nations are required for Unit Finder.'
+    );
+    return;
+  }
+  combatState.finderArmies = toLoad.map((p) => cloneArmy(p, combatState.ruleset));
+  const foundIdx = prevTag ? combatState.finderArmies.findIndex((a) => a.tag === prevTag) : -1;
+  combatState.finderTargetIdx = foundIdx >= 0 ? foundIdx : 0;
+  combatState.finderData = null;
+  const resEl = document.getElementById('uf-results');
+  if (resEl) resEl.hidden = true;
+  renderFinderView();
+  showCombatToast(
+    de
+      ? `${combatState.finderArmies.length} Presets in den Unit Finder geladen.`
+      : `Loaded ${combatState.finderArmies.length} presets into Unit Finder.`
+  );
+}
+
+function syncTourneyToFinder() {
+  const de = isDe();
+  if (combatState.tourneyArmies.length < 2) {
+    showCombatToast(de ? 'Mindestens 2 Armeen im Turnier erforderlich.' : 'At least 2 armies required in Tournament.');
+    return;
+  }
+  combatState.finderArmies = combatState.tourneyArmies.map((a) => cloneArmy(a, combatState.ruleset));
+  combatState.finderTargetIdx = 0;
+  combatState.finderData = null;
+  const resEl = document.getElementById('uf-results');
+  if (resEl) resEl.hidden = true;
+  renderFinderView();
+  showCombatToast(
+    de
+      ? `${combatState.finderArmies.length} Armeen aus dem Turnier übernommen.`
+      : `Copied ${combatState.finderArmies.length} armies from Tournament.`
+  );
+}
+
+function addFinderArmy() {
+  if (combatState.finderArmies.length >= MAX_FINDER_ARMIES) {
+    showCombatToast(isDe() ? `Maximal ${MAX_FINDER_ARMIES} Armeen erlaubt.` : `Maximum ${MAX_FINDER_ARMIES} armies allowed.`);
+    return;
+  }
+  const sel = document.getElementById('uf-add-preset');
+  const army = resolveSelectionToArmy(sel ? sel.value : '') || cloneArmy(PRESETS[0], combatState.ruleset);
+  combatState.finderArmies.push(army);
+  renderFinderView();
+}
+
+let finderRunning = false;
+
+function updateFinderProgress(done, total, label = '') {
+  const box = document.getElementById('uf-progress');
+  const fill = document.getElementById('uf-progress-fill');
+  const statsEl = document.getElementById('uf-progress-stats');
+  const labelEl = document.getElementById('uf-progress-label');
+  if (!box || !fill || !statsEl || !labelEl) return;
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  box.hidden = false;
+  fill.style.width = `${pct}%`;
+  statsEl.textContent = `${done} / ${total} (${pct}%)`;
+  labelEl.textContent = label;
+}
+
+function hideFinderProgress() {
+  const box = document.getElementById('uf-progress');
+  if (box) box.hidden = true;
+}
+
+async function runUnitFinder() {
+  if (finderRunning) return;
+  const de = isDe();
+  const pool = combatState.finderArmies;
+  if (pool.length < 2) {
+    showCombatToast(de ? 'Mindestens 2 Armeen (Ziel + 1 Gegner) erforderlich.' : 'At least 2 armies (target + 1 opponent) required.');
+    return;
+  }
+
+  const tIdx = clamp(combatState.finderTargetIdx, 0, pool.length - 1);
+  const target = cloneArmy(pool[tIdx], combatState.ruleset);
+  const opponents = pool.filter((_, idx) => idx !== tIdx).map((o) => cloneArmy(o, combatState.ruleset));
+  const includeOutdated = Boolean(document.getElementById('uf-include-outdated')?.checked);
+  const discovery = getAvailableUnitCombinations(target, combatState.ruleset, { includeOutdated });
+  const { combos, isCavNation, frontCategory, frontCandidates, artCandidates } = discovery;
+
+  const runs = clamp(Number(document.getElementById('uf-runs')?.value), 10, 500);
+  const terrain = Number(document.getElementById('uf-terrain')?.value || 0);
+  const crossing = Number(document.getElementById('uf-crossing')?.value || 0);
+  const homeAway = Boolean(document.getElementById('uf-home-away')?.checked);
+
+  const runBtn = document.getElementById('btnRunFinder');
+  const origBtnText = runBtn ? runBtn.textContent : '';
+  finderRunning = true;
+  if (runBtn) {
+    runBtn.disabled = true;
+    runBtn.textContent = de ? 'Berechne...' : 'Running...';
+  }
+
+  try {
+    const totalSteps = combos.length * opponents.length * (homeAway ? 2 : 1);
+    const opts = { rulesetKey: combatState.ruleset, terrain, crossing, silent: true, diceMode: 'random' };
+    const matrix = Array.from({ length: combos.length }, () => new Array(opponents.length).fill(0));
+    const kdMatrix = Array.from({ length: combos.length }, () => new Array(opponents.length).fill(1));
+    const stats = combos.map((c, cIdx) => ({
+      cIdx,
+      key: c.key,
+      frontUnit: c.frontUnit,
+      artUnit: c.artUnit,
+      candidateArmy: c.candidateArmy,
+      wins: 0,
+      matches: 0,
+      kills: 0,
+      losses: 0,
+      resRouted: 0,
+      matchupsWon: 0,
+      matchupsTied: 0
+    }));
+
+    let doneSteps = 0;
+    let lastYield = performance.now();
+    updateFinderProgress(
+      0,
+      totalSteps,
+      de
+        ? `Starte Unit Finder (${combos.length} Kombis × ${opponents.length} Gegner × ${runs} Läufe)...`
+        : `Starting Unit Finder (${combos.length} combos × ${opponents.length} opponents × ${runs} runs)...`
+    );
+    await new Promise((r) => setTimeout(r, 0));
+
+    for (let i = 0; i < combos.length; i++) {
+      const c = combos[i];
+      const fLabel = getFinderUnitName(c.frontUnit, de);
+      const aLabel = getFinderUnitName(c.artUnit, de);
+
+      for (let j = 0; j < opponents.length; j++) {
+        const opp = opponents[j];
+        const r1 = simulateBatch(c.candidateArmy, opp, runs, opts);
+        let winRateVsOpp = r1.attWinRate;
+        let killsIJ = r1.avgDefLoss;
+        let lossesIJ = r1.avgAttLoss;
+
+        stats[i].wins += (r1.attWinRate / 100) * runs;
+        stats[i].matches += runs;
+        stats[i].kills += r1.avgDefLoss * runs;
+        stats[i].losses += r1.avgAttLoss * runs;
+        stats[i].resRouted += r1.avgAttResRout * runs;
+        doneSteps++;
+
+        if (homeAway) {
+          const r2 = simulateBatch(opp, c.candidateArmy, runs, opts);
+          winRateVsOpp = (r1.attWinRate + r2.defWinRate) / 2;
+          killsIJ = (r1.avgDefLoss + r2.avgAttLoss) / 2;
+          lossesIJ = (r1.avgAttLoss + r2.avgDefLoss) / 2;
+          stats[i].wins += (r2.defWinRate / 100) * runs;
+          stats[i].matches += runs;
+          stats[i].kills += r2.avgAttLoss * runs;
+          stats[i].losses += r2.avgDefLoss * runs;
+          stats[i].resRouted += r2.avgDefResRout * runs;
+          doneSteps++;
+        }
+
+        matrix[i][j] = winRateVsOpp;
+        kdMatrix[i][j] = lossesIJ > 0 ? killsIJ / lossesIJ : (killsIJ > 0 ? 99 : 1);
+        if (Math.abs(winRateVsOpp - 50) < 1e-6) stats[i].matchupsTied++;
+        else if (winRateVsOpp > 50) stats[i].matchupsWon++;
+
+        const now = performance.now();
+        if (now - lastYield >= 24 || doneSteps === totalSteps) {
+          updateFinderProgress(
+            doneSteps,
+            totalSteps,
+            de
+              ? `Teste ${fLabel} / ${aLabel} vs. ${opp.name}...`
+              : `Testing ${fLabel} / ${aLabel} vs. ${opp.name}...`
+          );
+          await new Promise((r) => setTimeout(r, 0));
+          lastYield = performance.now();
+        }
+      }
+    }
+
+    const rows = stats.map((s) => {
+      const winRate = s.matches > 0 ? (s.wins / s.matches) * 100 : 0;
+      const avgLosses = s.matches > 0 ? s.losses / s.matches : 0;
+      const avgKills = s.matches > 0 ? s.kills / s.matches : 0;
+      const kd = avgLosses > 0 ? avgKills / avgLosses : (avgKills > 0 ? 99 : 1);
+      const avgResRouted = s.matches > 0 ? s.resRouted / s.matches : 0;
+      return { ...s, winRate, avgLosses, avgKills, kd, avgResRouted };
+    });
+
+    combatState.finderData = {
+      target,
+      isCavNation,
+      frontCategory,
+      frontCandidates,
+      artCandidates,
+      opponents,
+      rows,
+      matrix,
+      kdMatrix,
+      runs,
+      homeAway,
+      rulesetKey: combatState.ruleset
+    };
+
+    const resEl = document.getElementById('uf-results');
+    if (resEl) resEl.hidden = false;
+    renderFinderResults();
+    showCombatToast(
+      de
+        ? `Unit Finder abgeschlossen: ${combos.length} Kombinationen gegen ${opponents.length} Gegner getestet.`
+        : `Unit Finder complete: tested ${combos.length} combinations vs. ${opponents.length} opponents.`
+    );
+  } finally {
+    finderRunning = false;
+    hideFinderProgress();
+    if (runBtn) {
+      runBtn.disabled = false;
+      runBtn.textContent = origBtnText || (de ? 'Unit Finder starten' : 'Run Unit Finder');
+    }
+  }
+}
+
+function getSortedFinderRows(rows, sortBy) {
+  return [...rows].sort((a, b) => {
+    let diff = 0;
+    if (sortBy === 'avgLosses' || sortBy === 'avgResRouted') diff = a[sortBy] - b[sortBy];
+    else diff = b[sortBy] - a[sortBy];
+    if (Math.abs(diff) > 1e-9) return diff;
+    const wrDiff = b.winRate - a.winRate;
+    if (Math.abs(wrDiff) > 1e-9) return wrDiff;
+    return b.kd - a.kd;
+  });
+}
+
+function aggregateUnitMarginalStats(rows, keyField) {
+  const map = new Map();
+  for (const r of rows) {
+    const u = r[keyField];
+    const id = u ? u.id : 'none';
+    if (!map.has(id)) {
+      map.set(id, { unit: u, sumWr: 0, sumKd: 0, sumLoss: 0, count: 0 });
+    }
+    const g = map.get(id);
+    g.sumWr += r.winRate;
+    g.sumKd += r.kd;
+    g.sumLoss += r.avgLosses;
+    g.count++;
+  }
+  return Array.from(map.values())
+    .map((g) => ({
+      unit: g.unit,
+      avgWinRate: g.count > 0 ? g.sumWr / g.count : 0,
+      avgKd: g.count > 0 ? g.sumKd / g.count : 0,
+      avgLosses: g.count > 0 ? g.sumLoss / g.count : 0
+    }))
+    .sort((a, b) => (b.avgWinRate - a.avgWinRate) || (b.avgKd - a.avgKd));
+}
+
+function renderFinderResults() {
+  const data = combatState.finderData;
+  if (!data) return;
+  const de = isDe();
+  const sortBy = document.getElementById('uf-sort')?.value || 'winRate';
+  const sorted = getSortedFinderRows(data.rows, sortBy);
+  const frontColLabel = data.isCavNation ? (de ? 'Kavallerie-Einheit' : 'Cavalry Unit') : (de ? 'Infanterie-Einheit' : 'Infantry Unit');
+
+  const bestEl = document.getElementById('uf-best-summary');
+  if (bestEl && sorted.length > 0) {
+    const best = sorted[0];
+    const frontAgg = aggregateUnitMarginalStats(data.rows, 'frontUnit');
+    const artAgg = aggregateUnitMarginalStats(data.rows, 'artUnit');
+
+    const renderMiniList = (title, items) => `
+      <div class="combat-subpanel">
+        <div class="text-xs text-muted" style="margin-bottom: 6px; font-weight: 700;">${escHtml(title)}</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${items.slice(0, 4).map((it, idx) => `
+            <div class="c-flex-between" style="gap: 8px;">
+              <div style="min-width:0;">
+                <span class="mono text-xs" style="color:${idx === 0 ? 'var(--gold-bright)' : 'var(--text-muted)'}; font-weight:700;">#${idx + 1}</span>
+                <strong class="text-xs">${escHtml(getFinderUnitName(it.unit, de))}</strong>
+              </div>
+              <span class="mono text-xs" style="white-space:nowrap;">
+                <span style="color:${it.avgWinRate >= 50 ? 'var(--emerald)' : 'var(--crimson)'}; font-weight:700;">${it.avgWinRate.toFixed(1)}%</span>
+                · K/D ${it.avgKd.toFixed(2)}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    bestEl.innerHTML = `
+      <div class="uf-best-grid">
+        <div class="combat-subpanel uf-card-target">
+          <div class="c-flex-between" style="margin-bottom: 6px;">
+            <span class="text-xs val-gold" style="font-weight: 700;">${de ? 'BESTE KOMBINATION FÜR' : 'BEST COMBINATION FOR'} ${escHtml(data.target.name)}</span>
+            <button type="button" class="btn btn-xs btn-primary" data-uf-apply-cidx="${best.cIdx}">${de ? 'Übernehmen & 1v1' : 'Apply & 1v1'}</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap: 16px; margin-bottom: 6px;">
+            ${renderFinderUnitCellHtml(best.frontUnit, de)}
+            ${data.target.art > 0 ? renderFinderUnitCellHtml(best.artUnit, de) : ''}
+          </div>
+          <div class="mono text-xs text-muted">
+            ${de ? 'Siegrate' : 'Win Rate'}: <strong style="color:${best.winRate >= 50 ? 'var(--emerald)' : 'var(--crimson)'};">${best.winRate.toFixed(1)}%</strong>
+            · ${de ? 'Matchups' : 'Matchups'}: <strong>${best.matchupsWon}/${data.opponents.length}</strong>
+            · K/D: <strong class="val-gold">${best.kd.toFixed(2)}</strong>
+            · ${de ? 'Ø Verluste' : 'Avg. Losses'}: <strong>${fmtNum(best.avgLosses)}</strong>
+          </div>
+        </div>
+        ${frontAgg.length > 1 ? renderMiniList(de ? `Ø nach ${frontColLabel}` : `Avg. by ${frontColLabel}`, frontAgg) : ''}
+        ${artAgg.length > 1 ? renderMiniList(de ? 'Ø nach Artillerie-Einheit' : 'Avg. by Artillery Unit', artAgg) : ''}
+      </div>
+    `;
+  }
+
+  const headEl = document.getElementById('uf-lb-head');
+  if (headEl) {
+    headEl.innerHTML = `
+      <tr>
+        <th>${de ? 'Platz' : 'Rank'}</th>
+        <th>${escHtml(frontColLabel)}</th>
+        <th>${de ? 'Artillerie-Einheit' : 'Artillery Unit'}</th>
+        <th class="text-right">${de ? 'Siegrate' : 'Win Rate'}</th>
+        <th class="text-right">${de ? 'Siege/Gegner' : 'Matchups Won'}</th>
+        <th class="text-right">${de ? 'Ø K/D' : 'Avg. K/D'}</th>
+        <th class="text-right">${de ? 'Ø Kills' : 'Avg. Kills'}</th>
+        <th class="text-right">${de ? 'Ø Verluste' : 'Avg. Losses'}</th>
+        <th class="text-right">${de ? 'Ø Res.-Flucht' : 'Avg. Res. Rout'}</th>
+        <th class="text-right">1v1</th>
+      </tr>
+    `;
+  }
+
+  const bodyEl = document.getElementById('uf-lb-body');
+  if (bodyEl) {
+    bodyEl.innerHTML = sorted.map((r, i) => `
+      <tr>
+        <td class="mono" style="font-weight:700; color:${i === 0 ? 'var(--gold-bright)' : 'var(--text-muted)'};">#${i + 1}</td>
+        <td>${renderFinderUnitCellHtml(r.frontUnit, de)}</td>
+        <td>${renderFinderUnitCellHtml(r.artUnit, de)}</td>
+        <td class="mono text-right" style="color:${r.winRate >= 50 ? 'var(--emerald)' : 'var(--crimson)'}; font-weight:700;">${r.winRate.toFixed(1)}%</td>
+        <td class="mono text-right">${r.matchupsWon}${r.matchupsTied ? ` (+${r.matchupsTied})` : ''} / ${data.opponents.length}</td>
+        <td class="mono text-right val-gold">${r.kd.toFixed(2)}</td>
+        <td class="mono text-right">${fmtNum(r.avgKills)}</td>
+        <td class="mono text-right">${fmtNum(r.avgLosses)}</td>
+        <td class="mono text-right">${r.avgResRouted.toFixed(1)}</td>
+        <td class="text-right"><button type="button" class="btn btn-xs" data-uf-apply-cidx="${r.cIdx}">${de ? 'Testen' : 'Load'}</button></td>
+      </tr>
+    `).join('');
+  }
+
+  const hmEl = document.getElementById('uf-heatmap');
+  if (hmEl) {
+    const hmMetric = combatState.finderHmMetric || 'kd';
+    let hm = `<table class="combat-table"><thead><tr><th>${de ? 'Kombination' : 'Combination'}</th>${data.opponents.map((opp) => {
+      const colLbl = opp.tag || opp.name.slice(0, 8);
+      const tip = `${opp.name} (${opp.inf}/${opp.cav}/${opp.art}) · ${opp.unitName || opp.group}`;
+      return `<th style="text-align:center;" title="${escHtml(tip)}">${escHtml(colLbl)}</th>`;
+    }).join('')}</tr></thead><tbody>`;
+
+    for (const r of sorted) {
+      const comboName = `${getFinderUnitName(r.frontUnit, de)}${r.artUnit ? ` / ${getFinderUnitName(r.artUnit, de)}` : ''}`;
+      hm += `<tr><td><strong>${escHtml(comboName)}</strong></td>`;
+      for (let j = 0; j < data.opponents.length; j++) {
+        const wrVal = data.matrix[r.cIdx][j];
+        const kdVal = data.kdMatrix && data.kdMatrix[r.cIdx] ? data.kdMatrix[r.cIdx][j] : 1;
+        const cell = formatHeatmapCell(hmMetric, wrVal, kdVal, 0);
+        const opp = data.opponents[j];
+        const tip = de
+          ? `Klick: ${comboName} vs. ${opp.name} (${opp.unitName || opp.group}) in 1v1 laden (K/D ${kdVal.toFixed(2)} · ${wrVal.toFixed(1)}%)`
+          : `Click: load ${comboName} vs. ${opp.name} (${opp.unitName || opp.group}) into 1v1 (K/D ${kdVal.toFixed(2)} · ${wrVal.toFixed(1)}%)`;
+        hm += `<td class="heatmap-cell mono" style="background:hsla(${cell.hue}, 65%, 34%, 0.5); color:#f8fafc;" data-uf-hm-c="${r.cIdx}" data-uf-hm-o="${j}" title="${escHtml(tip)}">${cell.text}</td>`;
+      }
+      hm += '</tr>';
+    }
+    hm += '</tbody></table>';
+    hmEl.innerHTML = hm;
+  }
+}
+
+function loadFinderComboTo1v1(cIdx, oIdx = 0, applyToTarget = false) {
+  const data = combatState.finderData;
+  if (!data || !data.rows[cIdx]) return;
+  const combo = data.rows[cIdx];
+  const opp = data.opponents[oIdx] || data.opponents[0];
+  if (applyToTarget && combatState.finderArmies[combatState.finderTargetIdx]) {
+    const tArmy = combatState.finderArmies[combatState.finderTargetIdx];
+    tArmy.selectedUnits = { ...combo.candidateArmy.selectedUnits };
+    tArmy.autoPips = true;
+    refreshArmyPips(tArmy, combatState.ruleset);
+  }
+  combatState.attacker = cloneArmy(combo.candidateArmy, combatState.ruleset);
+  if (opp) combatState.defender = cloneArmy(opp, combatState.ruleset);
+  renderArmyConfig('attacker');
+  renderArmyConfig('defender');
+  syncGlobalReinforceSelect();
+  resetBattle();
+  switchCombatTab('battle');
+  const fName = getFinderUnitName(combo.frontUnit, isDe());
+  const aName = combo.artUnit ? ` / ${getFinderUnitName(combo.artUnit, isDe())}` : '';
+  showCombatToast(
+    isDe()
+      ? `${fName}${aName} gegen ${opp ? opp.name : 'Gegner'} in 1v1 geladen.`
+      : `Loaded ${fName}${aName} vs. ${opp ? opp.name : 'opponent'} into 1v1.`
+  );
 }
 
 /* =========================================================================
@@ -3458,6 +4293,17 @@ function bindArmyContainerEvents(containerId, sideKey) {
       const unitType = target.getAttribute('data-unit');
       const pipKey = target.getAttribute('data-pip');
       combatState[sideKey].pips[unitType][pipKey] = clamp(Math.round(Number(target.value)), 0, 6);
+      resetBattle();
+    } else if (action === 'unit-select') {
+      const uField = target.getAttribute('data-field');
+      const a = combatState[sideKey];
+      if (!a.selectedUnits || typeof a.selectedUnits !== 'object') {
+        a.selectedUnits = { infantry: '', cavalry: '', artillery: '' };
+      }
+      a.selectedUnits[uField] = target.value || '';
+      a.autoPips = true;
+      refreshArmyPips(a, combatState.ruleset);
+      renderArmyConfig(sideKey);
       resetBattle();
     } else if (action === 'rf-range' || action === 'rf-num') {
       const a = combatState[sideKey];
@@ -3624,6 +4470,75 @@ function bindCombatEvents() {
     loadMatchupTo1v1(Number(cell.getAttribute('data-hm-i')), Number(cell.getAttribute('data-hm-j')));
   });
 
+  document.getElementById('btnLoadImportedToFinder')?.addEventListener('click', loadImportedPresetsToFinder);
+  document.getElementById('btnSyncTourneyToFinder')?.addEventListener('click', syncTourneyToFinder);
+  document.getElementById('btnRunFinder')?.addEventListener('click', runUnitFinder);
+  document.getElementById('btnAddFinderArmy')?.addEventListener('click', addFinderArmy);
+  document.getElementById('uf-target-select')?.addEventListener('change', (e) => {
+    combatState.finderTargetIdx = clamp(Number(e.target.value), 0, Math.max(0, combatState.finderArmies.length - 1));
+    renderFinderView();
+  });
+  document.getElementById('uf-include-outdated')?.addEventListener('change', renderFinderView);
+  document.getElementById('uf-home-away')?.addEventListener('change', renderFinderView);
+  document.getElementById('uf-runs')?.addEventListener('change', renderFinderView);
+  document.getElementById('uf-sort')?.addEventListener('change', renderFinderResults);
+  document.getElementById('uf-hm-metric')?.addEventListener('change', (e) => {
+    combatState.finderHmMetric = e.target.value === 'winRate' ? 'winRate' : 'kd';
+    renderFinderResults();
+  });
+  const syncTourneyHmMetric = (val) => {
+    const m = val === 'winRate' ? 'winRate' : 'kd';
+    combatState.tourneyHmMetric = m;
+    const s1 = document.getElementById('t-hm-metric');
+    const s2 = document.getElementById('t-hm-metric-modal');
+    if (s1 && s1.value !== m) s1.value = m;
+    if (s2 && s2.value !== m) s2.value = m;
+    renderTourneyResults();
+  };
+  document.getElementById('t-hm-metric')?.addEventListener('change', (e) => syncTourneyHmMetric(e.target.value));
+  document.getElementById('t-hm-metric-modal')?.addEventListener('change', (e) => syncTourneyHmMetric(e.target.value));
+
+  document.getElementById('uf-army-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ufaction]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-ufaction');
+    const idx = Number(btn.getAttribute('data-idx'));
+    if (action === 'target') {
+      combatState.finderTargetIdx = clamp(idx, 0, Math.max(0, combatState.finderArmies.length - 1));
+      renderFinderView();
+    } else if (action === 'edit') {
+      openEditModal(idx, 'finder');
+    } else if (action === 'dup') {
+      if (combatState.finderArmies.length >= MAX_FINDER_ARMIES) return;
+      const copy = cloneArmy(combatState.finderArmies[idx], combatState.ruleset);
+      copy.name = `${copy.name} (2)`;
+      combatState.finderArmies.push(copy);
+      renderFinderView();
+    } else if (action === 'remove') {
+      if (combatState.finderArmies.length <= 2) return;
+      combatState.finderArmies.splice(idx, 1);
+      if (combatState.finderTargetIdx === idx) combatState.finderTargetIdx = 0;
+      else if (combatState.finderTargetIdx > idx) combatState.finderTargetIdx--;
+      renderFinderView();
+    }
+  });
+
+  document.getElementById('uf-results')?.addEventListener('click', (e) => {
+    const applyBtn = e.target.closest('button[data-uf-apply-cidx]');
+    if (applyBtn) {
+      loadFinderComboTo1v1(Number(applyBtn.getAttribute('data-uf-apply-cidx')), 0, true);
+      return;
+    }
+    const hmCell = e.target.closest('td[data-uf-hm-c]');
+    if (hmCell) {
+      loadFinderComboTo1v1(
+        Number(hmCell.getAttribute('data-uf-hm-c')),
+        Number(hmCell.getAttribute('data-uf-hm-o')),
+        false
+      );
+    }
+  });
+
   document.querySelectorAll('#tool-view-combat .chart-metric-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const m = btn.getAttribute('data-metric');
@@ -3647,6 +4562,7 @@ export function setCombatLanguage(lang) {
   updateImportButtonLabel();
   renderImportDropdownMenu();
   syncTourneyPresetSelect();
+  syncFinderPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
   renderBattlefield();
@@ -3654,6 +4570,8 @@ export function setCombatLanguage(lang) {
   renderRulesetCompareResult();
   renderTourneyArmies();
   if (combatState.tourneyData) renderTourneyResults();
+  renderFinderView();
+  if (combatState.finderData) renderFinderResults();
   const playBtn = document.getElementById('btn-play');
   if (playBtn) {
     playBtn.textContent = combatState.playTimer
@@ -3681,8 +4599,10 @@ export function setAvailableCountries(countries, saveKey = null) {
   renderImportDropdownMenu();
   renderRulesetStatus();
   syncTourneyPresetSelect();
+  syncFinderPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
+  renderFinderView();
 }
 
 export function onCombatViewShown() {
@@ -3703,6 +4623,11 @@ export function initCombatSimulator(opts = {}) {
     cloneArmy(combatState.attacker, combatState.ruleset),
     cloneArmy(combatState.defender, combatState.ruleset)
   ];
+  combatState.finderArmies = [
+    cloneArmy(combatState.attacker, combatState.ruleset),
+    cloneArmy(combatState.defender, combatState.ruleset)
+  ];
+  combatState.finderTargetIdx = 0;
 
   bindCombatEvents();
   combatState.initialized = true;
@@ -3721,11 +4646,13 @@ export function initCombatSimulator(opts = {}) {
   });
 
   syncTourneyPresetSelect();
+  syncFinderPresetSelect();
   renderRulesetStatus();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
   syncGlobalReinforceSelect();
   renderTourneyArmies();
+  renderFinderView();
   resetBattle();
   renderMonteCarloResult();
 }
