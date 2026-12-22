@@ -1591,7 +1591,7 @@ function switchTool(toolName) {
   if (combatView) combatView.hidden = next !== 'combat';
   if (overviewMeta) overviewMeta.hidden = next !== 'overview';
   if (combatMeta) combatMeta.hidden = next !== 'combat';
-  if (toggleSetupBtn) toggleSetupBtn.hidden = next !== 'overview';
+  if (toggleSetupBtn) toggleSetupBtn.hidden = false;
 
   if (next === 'combat') {
     onCombatViewShown();
@@ -1764,6 +1764,7 @@ function bindEvents() {
 
   document.getElementById('btnOpenPinguDiff').addEventListener('click', () => {
     state.diffMode = 'update';
+    switchTool('overview');
     document.querySelector('.tab-btn[data-tab="moddiff"]').click();
   });
 

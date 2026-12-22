@@ -759,14 +759,7 @@ export const BUILTIN_EU4_BASELINE = {
       cossack_registry_reform: { cavalry_power: 0.1 }
     },
     government_mechanics: {},
-    estate_privileges: {
-      estate_nobles_nobility_primacy: { global_manpower_modifier: 0.1 },
-      estate_nobles_increased_levies: { global_manpower_modifier: 0.15 },
-      estate_cossacks_establish_the_cossack_regiments: { cavalry_power: 0.05 },
-      estate_cossacks_expand_the_cossack_regiments: { cavalry_power: 0.05, special_unit_forcelimit: 0.1 },
-      estate_rajput_rajput_regiments: { infantry_power: 0.05 },
-      estate_maratha_levies: { global_manpower_modifier: 0.2 }
-    },
+    estate_privileges: {},
     estates: {},
     buildings: {},
     building_costs: { ...BUILTIN_BUILDING_COSTS },

@@ -1096,9 +1096,26 @@ export function detectModCategory(relPath) {
   return null;
 }
 
+const SPECIAL_UNIT_MODIFIER_FLAGS = new Set([
+  'is_cossack_modifier', 'is_janissary_modifier', 'is_revolutionary_guard_modifier',
+  'is_rajput_modifier', 'is_mercenary_modifier', 'is_cawa_modifier',
+  'is_carolean_modifier', 'is_marine_modifier', 'is_banner_modifier',
+  'is_samurai_modifier', 'is_qizilbash_modifier', 'is_streltsy_modifier',
+  'is_hussars_modifier', 'is_tercio_modifier', 'is_mamluks_modifier'
+]);
+
+function isSpecialUnitOnlyBlock(block) {
+  if (!block || typeof block !== 'object' || Array.isArray(block)) return false;
+  for (const flag of SPECIAL_UNIT_MODIFIER_FLAGS) {
+    if (block[flag] === true) return true;
+  }
+  return false;
+}
+
 function extractMilMods(block) {
   const mods = {};
   if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+  if (isSpecialUnitOnlyBlock(block)) return mods;
   for (const [k, v] of Object.entries(block)) {
     if (typeof v === 'number' && isMilKey(k)) {
       mods[k] = round5((mods[k] || 0) + v);
@@ -1110,6 +1127,7 @@ function extractMilMods(block) {
 function extractAllNumericMods(block) {
   const mods = {};
   if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+  if (isSpecialUnitOnlyBlock(block)) return mods;
   for (const [k, v] of Object.entries(block)) {
     if (typeof v === 'number') mods[k] = round5((mods[k] || 0) + v);
   }
@@ -1119,6 +1137,7 @@ function extractAllNumericMods(block) {
 function extractBuildingMods(block) {
   const mods = {};
   if (!block || typeof block !== 'object' || Array.isArray(block)) return mods;
+  if (isSpecialUnitOnlyBlock(block)) return mods;
   for (const [k, v] of Object.entries(block)) {
     if (typeof v === 'number' && (BUILDING_KEYS.has(k) || isMilKey(k))) {
       mods[k] = round5((mods[k] || 0) + v);

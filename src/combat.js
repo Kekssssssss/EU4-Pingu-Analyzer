@@ -4591,6 +4591,27 @@ export function setAvailableCountries(countries, saveKey = null) {
     combatState.importMenuFilter = '';
     const searchEl = document.getElementById('importDropdownSearch');
     if (searchEl) searchEl.value = '';
+
+    if (saveKey && combatState.countries.length > 0) {
+      const playerPresets = extractPlayerPresetsFromCountries(combatState.countries, combatState.ruleset, combatState.lang);
+      if (playerPresets.length > 0) {
+        combatState.importMode = 'players';
+        combatState.importedPresets = playerPresets;
+        combatState.importedTags = playerPresets.map((p) => p.tag);
+        combatState.hasImportedPlayerPresets = true;
+        if (playerPresets.length >= 2) {
+          combatState.tourneyArmies = playerPresets.slice(0, MAX_TOURNEY_ARMIES).map((p) => cloneArmy(p, combatState.ruleset));
+          combatState.tourneyData = null;
+          const tResEl = document.getElementById('t-results');
+          if (tResEl) tResEl.hidden = true;
+          combatState.finderArmies = playerPresets.slice(0, MAX_FINDER_ARMIES).map((p) => cloneArmy(p, combatState.ruleset));
+          combatState.finderTargetIdx = 0;
+          combatState.finderData = null;
+          const ufResEl = document.getElementById('uf-results');
+          if (ufResEl) ufResEl.hidden = true;
+        }
+      }
+    }
   } else {
     rebuildImportedPresetsFromCurrentState();
   }
@@ -4602,6 +4623,7 @@ export function setAvailableCountries(countries, saveKey = null) {
   syncFinderPresetSelect();
   renderArmyConfig('attacker');
   renderArmyConfig('defender');
+  renderTourneyArmies();
   renderFinderView();
 }
 
