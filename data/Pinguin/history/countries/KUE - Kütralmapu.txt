@@ -1,0 +1,32 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = mapuche
+religion = totemism
+technology_group = high_american
+capital = 2843	# La Rioja
+
+
+1425.7.21 = {
+	monarch = {
+		name = "Yayatumanyay"
+		dynasty = "Bo"
+		birth_date = 1392.12.18
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1425.7.21 = {
+	heir = {
+		name = "Yayatumanyay-Oxotl"
+		monarch_name = "Yayatumanyay-Oxotl I"
+		dynasty = "Bo"
+		birth_date = 1425.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 4
+		dip = 4
+		mil = 4
+	}
+}

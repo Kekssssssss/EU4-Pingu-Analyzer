@@ -1,0 +1,22 @@
+#2017 - Shinano
+
+owner = ODA
+controller = ODA
+culture = togoku
+religion = shinto
+capital = "Nagano"
+trade_goods = livestock
+hre = no
+base_tax = 2
+base_manpower = 2
+base_production = 2
+is_city = yes
+add_core = ODA
+discovered_by = chinese
+discovered_by = MCH
+discovered_by = KHA
+discovered_by = OIR
+discovered_by = QNG
+discovered_by = ANU
+
+center_of_trade = 1

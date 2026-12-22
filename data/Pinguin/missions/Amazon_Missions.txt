@@ -1,0 +1,636 @@
+### SLOT A ###
+AMZ_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZVX    # Thyreonia
+            tag = XZV    # Hippolyssa
+            tag = QJZ    # Oriorassa
+            tag = QXZ    # Damathei
+            tag = XZQ    # Amazorion
+            tag = AMZ    # Amazoneion
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+
+    has_country_shield = yes
+
+    #
+    AMZ_A1 = {
+        icon = mission_se_along_the_river
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { 
+			area = amazon_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            amazon_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            change_estate_land_share = {
+                estate = estate_burghers
+                share = -5
+            }
+        }
+    }
+
+    #
+    AMZ_A2 = {
+        icon = mission_mnd_khm_restore_angkor
+        required_missions = { AMZ_A1 }
+        position = 2
+        provinces_to_highlight = { 
+			area = pontal_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            pontal_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            add_adm_power = 50
+            add_dip_power = 50
+            1096 = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT	}
+				}
+				add_permanent_claim = ROOT
+			}
+        }
+    }
+
+    #
+    AMZ_A3 = {
+        icon = mission_mnd_maj_rein_in_brunei
+        required_missions = { AMZ_A2 AMZ_B3 }
+        position = 4
+        provinces_to_highlight = { 
+            province_id = 1096
+        }
+        trigger = {
+            1096 = {
+                owned_by = ROOT
+                OR = {
+					has_building = dock
+					has_building = drydock
+				}
+            }
+        }
+        effect = { 
+            crimea_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+        }
+    }
+
+    #
+    AMZ_A4 = {
+        icon = mission_lit_harness_steppes
+        required_missions = { AMZ_A3 }
+        position = 5
+        provinces_to_highlight = {
+            region = crimea_region
+            NOT = { owned_by = ROOT }
+        }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                value = 10
+                region = crimea_region
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = amz_perma_mod_1
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT B ###
+AMZ_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZVX    # Thyreonia
+            tag = XZV    # Hippolyssa
+            tag = QJZ    # Oriorassa
+            tag = QXZ    # Damathei
+            tag = XZQ    # Amazorion
+            tag = AMZ    # Amazoneion
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    AMZ_B1 = {
+        icon = defender_of_the_faith
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+            is_in_deficit = no
+            OR = {
+				philosopher = 3
+				natural_scientist = 3
+				artist = 3
+			}
+            splendor = 800
+        }
+        effect = { 
+            add_country_modifier = {
+                name = kem_mod_1
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    AMZ_B2 = {
+        icon = mam_harness_spice_trade
+        required_missions = { AMZ_B1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = { 
+            stability = 3
+            prestige = 70
+        }
+        effect = { 
+            add_splendor = 200
+        }
+    }
+
+    # B3 (B2)
+    AMZ_B3 = {
+        icon = mission_establish_mint_towns
+        required_missions = { AMZ_B2 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+            treasury = 1500
+            NOT = { num_of_loans = 1 }
+            adm_power = 700
+            dip_power = 700
+            mil_power = 700
+        }
+        effect = { 
+            add_country_modifier = {
+                name = kem_mod_2
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    AMZ_B4 = {
+        icon = develop_naples
+        required_missions = { AMZ_C4 }
+        position = 5
+        provinces_to_highlight = { 
+            province_id = 2934
+        }
+        trigger = {
+            2934 = {
+                owned_by = ROOT
+                province_has_center_of_trade_of_level = 3
+            }
+        }
+        effect = { 
+            add_years_of_income = 2
+        }
+    }
+}
+
+
+### SLOT C ###
+AMZ_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZVX    # Thyreonia
+            tag = XZV    # Hippolyssa
+            tag = QJZ    # Oriorassa
+            tag = QXZ    # Damathei
+            tag = XZQ    # Amazorion
+            tag = AMZ    # Amazoneion
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    AMZ_C1 = {
+        icon = mission_rein_in_the_velamas
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { 
+			area = maranhao_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            maranhao_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            suriname_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+        }
+    }
+
+    #
+    AMZ_C2 = {
+        icon = mission_jungle
+        required_missions = { AMZ_C1 }
+        position = 2
+        provinces_to_highlight = { 
+			area = suriname_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            suriname_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            guyana_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+        }
+    }
+
+    #
+    AMZ_C3 = {
+        icon = mission_cocoa
+        required_missions = { AMZ_C2 }
+        position = 3
+        provinces_to_highlight = { 
+            area = guyana_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            guyana_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            add_country_modifier = {
+                name = kem_mod_3
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    AMZ_C4 = {
+        icon = mission_battle_of_varna
+        required_missions = { AMZ_B3 AMZ_C3 AMZ_D3 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = { 
+            tag = AMZ
+        }
+        effect = { 
+            add_country_modifier = {
+                name = amz_perma_mod_2
+                duration = -1
+            }
+        }
+    }
+
+    #
+    AMZ_C5 = {
+        icon = develop_naples
+        required_missions = { AMZ_C4 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = {
+            reform_level = 7
+        }
+        effect = { 
+            remove_government_reform = female_new_world_state
+        }
+    }
+
+    #
+    AMZ_C6 = {
+        icon = mission_komnenos_relations
+        required_missions = { AMZ_B4 AMZ_D4 AMZ_C5 }
+        position = 6
+        provinces_to_highlight = { 
+            province_id = 285
+        }
+        trigger = {
+            285 = {
+                NOT = { nationalism = 1 }
+                religion = hellenism
+                owned_by = ROOT
+            }
+         }
+        effect = { 
+            add_country_modifier = {
+                name = amz_perma_mod_3
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT D ###
+AMZ_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZVX    # Thyreonia
+            tag = XZV    # Hippolyssa
+            tag = QJZ    # Oriorassa
+            tag = QXZ    # Damathei
+            tag = XZQ    # Amazorion
+            tag = AMZ    # Amazoneion
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    AMZ_D1 = {
+        icon = mission_expand_into_the_forest
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 10
+                development = 10
+                has_tax_building_trigger = yes
+            }
+        }
+        effect = { 
+            change_adm = 1
+            change_dip = 1
+        }
+    }
+
+    #
+    AMZ_D2 = {
+        icon = mission_iroquois_the_five_nations
+        required_missions = { AMZ_D1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 3
+                development = 20
+                has_trade_building_trigger = yes
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = kem_mod_4
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    AMZ_D3 = {
+        icon = fra_refine_bombards
+        required_missions = { AMZ_D2 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+            OR = {
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_manpower_building_trigger = yes
+                }
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_forcelimit_building_trigger = yes
+                } 
+            }
+        }
+        effect = { 
+            if = { 
+				limit = { 
+					has_dlc = "Rights of Man" 
+					NOT = { num_of_ruler_traits = { amount = 3 } }
+				} 
+				add_ruler_personality = strict_personality
+			}
+			else = { add_army_tradition = 20 } 
+        }
+    }
+
+    #
+    AMZ_D4 = {
+        icon = the_hundred_years_war
+        required_missions = { AMZ_C4 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+				value = 10
+				has_building = soldier_households
+                has_tax_building_trigger = yes
+                development = 20
+			}
+        }
+        effect = { 
+            #add_mil_tech = 1
+            add_mil_power = 300
+        }
+    }
+}
+
+
+### SLOT E ###
+AMZ_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZVX    # Thyreonia
+            tag = XZV    # Hippolyssa
+            tag = QJZ    # Oriorassa
+            tag = QXZ    # Damathei
+            tag = XZQ    # Amazorion
+            tag = AMZ    # Amazoneion
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    # E1
+    AMZ_E1 = {
+        icon = mission_horde_religion
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                religion = hellenism
+                value = 25
+                has_tax_building_trigger = yes
+            }
+        }
+        effect = { 
+            change_dip = 1
+        }
+    }
+
+    # E2
+    AMZ_E2 = {
+        icon = renaissance_city
+        required_missions = { AMZ_E1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                culture = atlantean
+                value = 35
+                has_tax_building_trigger = yes
+                development = 10
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = amz_perma_mod_4
+                duration = -1
+            }
+        }
+    }
+
+    #
+    AMZ_E3 = {
+        icon = mission_non-western_cavalry_raid
+        required_missions = { AMZ_D3 AMZ_E2 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = { 
+            OR = {
+				OR = {
+                    num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					    superregion = tartary_superregion
+					    value = 40
+				    }
+                    num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					    region = manchuria_region
+					    value = 40
+				    }
+                }
+				custom_trigger_tooltip = {
+					tooltip = amz_asian_ally_tt
+					any_ally = {
+                        OR = {
+                            capital_scope = {
+							    superregion = tartary_superregion
+						    }
+                            capital_scope = {
+							    region = manchuria_region
+						    }
+                        }
+						
+						custom_trigger_tooltip = {
+							tooltip = amz_ally_asia
+                            OR = {
+                                num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                                    superregion = tartary_superregion
+                                    value = 70
+                                }
+                                num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                                    region = manchuria_region
+                                    value = 70
+                                }
+                            }
+						}
+					}
+				}
+			}
+        }
+        effect = { 
+            add_country_modifier = {
+                name = amz_perma_mod_5
+                duration = -1
+            }
+        }
+    }
+
+    # applicable
+    AMZ_E4 = {
+        icon = mission_parthenon
+        required_missions = { AMZ_E3 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                has_building = cathedral
+                value = 20
+            }
+        }
+        effect = { 
+            change_adm = 2
+            change_dip = 2
+            change_mil = 2
+            add_country_modifier = {
+                name = kem_mod_5
+                duration = 7300
+            }
+        }
+    }
+}

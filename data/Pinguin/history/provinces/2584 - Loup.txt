@@ -1,0 +1,12 @@
+owner = XQV
+controller = XQV
+add_core = XQV
+culture = norse
+religion = norse_pagan_reformed
+base_tax = 3
+base_production = 3
+base_manpower = 4
+trade_goods = tobacco
+capital = "Loup"
+is_city = yes
+discovered_by = high_american

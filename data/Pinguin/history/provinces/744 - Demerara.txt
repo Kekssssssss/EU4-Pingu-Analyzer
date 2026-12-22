@@ -1,0 +1,12 @@
+owner = QJZ
+controller = QJZ
+add_core = QJZ
+culture = atlantean
+religion = animism
+base_tax = 3
+base_production = 3
+base_manpower = 3
+trade_goods = livestock
+capital = "Demerara"
+is_city = yes
+discovered_by = high_american

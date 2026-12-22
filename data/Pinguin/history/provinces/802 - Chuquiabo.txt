@@ -1,0 +1,13 @@
+owner = CSU
+controller = CSU
+add_core = CSU
+culture = aimara
+religion = inti
+base_tax = 1
+base_production = 3
+base_manpower = 2
+trade_goods = cotton
+capital = "Chuquiabo"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 2

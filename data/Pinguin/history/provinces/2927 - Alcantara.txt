@@ -1,0 +1,12 @@
+owner = XZQ
+controller = XZQ
+add_core = XZQ
+culture = atlantean
+religion = hellenism
+base_tax = 4
+base_production = 4
+base_manpower = 5
+trade_goods = cotton
+capital = "Alcantara"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,163 @@
+namespace = modded_events_space
+
+country_event = {
+	id = modded_events_space.1
+	title = modded_events_space.1.t
+	desc = modded_events_space.1.desc
+	picture = BYZ_GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+
+	# Romania
+	option = {
+		name = modded_events_space.1.a
+		add_country_modifier = {
+			name = pe3_romanian_romania
+			duration = -1
+		}
+		set_country_flag = romanian_romania_flag
+		custom_tooltip = romanian_romania_tt
+	}
+
+	# Rome
+	option = {
+		name = modded_events_space.1.b
+		set_ruler_culture = greek
+		set_heir_culture = greek
+		change_primary_culture = greek
+		add_accepted_culture = romanian
+		add_country_modifier = {
+			name = extra_culture_romanian_byz
+			duration = -1
+		}
+	}
+}
+
+#country_event = {
+#	id = modded_events_space.2
+#	title = modded_events_space.2.t
+#	desc = modded_events_space.2.desc
+#	picture = indiangfx_EXPLORERS_eventPicture
+#	hidden = yes
+#	trigger = {
+#		tag = FEO
+#	}
+#	mean_time_to_happen = {
+#        months = 24
+#    }
+#
+#	# Water the Steppes
+#	option = {
+#		name = modded_events_space.2.a
+#		ai_chance = { factor = 100 }
+#		hidden_effect = {
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = steppe
+#				}
+#				add_province_modifier = {
+#					name = pe3_watered_steppe
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = farmlands
+#				}
+#				add_province_modifier = {
+#					name = pe3_burning_farms
+#					duration = -1
+#				}
+#			}
+#		}
+#	}
+#}
+
+#country_event = {
+#	id = modded_events_space.3
+#	title = modded_events_space.3.t
+#	desc = modded_events_space.3.desc
+#	picture = indiangfx_EXPLORERS_eventPicture
+#	hidden = yes
+#	trigger = {
+#		OR = {
+#			tag = KON
+#			tag = RZW
+#			tag = RZI
+#			tag = GZI
+#		}
+#	}
+#	mean_time_to_happen = {
+#        months = 24
+#    }
+#
+#	# Water the Deserts
+#	option = {
+#		name = modded_events_space.3.a
+#		ai_chance = { factor = 100 }
+#		hidden_effect = {
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = mountain
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_mountain
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = highlands
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_highland
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = hills
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_hills
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = desert
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_desert
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = coastal_desert
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_coastal
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = jungle
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_jungle
+#					duration = -1
+#				}
+#			}
+#			every_owned_province = {
+#				limit = {
+#					has_terrain = savannah
+#				}
+#				add_province_modifier = {
+#					name = pe3_african_savannah
+#					duration = -1
+#				}
+#			}
+#		}
+#	}
+#}

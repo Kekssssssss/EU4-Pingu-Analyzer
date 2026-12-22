@@ -1,0 +1,20 @@
+#490 - Barahonas
+
+owner = ZJQ
+controller = ZJQ
+add_core = ZJQ
+culture = atlantean
+religion = hellenism
+capital = "Barahona"
+trade_goods = sugar 
+hre = no
+base_tax = 5
+base_production = 3
+base_manpower = 3
+discovered_by = CAB
+discovered_by = ARW
+
+extra_cost = 8
+center_of_trade = 1
+
+#add_province_triggered_modifier = reiche_karibik

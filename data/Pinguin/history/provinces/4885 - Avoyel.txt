@@ -1,0 +1,12 @@
+owner = VXQ
+controller = VXQ
+add_core = VXQ
+culture = old_egyptian
+religion = kemetism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = tobacco
+capital = "Avoyel"
+is_city = yes
+discovered_by = high_american

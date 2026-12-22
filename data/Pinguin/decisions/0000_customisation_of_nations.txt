@@ -1,0 +1,30 @@
+country_decisions = {
+
+    begin_customisation = {
+        major = yes
+        color =  { 138 43 226 }
+        potential = {
+            NOT = { has_country_flag = final_click_made_flag }
+            NOT = {
+                check_variable = {
+                    which = customisation_clicks
+                    value = 6
+                }
+            }
+        }
+        provinces_to_highlight = {
+
+        }
+        allow = {
+
+        }
+        effect = {
+            country_event = {
+                id = customisation.1
+            }
+        }
+        ai_will_do = {
+            factor = 1
+        }
+    }
+}

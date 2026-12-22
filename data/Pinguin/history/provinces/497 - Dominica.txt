@@ -1,0 +1,18 @@
+#497 - Dominica
+
+owner = XJK
+controller = XJK
+add_core = XJK
+culture = atlantean
+religion = hellenism
+capital = "Dominica"
+trade_goods = unknown 
+hre = no
+base_tax = 4
+base_production = 5
+base_manpower = 3
+
+discovered_by = CAB
+discovered_by = ARW
+
+

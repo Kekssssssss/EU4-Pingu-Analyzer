@@ -1,0 +1,37 @@
+namespace = hellenism_choice
+
+country_event = {
+    id = hellenism_choice.1
+	title = hellenism_choice.1.t
+	desc = hellenism_choice.1.desc
+	picture = hellenistic_choice_event_picture
+    is_triggered_only = yes
+    option = {
+        name = hellenism_choice.1.a
+        add_country_modifier = {
+            name = hellenistic_focus_god_titans
+            duration = -1
+        }
+    }
+    option = {
+        name = hellenism_choice.1.b
+        add_country_modifier = {
+            name = hellenistic_focus_god_olympians
+            duration = -1
+        }
+    }
+    option = {
+        name = hellenism_choice.1.b
+        add_country_modifier = {
+            name = hellenistic_focus_god_heroes
+            duration = -1
+        }
+    }
+    option = {
+        name = hellenism_choice.1.d
+        add_country_modifier = {
+            name = hellenistic_focus_god_rome
+            duration = -1
+        }
+    }
+}

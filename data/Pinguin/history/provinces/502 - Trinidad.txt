@@ -1,0 +1,12 @@
+owner = QJZ
+controller = QJZ
+add_core = QJZ
+culture = atlantean
+religion = hellenism
+base_tax = 5
+base_production = 3
+base_manpower = 3
+trade_goods = copper
+capital = "Trinidad"
+is_city = yes
+discovered_by = high_american

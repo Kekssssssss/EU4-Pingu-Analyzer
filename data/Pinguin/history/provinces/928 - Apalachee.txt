@@ -1,0 +1,12 @@
+owner = QXJ
+controller = QXJ
+add_core = QXJ
+culture = greek
+religion = hellenism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = grain
+capital = "Apalachee"
+is_city = yes
+discovered_by = high_american

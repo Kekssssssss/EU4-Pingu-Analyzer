@@ -1,0 +1,13 @@
+owner = KUE
+controller = KUE
+add_core = KUE
+culture = mapuche
+religion = totemism
+base_tax = 3
+base_production = 4
+base_manpower = 3
+trade_goods = gold
+capital = "La Rioja"
+is_city = yes
+discovered_by = high_american
+ = 2

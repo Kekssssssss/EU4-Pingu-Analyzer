@@ -1,0 +1,350 @@
+namespace = byzantium_rises
+
+country_event = {
+	id = byzantium_rises.1
+	title = byzantium_rises.1.t
+	desc = byzantium_rises.1.desc
+	picture = BYZ_BYZANTINE_EAGLE_eventPicture
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			AND = {
+				exists = WAL
+				WAL = {
+					ai = no
+				}
+			}
+		}
+
+		tag = FRA
+		normal_or_historical_nations = yes
+		#exists = TUR
+		exists = BYZ
+		NOT = { TUR = { total_own_and_non_tributary_subject_development = 150 } }
+		#is_rival = TUR
+		NOT = { is_rival = BYZ }
+		BYZ = {
+			#is_rival = TUR
+			NOT = { is_rival = FRA }
+			NOT = { war_with = FRA }
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	#Reach out to Byzantium
+	option = {
+		name = byzantium_rises.1.a
+		add_dip_power = -25
+		BYZ = {
+			country_event = {
+				id = byzantium_rises.2
+			}
+		}
+		custom_tooltip = byzantium_rises.1.a.tt
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					NOT = { is_subject_of = ROOT }
+					religion_group = christian
+					capital_scope = {
+						same_continent = ROOT
+					}
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = byz_allied_with_fra
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	#Nah
+	option = {
+		name = byzantium_rises.1.b
+		add_dip_power = 50
+		custom_tooltip = byzantium_rises.1.b.tt
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					NOT = { is_subject_of = ROOT }
+					religion_group = christian
+					capital_scope = {
+						same_continent = ROOT
+					}
+					NOT = { tag = BYZ }
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = fra_refused_to_ally_byz
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Franco-Byzantine Alliance - Byzantium
+country_event = {
+	id = byzantium_rises.2
+	title = byzantium_rises.2.t
+	desc = byzantium_rises.2.desc
+	picture = BYZ_BYZANTINE_EAGLE_eventPicture
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		NOT = { tag = FROM }
+		capital_scope = {
+			continent = europe
+		}
+	}
+	#Accept the Alliance
+	option = {
+		name = byzantium_rises.2.a
+		create_alliance = FROM
+		add_historical_friend = FROM
+		FROM = { add_historical_friend = ROOT }
+		FROM = {
+			country_event = {
+				id = byzantium_rises.3
+			}
+		}
+        hidden_effect = {
+			if = {
+				limit = {
+					ai = yes
+				}
+			}
+            add_country_modifier = {
+                name = ai_byz_rises
+                duration = 14600
+            }
+        }
+		ai_chance = {
+			factor = 1
+		}
+		2296 = {
+			if = {
+				limit = {
+					owned_by = TUR
+					controlled_by = TUR
+				}
+				cede_province = BYZ
+				add_core = BYZ
+				remove_core = TUR
+			}
+		}
+		317 = {
+			if = {
+				limit = {
+					owned_by = TUR
+					controlled_by = TUR
+				}
+				cede_province = BYZ
+				add_core = BYZ
+				remove_core = TUR
+			}
+		}
+		316 = {
+			if = {
+				limit = {
+					owned_by = TUR
+					controlled_by = TUR
+				}
+				cede_province = BYZ
+				add_core = BYZ
+				remove_core = TUR
+			}
+		}
+	}
+	#Refuse the Alliance
+	option = {
+		name = byzantium_rises.2.b
+		add_prestige_or_monarch_power = {
+			amount = 20
+		}
+		FROM = {
+			country_event = {
+				id = byzantium_rises.4
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# Franco-Byzantine Alliance - Byzantium accepts
+country_event = {
+	id = byzantium_rises.3
+	title = byzantium_rises.3.t
+	desc = byzantium_rises.3.desc
+	picture = BYZ_BYZANTINE_EMPEROR_eventPicture
+	is_triggered_only = yes
+	#Neat
+	option = {
+		name = byzantium_rises.3.a
+		add_dip_power = -10
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Franco-Byzantine Alliance - Byzantium refuses
+country_event = {
+	id = byzantium_rises.4
+	title = byzantium_rises.4.t
+	desc = byzantium_rises.4.desc
+	picture = BYZ_BYZANTINE_EMPEROR_eventPicture
+	is_triggered_only = yes
+	#A shame
+	option = {
+		name = byzantium_rises.4.a
+		add_dip_power = 25
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = byzantium_rises.5
+	title = byzantium_rises.5.t
+	desc = byzantium_rises.5.desc
+	picture = BYZ_BYZANTINE_EAGLE_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		ai = no
+		NOT = {
+			AND = {
+				exists = WAL
+				WAL = {
+					ai = no
+				}
+			}
+		}
+		NOT = { tag = TUR }
+		NOT = { tag = BYZ }
+		NOT = { tag = FRA }
+		NOT = { is_subject = yes }
+
+		capital_scope = {
+			continent = europe
+		}
+
+		exists = TUR
+		exists = BYZ
+
+		NOT = { is_rival = BYZ }
+		NOT = { war_with = BYZ }
+		BYZ = {
+			NOT = { is_rival = ROOT }
+		}
+
+		total_development = BYZ
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = byzantium_rises.5.a
+		add_dip_power = -25
+		BYZ = {
+			country_event = {
+				id = byzantium_rises.6
+				FROM = ROOT
+			}
+		}
+		#custom_tooltip = byzantium_rises.1.a.tt
+	}
+
+	option = {
+		name = byzantium_rises.5.b
+		add_dip_power = 50
+		#custom_tooltip = byzantium_rises.1.b.tt
+	}
+}
+
+country_event = {
+	id = byzantium_rises.6
+	title = byzantium_rises.6.t
+	desc = byzantium_rises.6.desc
+	picture = BYZ_BYZANTINE_EAGLE_eventPicture
+	is_triggered_only = yes
+	major = yes
+
+	major_trigger = {
+		NOT = { tag = FROM }
+		capital_scope = {
+			continent = europe
+		}
+	}
+
+	option = {
+		name = byzantium_rises.6.a
+		create_alliance = FROM
+		add_historical_friend = FROM
+		FROM = { add_historical_friend = ROOT }
+
+		FROM = {
+			country_event = {
+				id = byzantium_rises.7
+			}
+		}
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = byzantium_rises.6.b
+		add_prestige_or_monarch_power = {
+			amount = 20
+		}
+
+		FROM = {
+			country_event = {
+				id = byzantium_rises.8
+			}
+		}
+
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = byzantium_rises.7
+	title = byzantium_rises.7.t
+	desc = byzantium_rises.7.desc
+	picture = BYZ_BYZANTINE_EMPEROR_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = byzantium_rises.7.a
+		add_dip_power = -10
+	}
+}
+
+country_event = {
+	id = byzantium_rises.8
+	title = byzantium_rises.8.t
+	desc = byzantium_rises.8.desc
+	picture = BYZ_BYZANTINE_EMPEROR_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = byzantium_rises.8.a
+		add_dip_power = 25
+	}
+}

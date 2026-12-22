@@ -1,0 +1,12 @@
+owner = XQZ
+controller = XQZ
+add_core = XQZ
+culture = xibei
+religion = confucianism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = tobacco
+capital = "Klamath"
+is_city = yes
+discovered_by = high_american

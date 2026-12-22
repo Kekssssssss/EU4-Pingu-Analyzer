@@ -1,0 +1,17 @@
+#496 - Guadeloupe
+
+owner = KQZ
+controller = KQZ
+add_core = KQZ
+culture = atlantean
+religion = hellenism
+capital = "Guadeloupe"
+trade_goods = unknown 
+hre = no
+base_tax = 4
+base_production = 5
+base_manpower = 3
+discovered_by = CAB
+discovered_by = ARW
+
+

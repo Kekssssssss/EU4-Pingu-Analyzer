@@ -1,0 +1,180 @@
+namespace = ara_romanization
+
+country_event = {
+    id = ara_romanization.1
+    title = ara_romanization.1.t
+    desc = ara_romanization.1.d
+    picture = PRINCE_BISHOP_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1 
+    }
+
+    trigger = {
+        tag = ARA
+        government = republic
+        religion = catholic
+        exists = PAP
+        NOT = { has_country_flag = ara_papal_break }
+    }
+
+    option = {
+        name = ara_romanization.1.a # Submit to Rome
+        change_government = monarchy
+        set_country_flag = ara_papal_break
+    }
+
+    option = {
+        name = ara_romanization.1.b # Defy the Papacy
+        set_country_flag = ara_papal_break
+        excommunicate = ARA
+        #PAP = {
+        #    add_historical_rival = ROOT
+        #    declare_war_with_cb = cb_crusade
+        #}
+        118 = {
+            limit = {
+                NOT = { is_core = ROOT }
+                NOT = { is_permanent_claim = ROOT }
+            }
+            add_permanent_claim = ROOT
+        }
+    }
+}
+country_event = {
+    id = ara_romanization.2
+    title = ara_romanization.2.t
+    desc = ara_romanization.2.d
+    picture = EP_MANIHOLE_HELMET_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+    trigger = {
+        has_country_flag = ara_has_hellenistic_friend
+        has_country_flag = ara_papal_break
+    }
+
+    option = {
+        name = ara_romanization.2.a
+        add_country_modifier = {
+            name = ara_pinguin_hellenistic_influx
+            duration = 9125
+        }
+        set_country_flag = ara_hellenistic_influx
+    }
+}
+
+country_event = {
+    id = ara_romanization.3
+    title = ara_romanization.3.t
+    desc = ara_romanization.3.d
+    picture = BIG_BOOK_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    trigger = {
+        has_country_flag = ara_has_hellenistic_friend
+        owns = 118 # Rome
+        NOT = { has_country_flag = ara_religious_break }
+        has_country_flag = ara_hellenistic_influx
+    }
+
+    option = {
+        name = ara_romanization.3.a # Embrace the Old Gods
+        change_religion = hellenism
+        add_country_modifier = {
+            name = ara_converts_hellenism
+            duration = 3650
+        }
+        set_country_flag = ara_religious_break
+    }
+
+    option = {
+        name = ara_romanization.3.b # Reject Rome, but keep Christ
+        change_religion = hussite
+        add_country_modifier = {
+            name = ara_converts_hussite
+            duration = 3650
+        }
+        set_country_flag = ara_religious_break
+        custom_tooltip = ara_end_romanization_tt
+    }
+}
+
+country_event = {
+    id = ara_romanization.4
+    title = ara_romanization.4.t
+    desc = ara_romanization.4.d
+    picture = roman_conq_event_picture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    trigger = {
+        religion = hellenism
+        owns = 118
+        tag = ARA
+        has_country_flag = ara_religious_break
+    }
+
+    option = {
+        name = ara_romanization.4.a
+        set_country_flag = ara_romanization_1
+        # Flavor only
+    }
+}
+
+country_event = {
+    id = ara_romanization.5
+    title = ara_romanization.5.t
+    desc = ara_romanization.5.d
+    picture = roman_decadence_event_picture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    trigger = {
+        religion = hellenism
+        owns = 118
+        has_country_flag = ara_romanization_1
+    }
+
+    option = {
+        name = ara_romanization.5.a
+        change_innovativeness = 5
+        set_country_flag = ara_romanization_2
+    }
+}
+
+country_event = {
+    id = ara_romanization.6
+    title = ara_romanization.6.t
+    desc = ara_romanization.6.d
+    picture = romanitas_event_picture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    trigger = {
+        religion = hellenism
+        owns = 118
+        has_country_flag = ara_romanization_2
+        NOT = { has_country_flag = finished_romanization_event }
+    }
+
+    option = {
+        name = ara_romanization.6.a
+        add_country_modifier = {
+            name = ara_romanization_drive
+            duration = 9125
+        }
+        change_primary_culture = roman
+        set_country_flag = finished_romanization_event
+    }
+}

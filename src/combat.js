@@ -35,7 +35,7 @@ export const COMBAT_I18N = {
     combatResHintPre: 'Reserve morale dmg: base',
     combatResHintMid: 'applies in Vanilla & Mod; scalable via',
     combatResHintPost: 'from 0% to -200%.',
-    combatRfBothLabel: 'Reinforcement (both, 1–10× CW):',
+    combatRfBothLabel: 'Reinforcement (both, 1–5× CW):',
     combatRfOffBtn: 'Off',
     combatRfOffOpt: 'Off (Unlimited)',
     combatRfMixedOpt: 'Custom (A / B)',
@@ -169,7 +169,7 @@ export const COMBAT_I18N = {
     combatResHintPre: 'Reserve-Moralschaden: Basis',
     combatResHintMid: 'gilt in Vanilla & Mod; skalierbar über',
     combatResHintPost: 'von 0% bis -200%.',
-    combatRfBothLabel: 'Reinforcement (beide, 1–10× CW):',
+    combatRfBothLabel: 'Reinforcement (beide, 1–5× CW):',
     combatRfOffBtn: 'Aus',
     combatRfOffOpt: 'Aus (Unbegrenzt)',
     combatRfMixedOpt: 'Individuell (A / B)',
@@ -421,6 +421,10 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, n));
 }
 
+function normReinforceFactor(val) {
+  return Math.round(clamp(val ?? 1, 1, 5) * 10) / 10;
+}
+
 function escHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -524,7 +528,7 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   if (typeof a.moraleDamage !== 'number') a.moraleDamage = 0;
   if (typeof a.moraleDamageReceived !== 'number') a.moraleDamageReceived = 0;
   if (typeof a.reinforceEnabled !== 'boolean') a.reinforceEnabled = false;
-  a.reinforceFactor = clamp(Math.round(a.reinforceFactor ?? 1), 1, 10);
+  a.reinforceFactor = normReinforceFactor(a.reinforceFactor ?? 1);
   a.inf = clamp(Math.round(a.inf ?? 0), 0, 2000);
   a.cav = clamp(Math.round(a.cav ?? 0), 0, 2000);
   a.art = clamp(Math.round(a.art ?? 0), 0, 2000);
@@ -581,8 +585,8 @@ export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOver
     shockDamageReceived: Number(shockDmgIn.toFixed(1)),
     moraleDamage: Number((c.moraleDmg || 0).toFixed(1)),
     moraleDamageReceived: Number((c.moraleDmgRecv || 0).toFixed(1)),
-    reinforceEnabled: false,
-    reinforceFactor: 1,
+    reinforceEnabled: true,
+    reinforceFactor: 2,
     autoPips: true
   }, rulesetKey);
 
@@ -610,7 +614,7 @@ export function sortPresetsPlayersFirstAlpha(presets, lang = 'en') {
 
 export function extractAllNationPresetsFromCountries(countries, rulesetKey = 'pinguin', lang = 'en') {
   const list = Array.isArray(countries) ? countries : [];
-  const active = list.filter((c) => c && (c.numCities > 0 || c.human || c.isDemo));
+  const active = list.filter((c) => c && (c.numCities > 0 || c.isDemo));
   const hasHuman = active.some((c) => c.human);
   const presets = active.map((c) => {
     const isPlayer = hasHuman
@@ -741,8 +745,8 @@ export class BattleEngine {
     for (let i = 0; i < cfg.art; i++) stageArt.push(makeReg('art', id++));
 
     const reinforceEnabled = Boolean(cfg.reinforceEnabled);
-    const reinforceFactor = clamp(Math.round(cfg.reinforceFactor ?? 1), 1, 10);
-    const reserveCap = reinforceEnabled ? reinforceFactor * this.cw : Infinity;
+    const reinforceFactor = normReinforceFactor(cfg.reinforceFactor ?? 1);
+    const reserveCap = reinforceEnabled ? Math.round(reinforceFactor * this.cw) : Infinity;
 
     return {
       front: new Array(this.cw).fill(null),
@@ -2039,8 +2043,8 @@ function renderArmyConfig(sideKey) {
     getArmyDerived(combatState.attacker).mt.cw,
     getArmyDerived(combatState.defender).mt.cw
   );
-  const rfFactor = clamp(Math.round(a.reinforceFactor ?? 1), 1, 10);
-  const rfCap = rfFactor * battleCw;
+  const rfFactor = normReinforceFactor(a.reinforceFactor ?? 1);
+  const rfCap = Math.round(rfFactor * battleCw);
 
   const techOpts = Object.keys(MIL_TECH)
     .map((t) => `<option value="${t}" ${Number(t) === a.tech ? 'selected' : ''}>Tech ${t} (CW ${MIL_TECH[t].cw})</option>`)
@@ -2206,9 +2210,9 @@ function renderArmyConfig(sideKey) {
         </span>
       </div>
       <div class="c-flex-row" style="gap: 8px; align-items: center;">
-        <span class="text-xs text-muted" style="white-space: nowrap;">${de ? 'Faktor X (1–10):' : 'Factor X (1–10):'}</span>
-        <input type="range" min="1" max="10" step="1" value="${rfFactor}" class="combat-range" id="rf-range-${sideKey}" data-action="rf-range" data-side="${sideKey}" />
-        <input type="number" min="1" max="10" step="1" value="${rfFactor}" class="combat-input" id="rf-num-${sideKey}" style="width: 64px;" data-action="rf-num" data-side="${sideKey}" />
+        <span class="text-xs text-muted" style="white-space: nowrap;">${de ? 'Faktor X (1–5):' : 'Factor X (1–5):'}</span>
+        <input type="range" min="1" max="5" step="0.1" value="${rfFactor}" class="combat-range" id="rf-range-${sideKey}" data-action="rf-range" data-side="${sideKey}" />
+        <input type="number" min="1" max="5" step="0.1" value="${rfFactor}" class="combat-input" id="rf-num-${sideKey}" style="width: 68px;" data-action="rf-num" data-side="${sideKey}" />
       </div>
       <div class="text-xs text-muted" style="margin-top: 4px;">
         ${a.reinforceEnabled
@@ -2257,7 +2261,7 @@ function setArmyField(sideKey, field, rawVal, isCheckbox = false) {
     else if (field === 'maxCavRatio') a.maxCavRatio = clamp(n, 0, 100);
     else if (field === 'drill') a.drill = clamp(n, 0, 100);
     else if (field === 'reserveMoraleDmgReceived') a.reserveMoraleDmgReceived = clamp(n, -200, 0);
-    else if (field === 'reinforceFactor') a.reinforceFactor = clamp(Math.round(n), 1, 10);
+    else if (field === 'reinforceFactor') a.reinforceFactor = normReinforceFactor(n);
     else a[field] = clamp(n, -90, 200);
     if (field === 'tech') refreshArmyPips(a, combatState.ruleset);
   }
@@ -2280,14 +2284,16 @@ function syncGlobalReinforceSelect() {
   if (!a.reinforceEnabled && !b.reinforceEnabled) {
     sel.value = 'off';
   } else if (a.reinforceEnabled && b.reinforceEnabled && a.reinforceFactor === b.reinforceFactor) {
-    sel.value = String(clamp(Math.round(a.reinforceFactor), 1, 10));
+    const valStr = String(normReinforceFactor(a.reinforceFactor));
+    const hasOpt = Array.from(sel.options).some((o) => o.value === valStr);
+    sel.value = hasOpt ? valStr : 'mixed';
   } else {
     sel.value = 'mixed';
   }
 }
 
 function setBothReinforcement(enabled, factor) {
-  const f = clamp(Math.round(factor ?? 1), 1, 10);
+  const f = normReinforceFactor(factor ?? 1);
   ['attacker', 'defender'].forEach((k) => {
     combatState[k].reinforceEnabled = Boolean(enabled);
     combatState[k].reinforceFactor = f;
@@ -2822,7 +2828,7 @@ function renderTourneyArmies() {
     if (a.shockDamageReceived) badges.push(`<span class="c-badge ${a.shockDamageReceived < 0 ? 'c-badge-good' : 'c-badge-warn'}">S-Rec ${a.shockDamageReceived > 0 ? '+' : ''}${a.shockDamageReceived}%</span>`);
     if (a.moraleDamage) badges.push(`<span class="c-badge c-badge-morale">M ${a.moraleDamage > 0 ? '+' : ''}${a.moraleDamage}%</span>`);
     if (a.moraleDamageReceived) badges.push(`<span class="c-badge ${a.moraleDamageReceived < 0 ? 'c-badge-good' : 'c-badge-warn'}">M-Rec ${a.moraleDamageReceived > 0 ? '+' : ''}${a.moraleDamageReceived}%</span>`);
-    if (a.reinforceEnabled) badges.push(`<span class="c-badge c-badge-info">Reinf. ${clamp(Math.round(a.reinforceFactor ?? 1), 1, 10)}×CW</span>`);
+    if (a.reinforceEnabled) badges.push(`<span class="c-badge c-badge-info">Reinf. ${normReinforceFactor(a.reinforceFactor ?? 1)}×CW</span>`);
     const rmd = clamp(a.reserveMoraleDmgReceived ?? 0, -200, 0);
     if (rmd !== 0) badges.push(`<span class="c-badge c-badge-good">Res ${rmd}%</span>`);
 
@@ -2942,8 +2948,8 @@ function openEditModal(idx) {
           ${de ? 'Reinforcement (Reserve-Limit aktiv)' : 'Reinforcement (Reserve Cap enabled)'}
         </label>
         <div>
-          <label class="combat-field-label">${de ? 'Reserve-Faktor X (1–10 × CW)' : 'Reserve Factor X (1–10 × CW)'}</label>
-          <input class="combat-input" id="m-rf-fac" type="number" min="1" max="10" value="${clamp(Math.round(a.reinforceFactor ?? 1), 1, 10)}" />
+          <label class="combat-field-label">${de ? 'Reserve-Faktor X (1–5 × CW)' : 'Reserve Factor X (1–5 × CW)'}</label>
+          <input class="combat-input" id="m-rf-fac" type="number" min="1" max="5" step="0.1" value="${normReinforceFactor(a.reinforceFactor ?? 1)}" />
         </div>
       </div>
     </div>
@@ -3016,7 +3022,7 @@ function saveEditModal() {
   a.moraleDamage = clamp(Number(document.getElementById('m-md').value), -90, 200);
   a.moraleDamageReceived = clamp(Number(document.getElementById('m-mdr').value), -90, 200);
   a.reinforceEnabled = document.getElementById('m-rf-on').checked;
-  a.reinforceFactor = clamp(Math.round(Number(document.getElementById('m-rf-fac').value)), 1, 10);
+  a.reinforceFactor = normReinforceFactor(document.getElementById('m-rf-fac').value);
   a.autoPips = document.getElementById('m-autopips').checked;
   if (!a.autoPips) {
     a.pips = {};
@@ -3037,7 +3043,28 @@ function saveEditModal() {
   renderTourneyArmies();
 }
 
-function runTournament() {
+let tourneyRunning = false;
+
+function updateTourneyProgress(done, total, label = '') {
+  const box = document.getElementById('t-progress');
+  const fill = document.getElementById('t-progress-fill');
+  const statsEl = document.getElementById('t-progress-stats');
+  const labelEl = document.getElementById('t-progress-label');
+  if (!box || !fill || !statsEl || !labelEl) return;
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  box.hidden = false;
+  fill.style.width = `${pct}%`;
+  statsEl.textContent = `${done} / ${total} (${pct}%)`;
+  labelEl.textContent = label;
+}
+
+function hideTourneyProgress() {
+  const box = document.getElementById('t-progress');
+  if (box) box.hidden = true;
+}
+
+async function runTournament() {
+  if (tourneyRunning) return;
   const armies = combatState.tourneyArmies;
   const n = armies.length;
   if (n < 2) return;
@@ -3046,83 +3073,122 @@ function runTournament() {
   const homeAway = Boolean(document.getElementById('t-home-away')?.checked);
   const terrain = Number(document.getElementById('t-terrain')?.value || 0);
   const crossing = Number(document.getElementById('t-crossing')?.value || 0);
+  const totalPairs = (n * (n - 1)) / 2;
+  const totalSteps = homeAway ? totalPairs * 2 : totalPairs;
 
-  const matrix = Array.from({ length: n }, () => new Array(n).fill(null));
-  const stats = armies.map((a, idx) => {
-    const der = getArmyDerived(a);
-    return {
-      idx,
-      army: cloneArmy(a, combatState.ruleset),
-      monthly: der.monthly,
-      wins: 0,
-      matches: 0,
-      kills: 0,
-      losses: 0,
-      resRouted: 0
-    };
-  });
-
-  const opts = { rulesetKey: combatState.ruleset, terrain, crossing, silent: true, diceMode: 'random' };
-
-  for (let i = 0; i < n; i++) {
-    for (let j = i + 1; j < n; j++) {
-      const r1 = simulateBatch(armies[i], armies[j], runs, opts);
-      let winRateIJ = r1.attWinRate;
-      let winRateJI = r1.defWinRate;
-
-      stats[i].wins += (r1.attWinRate / 100) * runs;
-      stats[j].wins += (r1.defWinRate / 100) * runs;
-      stats[i].matches += runs;
-      stats[j].matches += runs;
-      stats[i].kills += r1.avgDefLoss * runs;
-      stats[i].losses += r1.avgAttLoss * runs;
-      stats[j].kills += r1.avgAttLoss * runs;
-      stats[j].losses += r1.avgDefLoss * runs;
-      stats[i].resRouted += r1.avgAttResRout * runs;
-      stats[j].resRouted += r1.avgDefResRout * runs;
-
-      if (homeAway) {
-        const r2 = simulateBatch(armies[j], armies[i], runs, opts);
-        winRateIJ = (r1.attWinRate + r2.defWinRate) / 2;
-        winRateJI = (r1.defWinRate + r2.attWinRate) / 2;
-
-        stats[j].wins += (r2.attWinRate / 100) * runs;
-        stats[i].wins += (r2.defWinRate / 100) * runs;
-        stats[i].matches += runs;
-        stats[j].matches += runs;
-        stats[j].kills += r2.avgDefLoss * runs;
-        stats[j].losses += r2.avgAttLoss * runs;
-        stats[i].kills += r2.avgAttLoss * runs;
-        stats[i].losses += r2.avgDefLoss * runs;
-        stats[j].resRouted += r2.avgAttResRout * runs;
-        stats[i].resRouted += r2.avgDefResRout * runs;
-      }
-
-      matrix[i][j] = winRateIJ;
-      matrix[j][i] = winRateJI;
-    }
+  const runBtn = document.getElementById('btnRunTourney');
+  const origBtnText = runBtn ? runBtn.textContent : '';
+  tourneyRunning = true;
+  if (runBtn) {
+    runBtn.disabled = true;
+    runBtn.textContent = isDe() ? 'Berechne...' : 'Running...';
   }
 
-  const rows = stats.map((s) => {
-    const winRate = s.matches > 0 ? (s.wins / s.matches) * 100 : 0;
-    const avgLosses = s.matches > 0 ? s.losses / s.matches : 0;
-    const avgKills = s.matches > 0 ? s.kills / s.matches : 0;
-    const kd = avgLosses > 0 ? avgKills / avgLosses : (avgKills > 0 ? 99 : 1);
-    const avgResRouted = s.matches > 0 ? s.resRouted / s.matches : 0;
-    const costEff = s.monthly > 0 ? avgKills / s.monthly : 0;
-    return { ...s, winRate, avgLosses, avgKills, kd, avgResRouted, costEff };
-  });
+  try {
+    const matrix = Array.from({ length: n }, () => new Array(n).fill(null));
+    const stats = armies.map((a, idx) => {
+      const der = getArmyDerived(a);
+      return {
+        idx,
+        army: cloneArmy(a, combatState.ruleset),
+        monthly: der.monthly,
+        wins: 0,
+        matches: 0,
+        kills: 0,
+        losses: 0,
+        resRouted: 0
+      };
+    });
 
-  combatState.tourneyData = { rows, matrix };
-  const resultsEl = document.getElementById('t-results');
-  if (resultsEl) resultsEl.hidden = false;
-  renderTourneyResults();
-  const rName = RULESETS[combatState.ruleset].name;
-  showCombatToast(
-    isDe()
-      ? `Turnier mit ${n} Armeen abgeschlossen (${rName}).`
-      : `Tournament with ${n} armies complete (${rName}).`
-  );
+    const opts = { rulesetKey: combatState.ruleset, terrain, crossing, silent: true, diceMode: 'random' };
+    let doneSteps = 0;
+    let lastYield = performance.now();
+
+    const firstLabel = isDe()
+      ? `Starte Turnier (${totalSteps} Paarungen × ${runs} Durchläufe)...`
+      : `Starting tournament (${totalSteps} matchups × ${runs} runs)...`;
+    updateTourneyProgress(0, totalSteps, firstLabel);
+    await new Promise((r) => setTimeout(r, 0));
+
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const r1 = simulateBatch(armies[i], armies[j], runs, opts);
+        let winRateIJ = r1.attWinRate;
+        let winRateJI = r1.defWinRate;
+
+        stats[i].wins += (r1.attWinRate / 100) * runs;
+        stats[j].wins += (r1.defWinRate / 100) * runs;
+        stats[i].matches += runs;
+        stats[j].matches += runs;
+        stats[i].kills += r1.avgDefLoss * runs;
+        stats[i].losses += r1.avgAttLoss * runs;
+        stats[j].kills += r1.avgAttLoss * runs;
+        stats[j].losses += r1.avgDefLoss * runs;
+        stats[i].resRouted += r1.avgAttResRout * runs;
+        stats[j].resRouted += r1.avgDefResRout * runs;
+        doneSteps++;
+
+        if (homeAway) {
+          const r2 = simulateBatch(armies[j], armies[i], runs, opts);
+          winRateIJ = (r1.attWinRate + r2.defWinRate) / 2;
+          winRateJI = (r1.defWinRate + r2.attWinRate) / 2;
+
+          stats[j].wins += (r2.attWinRate / 100) * runs;
+          stats[i].wins += (r2.defWinRate / 100) * runs;
+          stats[i].matches += runs;
+          stats[j].matches += runs;
+          stats[j].kills += r2.avgDefLoss * runs;
+          stats[j].losses += r2.avgAttLoss * runs;
+          stats[i].kills += r2.avgAttLoss * runs;
+          stats[i].losses += r2.avgDefLoss * runs;
+          stats[j].resRouted += r2.avgAttResRout * runs;
+          stats[i].resRouted += r2.avgDefResRout * runs;
+          doneSteps++;
+        }
+
+        matrix[i][j] = winRateIJ;
+        matrix[j][i] = winRateJI;
+
+        const now = performance.now();
+        if (now - lastYield >= 24 || doneSteps === totalSteps) {
+          const pairLabel = isDe()
+            ? `Berechne ${armies[i].name} vs. ${armies[j].name}...`
+            : `Simulating ${armies[i].name} vs. ${armies[j].name}...`;
+          updateTourneyProgress(doneSteps, totalSteps, pairLabel);
+          await new Promise((r) => setTimeout(r, 0));
+          lastYield = performance.now();
+        }
+      }
+    }
+
+    const rows = stats.map((s) => {
+      const winRate = s.matches > 0 ? (s.wins / s.matches) * 100 : 0;
+      const avgLosses = s.matches > 0 ? s.losses / s.matches : 0;
+      const avgKills = s.matches > 0 ? s.kills / s.matches : 0;
+      const kd = avgLosses > 0 ? avgKills / avgLosses : (avgKills > 0 ? 99 : 1);
+      const avgResRouted = s.matches > 0 ? s.resRouted / s.matches : 0;
+      const costEff = s.monthly > 0 ? avgKills / s.monthly : 0;
+      return { ...s, winRate, avgLosses, avgKills, kd, avgResRouted, costEff };
+    });
+
+    combatState.tourneyData = { rows, matrix };
+    const resultsEl = document.getElementById('t-results');
+    if (resultsEl) resultsEl.hidden = false;
+    renderTourneyResults();
+    const rName = RULESETS[combatState.ruleset].name;
+    showCombatToast(
+      isDe()
+        ? `Turnier mit ${n} Armeen abgeschlossen (${rName}).`
+        : `Tournament with ${n} armies complete (${rName}).`
+    );
+  } finally {
+    tourneyRunning = false;
+    hideTourneyProgress();
+    if (runBtn) {
+      runBtn.disabled = false;
+      runBtn.textContent = origBtnText || (isDe() ? 'Turnier starten' : 'Start Tournament');
+    }
+  }
 }
 
 function renderTourneyChart(sorted) {
@@ -3296,7 +3362,7 @@ function bindArmyContainerEvents(containerId, sideKey) {
   container.addEventListener('input', (e) => {
     const target = e.target;
     if (target.getAttribute('data-action') === 'rf-range') {
-      const val = clamp(Math.round(Number(target.value)), 1, 10);
+      const val = normReinforceFactor(target.value);
       const a = combatState[sideKey];
       a.reinforceEnabled = true;
       a.reinforceFactor = val;
@@ -3309,7 +3375,7 @@ function bindArmyContainerEvents(containerId, sideKey) {
       );
       if (capEl) {
         capEl.style.color = 'var(--sky)';
-        capEl.textContent = `${isDe() ? 'Limit' : 'Cap'}: ${val * battleCw} ${isDe() ? 'Reg.' : 'reg.'} (${val}× CW ${battleCw})`;
+        capEl.textContent = `${isDe() ? 'Limit' : 'Cap'}: ${Math.round(val * battleCw)} ${isDe() ? 'Reg.' : 'reg.'} (${val}× CW ${battleCw})`;
       }
       syncGlobalReinforceSelect();
       resetBattle();
@@ -3343,7 +3409,7 @@ function bindArmyContainerEvents(containerId, sideKey) {
     } else if (action === 'rf-range' || action === 'rf-num') {
       const a = combatState[sideKey];
       a.reinforceEnabled = true;
-      a.reinforceFactor = clamp(Math.round(Number(target.value)), 1, 10);
+      a.reinforceFactor = normReinforceFactor(target.value);
       renderArmyConfig(sideKey);
       syncGlobalReinforceSelect();
       resetBattle();

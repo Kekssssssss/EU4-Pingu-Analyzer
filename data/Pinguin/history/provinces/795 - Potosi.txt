@@ -1,0 +1,12 @@
+owner = CLA
+controller = CLA
+add_core = CLA
+culture = aimara
+religion = inti
+base_tax = 4
+base_production = 2
+base_manpower = 3
+trade_goods = gold
+capital = "Potosi"
+is_city = yes
+discovered_by = high_american

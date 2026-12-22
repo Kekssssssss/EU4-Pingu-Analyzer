@@ -1,0 +1,22 @@
+country_decisions = {
+    hellenism_focus_choice = {
+        major = yes
+		color =  { 0 191 255 }
+        potential = {
+            religion = hellenism
+            NOT = { has_country_flag = made_hellenism_choice }
+        }
+        allow = {
+            stability = 2
+        }
+        effect = {
+            country_event = {
+                id = hellenism_choice.1
+            }
+            set_country_flag = made_hellenism_choice
+        }
+        ai_will_do = {
+			factor = 1
+		}
+    }
+}

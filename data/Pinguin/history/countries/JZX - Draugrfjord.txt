@@ -1,0 +1,33 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = norse
+religion = norse_pagan_reformed
+technology_group = high_american
+capital = 994	# Stadacona
+
+
+1424.1.1 = {
+	monarch = {
+		name = "Nils"
+		dynasty = "Borgson"
+		birth_date = 1392.1.1
+		adm = 2
+		dip = 4
+		mil = 6
+	}
+}
+
+1424.1.1 = {
+	heir = {
+		name = "Sven"
+		monarch_name = "Sven I"
+		dynasty = "Borgson"
+		birth_date = 1424.1.1
+		death_date = 1453.5.29
+		claim = 95
+		adm = 5
+		dip = 3
+		mil = 3
+	}
+}
+

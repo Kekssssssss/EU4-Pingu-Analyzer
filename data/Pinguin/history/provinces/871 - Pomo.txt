@@ -1,0 +1,12 @@
+owner = XQZ
+controller = XQZ
+add_core = XQZ
+culture = xibei
+religion = confucianism
+base_tax = 3
+base_production = 3
+base_manpower = 4
+trade_goods = grain
+capital = "Pomo"
+is_city = yes
+discovered_by = high_american

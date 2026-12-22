@@ -1,0 +1,13 @@
+owner = CRA
+controller = CRA
+add_core = CRA
+culture = patagonian
+religion = totemism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = cotton
+capital = "Pambu"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

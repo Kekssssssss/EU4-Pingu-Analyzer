@@ -112,7 +112,8 @@ export const TAG_NAMES = {
   TRS: { en: 'Transoxiana', de: 'Transoxanien' },
   OIR: { en: 'Oirat', de: 'Oiraten' },
   CRI: { en: 'Crimea', de: 'Krim' },
-  KRY: { en: 'Crimea', de: 'Krim' },
+  KRY: { en: 'Gilan', de: 'Gilan' },
+  CRI: { en: 'Crimea', de: 'Krim' },
   GOL: { en: 'Great Horde', de: 'Große Horde' },
   NOG: { en: 'Nogai', de: 'Nogai' },
   SIB: { en: 'Sibir', de: 'Sibir' },
@@ -848,8 +849,36 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+// EU4 tags whose filename in 00_countries.txt differs from their ingame localized name.
+const LOCALIZED_TAG_OVERRIDES = {
+  UKR: { en: 'Ruthenia', de: 'Ruthenien' },
+  MAM: { en: 'Mamluks', de: 'Mamluken' },
+  HSN: { en: 'Hisn Kayfa', de: 'Hisn Kayfa' },
+  TEU: { en: 'Teutonic Order', de: 'Deutscher Orden' },
+  PAP: { en: 'Papal State', de: 'Kirchenstaat' },
+  MOS: { en: 'Muscovy', de: 'Moskau' },
+  CAS: { en: 'Castile', de: 'Kastilien' },
+  VIJ: { en: 'Vijayanagar', de: 'Vijayanagar' },
+  SWI: { en: 'Switzerland', de: 'Schweiz' },
+  HES: { en: 'Hesse', de: 'Hessen' },
+  BYZ: { en: 'Byzantium', de: 'Byzanz' },
+  YUA: { en: 'Yuan', de: 'Yuan' },
+  TUN: { en: 'Tunis', de: 'Tunis' },
+  PLC: { en: 'Commonwealth', de: 'Polen-Litauen' },
+  MUG: { en: 'Mughals', de: 'Mogulreich' },
+  TIM: { en: 'Timurids', de: 'Timuriden' },
+  OIR: { en: 'Oirat', de: 'Oiraten' }
+};
+
 function getCountryName(country, activeDb, lang = 'en') {
   if (country.customName) return country.customName;
+  const loc = activeDb.categories?.localisation;
+  if (loc) {
+    if (loc[lang] && loc[lang][country.tag]) return loc[lang][country.tag];
+    if (loc.en && loc.en[country.tag]) return loc.en[country.tag];
+  }
+  const override = LOCALIZED_TAG_OVERRIDES[country.tag];
+  if (override) return override[lang] || override.en;
   if (activeDb.countryNames && activeDb.countryNames[country.tag]) {
     return activeDb.countryNames[country.tag];
   }
@@ -947,6 +976,9 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     const prof = clamp(country.armyProfessionalism, 0, 1);
     const profMod = staticMods.army_professionalism || { fire_damage: 0.10, shock_damage: 0.10, siege_ability: 0.20 };
     applyModMap(profMod, 'country', `Professionalism (${(prof * 100).toFixed(1)}%)`, prof);
+    if (prof >= 0.8) {
+      addMod('reserves_organisation', 0.50, 'country', 'Professionalism ≥ 80%');
+    }
   }
 
   // 3. Idea Groups & National Ideas
@@ -1273,11 +1305,26 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     }
     if (dep.overlord === country.tag) {
       const subFl = subjectFlByTag ? Number(subjectFlByTag.get(dep.subject) || 0) : 0;
+      const stDef = cats.subject_types?.[dep.type];
       let flat = 0;
       let sharePct = 0;
-      if (dep.type === 'vassal' || dep.type === 'client_vassal') { flat = 1; sharePct = 0.10; }
-      else if (dep.type === 'march' || dep.type === 'client_march') { flat = 1; sharePct = 0.20; }
-      else if (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony') { flat = 5; sharePct = 0; }
+      if (stDef && typeof stDef === 'object') {
+        sharePct = Number(stDef.forcelimit_to_overlord || 0);
+        for (const modKey of (stDef.overlord_modifiers || [])) {
+          const sm = staticMods[modKey];
+          if (sm && typeof sm.land_forcelimit === 'number') {
+            flat += sm.land_forcelimit;
+          }
+        }
+        // Colony flat bonus fallback if static modifier is not defined in loaded static_modifiers
+        if (flat === 0 && (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony')) {
+          flat = 5;
+        }
+      } else {
+        if (dep.type === 'vassal' || dep.type === 'client_vassal') { flat = 1; sharePct = 0.10; }
+        else if (dep.type === 'march' || dep.type === 'client_march') { flat = 1; sharePct = 0.20; }
+        else if (dep.type === 'colony' || dep.type === 'crown_colony' || dep.type === 'private_enterprise' || dep.type === 'self_governing_colony') { flat = 5; sharePct = 0; }
+      }
       if (flat > 0 || sharePct > 0) {
         subjectFlEntries.push({ tag: dep.subject, type: dep.type, value: flat + sharePct * subFl });
       }

@@ -1,0 +1,12 @@
+owner = ITZ
+controller = ITZ
+add_core = ITZ
+culture = lacandon
+religion = mesoamerican_religion
+base_tax = 1
+base_production = 3
+base_manpower = 2
+trade_goods = cocoa
+capital = "Jakaltek"
+is_city = yes
+discovered_by = high_american

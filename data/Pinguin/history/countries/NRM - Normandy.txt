@@ -1,0 +1,27 @@
+government = monarchy
+add_government_reform = feudalism_reform
+government_rank = 1
+technology_group = western
+primary_culture = normand
+add_accepted_culture = cosmopolitan_french
+religion = catholic
+capital = 168	# Caen
+
+1429.8.15 = {
+	monarch = {
+		name = "Henri IV"
+		dynasty = "de Dreux"
+		birth_date = 1413.8.16
+		adm = 4
+		dip = 3
+		mil = 4
+	}
+}
+
+1515.1.1 = { government = monarchy
+add_government_reform = autocracy_reform }
+
+1589.8.3 = { set_legacy_government = administrative_monarchy }
+
+1661.3.9 = { government = monarchy
+add_government_reform = autocracy_reform }

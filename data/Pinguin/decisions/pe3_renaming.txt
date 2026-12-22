@@ -1,0 +1,60 @@
+country_decisions = {
+
+	RenameBavaria = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_bayern_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			tag = BAV
+		}
+		allow = {
+			is_at_war = no
+			total_development = 1000
+		}
+		effect = {
+			set_country_flag = formed_bayern_flag
+			add_prestige = 25
+			override_country_name = GROSSBAYERN
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	RenameIreland = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			NOT = { has_country_flag = formed_renamedIreland_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			tag = IRE
+			religion = norse_pagan_reformed
+		}
+		allow = {
+			is_at_war = no
+			total_development = 1000
+		}
+		effect = {
+			set_country_flag = formed_renamedIreland_flag
+			add_prestige = 25
+			#override_country_name = KAISERREICHIRLAND
+			change_tag = DOM
+			#change_country_color = { color = { 0 100 0 } }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

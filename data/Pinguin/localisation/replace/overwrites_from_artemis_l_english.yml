@@ -1,0 +1,502 @@
+﻿l_english:
+
+#replace_artemis
+
+ LEADER_STATS_BASE:0 "$MIN|Y$ to $MAX|Y$ base pips from Tradition.\n"
+ LEADER_STATS_FIRE:0 "\n$VAL$ Fire Skill due to:\n"
+ LEADER_STATS_SHOCK:0 "\n$VAL$ Shock Skill due to:\n"
+ LEADER_STATS_MANNY:0 "\n$VAL$ Manuever Skill due to:\n"
+ LEADER_STATS_SIEGE:0 "\n$VAL$ Siege Skill due to:\n" 
+ LEADER_STATS_BLOCKAD:0 "\n$VAL$ Blockade Skill due to:\n"
+ POLICY_POSSIBLE:0 " "
+ aristocracy_ideas:0 "Aristocratic"
+ plutocracy_ideas:0 "Plutocratic"
+ innovativeness_ideas:0 "Innovative"
+ religious_ideas:0 "Religious"
+ spy_ideas:0 "Espionage"
+# diplomatic_ideas:0 "Diplomatic"
+ offensive_ideas:0 "Offensive"
+ defensive_ideas:0 "Defensive"
+ trade_ideas:0 "Trade"
+ economic_ideas:0 "Economic"
+ exploration_ideas:0 "Exploration"
+ naval_ideas:0 "Naval"
+ quality_ideas:0 "Quality"
+ quantity_ideas:0 "Quantity"
+ expansion_ideas:0 "Expansion"
+ administrative_ideas:0 "Administrative"
+ influence_ideas:0 "Influence"
+ humanist_ideas:0 "Humanist"
+ maritime_ideas:0 "Maritime"
+ philosopher:0 "Philosopher £adm£"
+ natural_scientist:0 "Natural Scientist £adm£"
+ artist:0 "Artist £adm£"
+ statesman:0 "Statesman £dip£"
+ treasurer:0 "Treasurer £adm£"
+ naval_reformer:0 "Naval Reformer £dip£"
+ army_reformer:0 "Army Reformer £mil£"
+ trader:0 "Trader £dip£"
+ theologian:0 "Theologian £adm£"
+ spymaster:0 "Spymaster £dip£"
+ colonial_governor:0 "Colonial Governor £dip£"
+ diplomat:0 "Diplomat £dip£"
+ master_of_mint:0 "Master of Mint £adm£"
+ navigator:0 "Navigator £dip£"
+ army_organiser:0 "Army Organizer £mil£"
+ commandant:0 "Commandant £mil£"
+ quartermaster:0 "Quartermaster £mil£"
+ recruitmaster:0 "Master Recruiter £mil£"
+ fortification_expert:0 "Military Engineer £mil£"
+ inquisitor:0 "Inquisitor £adm£"
+ grand_captain:0 "Grand Captain £mil£"
+ ALLOW_CLIENT_STATES:0 "Allow Client States" 
+ 
+ # Generic Mission Tree replaces
+ military_missions:0 "Military Missions"
+ 
+ #tooltip
+ ATTRITION_FROM_SUPPLY_LIMIT:0 "Supply Weight: $WEIGHT|Y$ / $SUPPLY|Y$ \nSupply Attrition: $VAL|R2%$\n\n"
+ REINFORCE_INFO_TEXT:4 "\nMax $VALUE|Y$ reinforcements per month.\n$LOCAL|Y$§Y%§! Local Reinforcement Rate \n$COUNTRY$$AND_FROM_LEADER$$AND_FROM_MERCENARY_COMPANY$ Country Bonuses"
+ MULTIPLICATIVE_ATTRITION:0 ""
+ 
+ ESTIMATE_ARIVAL:0 "$PROV$ arrival $DATE|G$."
+ MOVEMENT_LOCKED:0 "This army has moved more than §Y$AMT$%§! of the distance to the next province, and can no longer be stopped or redirected."
+ MOVEMENT_LOCKED_SPECIFIC:0 "§Y$UNITNAME$§! is movement locked."
+ 
+ UV_MANPOWER:0 ""
+ UV_REGIMENTS:0 ""
+ UV_LEADER:0 ""
+ 
+ UNIT_DESTINATION_LABEL:0 "§YDestination§!"
+ UNIT_DESTINATION_TEXT:0 "Final arrival in §Y$LOCATION$§! on $DATE|Y$."
+ 
+ THERE_WILL_BE_BATTLE:0 "$ATTACKER|Y$ vs $DEFENDER|Y$ on $DATE|G$"
+ 
+ CONDOTTIERI_UNIT:0 "(Condottieri)"
+ OFFERCONDOTTIERI_REQDES2:0 "\n$LEADERDESC$"
+ 
+ help_tooltip_click_on_map:0 "§G You can click the province you wish to interact with on the map§!"
+
+ PEACETITLE:0 "I've come to bargain"
+
+ FILTER_POS_OPINION:1 "§G+ Opinion§!"
+ FILTER_NEG_OPINION:1 "§R- Opinion§!"
+
+ SUBJECT_WARGOAL:0 "This is a $WHOS$ war goal"
+ CW_WARNSUBJECTS:1 "$ENEMY$ rule over $COUNTRY$"
+ CW_WARNALLIES2:0 " $ENEMY$ is allied with $COUNTRY$.\n"
+ CW_WARNGUARANTEED2:0 "$ENEMY$ is guaranteed by $COUNTRY$.\n"
+
+ WCRD_ATT:0 "\n§RThis is a war that they have started.§!"
+ WCRD_DEF:0 "\n§TThis is a defensive war, where we need to help our ally.§!"
+ WCRD_DEFENDER_OF_FAITH:1 "\n§MWe are the Defender of the Faith, and are obliged to protect them.\n§!"
+
+ POLICY_GROUP_IN_COLOR:0 " (+ $POLICY|R$ )"
+
+# artemis_ui
+
+ ############
+ PEACE_OFFER_POWER_PROJECTION_POS:0 "$TAG$ gains §G$VAL$§! PP Size. \n"
+ PEACE_OFFER_POWER_PROJECTION_NEG:0 "$TAG$ loses §R$VAL$§! PP Size. \n"
+
+ PEACEACCEPTOTHER_HEADER:0 "§HHerald from§!"
+ PEACEACCEPTOTHER_1:0 "$RECIPIENT$"
+ PEACEACCEPTOTHER_2:0 "$MONARCHTITLE$\n"
+ PEACEACCEPTOTHER_3:0 "§H$RECIPIENT$§! accepted peace with §H$ACTOR$§!"
+ PEACEACCEPTOTHER_4:0 ""
+ PEACEACCEPTOTHER_5:0 ""
+ PEACEACCEPTOTHER_6:0 "on the following terms:\n \n $TERMS$"
+
+ PEACEWEINVOLVED_HEADER:0 "§HHerald from§!"
+ PEACEWEINVOLVED_1:0 "$RECIPIENT$"
+ PEACEWEINVOLVED_2:0 "$MONARCHTITLE$\n"
+ PEACEWEINVOLVED_3:0 "§H$RECIPIENT$§! accepted peace with §H$ACTOR$§!"
+ PEACEWEINVOLVED_4:0 ""
+ PEACEWEINVOLVED_5:0 ""
+ PEACEWEINVOLVED_6:0 "on the following terms: \n \n $TERMS$"
+
+ PEACEWEACCEPT_HEADER:0 "$MESSENGER$"
+ PEACEWEACCEPT_1:0 "$MONARCHTITLE$\n"
+ PEACEWEACCEPT_2:0 " "
+ PEACEWEACCEPT_3:0 "we accepted a peace offer from §H$ACTOR$§!"
+ PEACEWEACCEPT_4:0 ""
+ PEACEWEACCEPT_5:0 "on the following terms: \n \n $TERMS$"
+
+ PEACEACCEPT_HEADER:0 "§HHerald from§!"
+ PEACEACCEPT_1:0 "$RECIPIENT$"
+ PEACEACCEPT_2:0 "$MONARCHTITLE$\n"
+ PEACEACCEPT_3:0 "§H$RECIPIENT$§! accepted our generous offer:"
+ PEACEACCEPT_4:0 ""
+ PEACEACCEPT_5:0 ""
+ PEACEACCEPT_6:0 "\n$TERMS$"
+
+ PEACEACCEPTENEMY_HEADER:0 "§HHerald from§!"
+ PEACEACCEPTENEMY_1:0 "$RECIPIENT$"
+ PEACEACCEPTENEMY_2:0 "$MONARCHTITLE$\n"
+ PEACEACCEPTENEMY_3:0 "§H$RECIPIENT$§! accepted peace with §H$ACTOR$§!"
+ PEACEACCEPTENEMY_4:0 ""
+ PEACEACCEPTENEMY_5:0 ""
+ PEACEACCEPTENEMY_6:0 "on the following terms: \n \n $TERMS$"
+ ### Most common down
+ SECEDE_PROVINCES:0 "§M$WHO$§! cedes §y$WHAT$§! to §T$TO$§!. \n\n"
+ CORE_RETURN:0 "§M$WHO$§! return cores §y$WHAT$§! to §L$TO$§!. \n\n"
+ CORE_GIVEUP:0 "§M$WHO$§! revoke cores on $WHAT$. \n\n"
+
+ WEANNEX:0 "§oFull Annexation.§! \n\n"
+ OTHERANNEX:0 "§oFull Annexation.§! \n\n"
+
+ COUNTRY_RELEASE:0 "§M$WHO$§! releases §m$WHAT$§!.\n"
+ RELEASED_COUNTRY_GUARANTEED:0 "They will be guaranteed by §T$WHO$§! for the duration of their truce.\n\n"
+ RELEASED_COUNTRIES_GUARANTEED:0 "These countries will be guaranteed by §T$WHO$§! for the duration of their truce.\n\n"
+ 
+ WAR_REPARATIONS_DESC:0 "§M$FROM$§! gibs monies to §T$TO$§! for $YEARS$ years. \n\n"
+ CONSOLIDATE_DEVELOPMENT_FROM_OTHER_NATION:0 "§A$STATE$§! will be pillaged by §T$TAKER$§!.\n\n"
+ PAY_CASH_TO:0 "§M$WHO$§! pays §Y$WHAT$§!¤ to §T$WHOM$§!. \n"
+ PAY_CASH_TO_MULTIPLE:0 "§M$WHO$§! pays §Y$WHAT$§!¤ to §T$WHOM$§! and their allies. \n"
+ GET_PART_OF_CASH:0 "§G$WHO$§! gets §Y$WHAT$§! ducats. \n"
+ PEACEOFFER_INFLATION:0 "$ACTIVE$ gains $INFLATION$ inflation. \n\n"
+ 
+ TRANSFER_TRADE_POWER_TO_DESC:0 "$FROM$ transfers $AMOUNT|Y%1$ Trade Power to $TO$. \n\n"
+ HUMILIATE_RIVAL_PEACE_DESC:0 "$FROM$ humiliated. \n\n"
+ ENFORCE_MILITARY_ACCESS:0 "$FROM$ gives Military Access to $TO$. \n\n"
+ ENFORCE_FLEET_BASING_RIGHTS:0 "$FROM$ gives Fleet Basing Rights to $TO$. \n\n"
+ 
+ 
+ TREATIES_TO_ANNUL:0 "§M$WHO$§! annuls treaties with §w$WHAT$§!. \n\n"
+ TREATIES_TO_ANNUL_DESC:0 "$WHO$ annuls treaties with $WHAT$: $LIST$."
+ 
+ 
+ GIVE_UP_CLAIMS_TOOLTIP:0 "$WHO$ and its subjects remove claims in $TARGET$. \n\n"
+ WHITE_PEACE:0 "§CWhite Peace.§!"
+ CONVERT_RELIGION:0 "$WHO$ converts to $RELIGION$. \n\n"
+ BECOME_VASSAL_2:0 "§M$WHO$§! becomes §yvassal§! of §T$BOSS$§!. \n\n"
+ BECOME_PROTECTORATE:0 "$WHO$ becomes §yprotectorate§y! of §M$BOSS$§!. \n\n"
+ BECOME_UNION:0 "$FIRST$ forms union over $SECOND$. \n\n"
+ 
+ 
+ VASSAL_GIVEUP:0 "$WHO$ ends overlordship over $WHAT$. \n\n"
+# COUNTRY_RELEASE:0 "$WHO$ releases $WHAT$. \n\n"
+ PAY_CASH:0 "$WHO$ pays $WHAT$ ducats. \n\n"
+
+ PEACE_EFFECT_PRESTIGE_MULTIPLE:0 "§T$WHO$§! and their allies gains $VALUE$ Prestige. \n"
+ PEACE_EFFECT_PRESTIGE:0 "§T$WHO$§! gains $VALUE$ Prestige. \n"
+ 
+ 
+ 
+ PEACE_EFFECTS_BADBOY:0 "$CASUS$ CB: $ACTIVE$ suffers $BADBOY$ AE. \n\n"
+ PEACE_DEFENDER_EFFECTS_BADBOY:0 "$ACTIVE$ suffers $BADBOY$ AE. \n\n"
+ PEACE_OFFER_POWER_COST:0 "Peace costs $WHO$ $COST|Y$£dip . \n\n"
+ PEACE_EFFECT_PRESTIGE_DISHONORABLE:0 "$WHO$ peaced out early and separately. \n $WHO$ gains $PRESTIGE$ Prestige. \n\n"
+ 
+ PEACE_EFFECT_AGGRESSIVE_EXP:0 "$WHO$ suffers $VALUE$ AE. \n\n"
+ PEACE_EFFECT_OVEREX:0 "$WHO$ suffers $VALUE$ overextension. \n"
+ SUBJECT_NEW_WAR:0 "$OVERLORD$ joins $SUBJECT$'s war against $LIST$. \n\n"
+ PEACE_GRANT_INDEPENDANCE:0 "$DEFENDER$ grants independence to $ATTACKER$. \n\n"
+ PEACE_DONT_GRANT_INDEPENDANCE:0 "§R$ATTACKER$ remains subject to $DEFENDER$.§! \n\n"
+ WHITE_PEACE_INDEPENDANCE:0 "White Peace. \n §R$ATTACKER$ remains subject to $DEFENDER$.§!\n\n"
+
+
+ ###### Declare war stuff
+ DECLWAROTHER_HEADER:0 ""
+ DECLWAROTHER_1:0 "......"
+ DECLWAROTHER_2:0 "$MONARCHTITLE$"
+ DECLWAROTHER_3:0 "§R$AGRESSOR$§!"
+ DECLWAROTHER_4:0 "declared war upon"
+ DECLWAROTHER_5:0 "§O$DEFENDER$§!"
+ DECLWAROTHER_6:0 "$CASUS$"
+
+ ###### Some of the joke lines
+ PERSONAL_UNION_WITH: "§Y$OTHER$§W's Ruler"
+ OFFERCONDOTTIERI_OFFDESC:0 "\n\n $RECIPIENT|Y$ gib $UPFRONT_PRICE|Y$¤ monies."
+ SELLSHIPS_OFFDESC:0 "$RECIPIENT$ gibs monies for worthless boats. §Y$PRICE$§!¤ monies."
+ EVTOPTA6327:0 "Mercantilism is TIGHT."
+ DIPLO_CALL_FOR_PEACE:0 "Plebs demand PIZZA: "
+ alert_call_to_peace_instant:0 "Plebs demand PIZZA!"
+ alert_call_to_peace_delayed:0 "The plebs are hungry! They cry out for PIZZA!"
+
+ ####### joke here is it should be "well" not "good"
+ building_university:0 "Center for Kids Who Can't Read Good"
+ obj_universities:0 "Multiple Centers for Kids Who Can't Read Good"
+ obj_universities_desc:0 "Own at least five Centers for Kids Who Can't Read Good."
+
+ ####### Age bonus
+ ab_transfer_vassal_wargoal:1 "Snake Claims"
+ ab_can_chain_claim:0 "Claim Bordering Claims"
+ CAN_TRANSFER_VASSAL_WARGOAL:1 "Allows '§YTransfer Subject§!' Peace Treaty at half cost"
+
+ #######
+ rajput_general.tooltip:1 "Born in the fire nation so he gains +§G1§! Fire pip."
+
+ ####### PP =  Power Projection
+ EXTRA_BONUS_GOOD_SMALL:0 "If you have at least $MAX$ PP Size you gain:\n"
+ EXTRA_BONUS_GOOD_SMALL_FACT:0 "\nDue to having at least $VAL|Y$ PP Size:\n"
+ EXTRA_BONUS_GOOD:0 "If you have at least $MAX$ PP Size you gain\n +1 £adm£\n +1 £dip£\n +1 £mil£"
+ EXTRA_BONUS_GOOD_FACT:0 "\nDue to having at least $VAL|Y$ PP Size:"
+ POWERPROJ_GOOD:0 "§G+1§! £adm£\n§G+1§! £dip£\n§G+1§! £mil£"
+ INSULTPOWERPROJECTIONGAIN:0 "We will gain $VALUE|Y$ PP Size"
+
+ ######## Clearly you are murdering the heirs as that was most likely tha cause back then
+ DISINHERIT_NOT_MONARCHY:0 "Only monarchies have balconies that allow heir-throwing!"
+ DISINHERIT_NOT_DURING_REGENCY:0 "It is not possible to throw an heir from a balcony during a Regency! WEAK!"
+ DISINHERIT_LOW_PRESTIGE:0 "Prestige needs to be at least $NEED|Y$ to be able to throw heirs from balconies."
+ DISINHERIT_PERFORM_IRO1:0 "Throw $HEIR|Y$ from a balcony and hope for a more capable heir.\nThis will give a hit of $PRESTIGE_HIT|R$ prestige from this action."
+ DISINHERITTITLE:0 "Throw from a balcony!"
+ DISINHERIT_NOT_HEIR:0 "You currently have no heir which can be thrown from a balcony!"
+ DISINHERIT_SUBJECT:0 "Cannot throw your overlord's heir from a balcony!"
+ DISINHERIT_PENDING_EVENT:0 "Cannot throw babbies from balconies while there are pending events!"
+ HEIR_DISINHERIT_HEADER:0 "Great throw! A new record!"
+ HEIR_DISINHERIT_2:0 "has been yeeted"
+ HEIR_DISINHERIT_3:0 "from our line of succession."
+ HEIR_DISINHERIT_4:0 "This has given us a new chance for future greatness."
+ HEIR_DISINHERIT_LOG:0 "We have thrown $HEIRNAME$ from a balcony."
+ COURT_Abdicate:0 "Abdicate"
+ COURT_Extend_Regency:0 "Extend Regency"
+ COURT_Support_Heir:0 "Support Heir"
+ COURT_Yeet:0 "Yeet"
+ COURT_Assign_Heir:0 "Assign Heir"
+
+ ####### Reminder that that age bonus ended and you should disable war taxes
+ age_of_reformation_desc:0 "§RDisable War Taxes!§! From East to West this is the age of religious conviction, debates and mass movements. In Europe Protestantism is entrenched while millenarianism takes hold of Iran and Syncretism shapes Indian society."
+
+ ####### Nice and condensed 
+ PIRATEHUNT_MISSION_DESC:0 "Hunting Pirates in §Y$NODE$§!"
+
+ ####### HRE screen
+ HRE_NUM_FREE_CITIES:0 "Free Cities: §G$NUM$§!"
+ HRE_MEMBER_STAT:0 "Princes: §G$NUM$§!"
+ ####### todo : implement these two
+ hre_shit_branch:0 "§RShit Branch§!\nGrants +1 elector slot. wow!\nGrants +3 free cities. double wow!"
+ reform_hre_branch:0 "§GThis is the way to revoke priviligea and reform HRE§!"¸
+ a_hint_heretic_princes: "The fastest way to see heretic princes §l if you are the emperor §! is to use diplomacy macrobuilder and check who can you enforce religion on"
+
+ ####### Bigger and better new heir window - i think 1.30 has reversed 1st and 2nd line
+ NEWHEIR_NAME_2:0 "$STATS$"
+ NEWHEIR_NAME_1:0 "§Y$COUNTRY$§! has a new heir. §G$PRONOUN$§! is:"
+
+ LEDGER_CASH:0 "Ducats"
+
+ ###### Generals must know their puzzles
+ DISMISS:0 "Force him to solve sudoku"
+ CV_MILITARY_DISMISS_LEADER_DIALOG_TITLE:0 "Confirm that you want $NAME$ to solve sudoku"
+ CV_MILITARY_DISMISS_LEADER_DIALOG_DESC:0 "This will force $NAME$ to solve sudoku.\n$DESC$"
+ CV_MILITARY_DISMISS_LEADER_NOTKING:0 "Rulers don't know how to solve sudokus."
+ CV_MILITARY_DISMISS_LEADER_NOTHEIR:0 "Heirs don't know how to solve sudokus. They can learn how to fly though."
+ CV_MILITARY_DISMISS_LEADER_NOTCOMM:0 "Comander is busy showing troops his amazing sudoku skills"
+
+ ####### Did vikkings yoink or pillage
+ PEACE_PILLAGE_CAPITAL_STATE:0 "Yoink §Y@$GIVERFLAG$§! dev for §Y@$TAKERFLAG$§! §Y$TAKERFLAG$§!"
+ CONFIRM_CONSOLIDATE_DEVELOPMENT_TEXT_FOR_ANOTHER:0 "§Y$NAME$§! gibs dev for $ACTUALTAKER$.\nMuch of the development lost will end up in our capital, some will be distributed amongst our other states, some will be lost.\n\n- gibz $DEVELOPMENT|Y$ development.\n- gainz $DEVGAINED|G$ development."
+ CONFIRM_CONSOLIDATE_DEVELOPMENT_TEXT:1 "\n§Y$NAME$§! gibs dev for our own needs.\nMuch of the development lost will end up in our capital, some will be distributed amongst our other states, some will be lost.\n\n- gibz $DEVELOPMENT|Y$ development.\n- gainz $DEVGAINED|G$ development."
+ CANNOT_CONCENTRATE_DEVELOPMENT_WRONG_SUBJECT_TYPE:0 "The following subjects cannot have their development stolen :\n - Colonial nations\n - Tributaries\n - Daimyos"
+
+ ######## For when memes are enabled
+ IcW_tool:0 "§lDo not Click§!\n§YShuba Duck only knows WAR§!"
+ IcW_tool2:0 "§lDo you mean "WAAAAAAAAAAOOWWWWWWW...?§!"
+
+ ######## Better native screen for 1.31
+ 1_native_advancement_desc:0 "Federal Constitution\n§GAll federation members will be integrated§!"
+ 2_native_advancement_desc:0 "Unified Warbands\n§GEnable join offensive wars§!"
+ 3_native_advancement_desc:0 "Mutual Trust\n§GMonthly Federation Favor Growth: §Y+0.10§!"
+ 4_native_advancement_desc:0 "Joint Grain Depots\n§GTribal Development Growth: §Y+0.02§!"
+ 5_native_advancement_desc:0 "Pax Americana\n§GLocal Goods Produced Modifier: §Y+10.0%§!"
+ 6_native_advancement_desc:0 "United Resistance\n§GAttrition for Enemies: §Y+1.00§!"
+ 7_native_advancement_desc:0 "Chartered Settlements\n§GSettle Cost: §Y-20.0%§!"
+ 8_native_advancement_desc:0 "Shared Knowledge\n§GInstitution Spread: §Y+20.0%§!"
+
+ ##### Did colors in red so easier to spot
+ EXCOMMUNICATED:0 "§RExcommunicated§!"
+ EXCOMMUNICATED_DESC:0 "§RThe Pope has seen fit to excommunicate this ruler. Neighboring Catholic countries can declare war without incurring the normal stability hits.§!"
+ IS_EXCOMMUNICATED:0 "§RIs excommunicated §!"
+
+ ####### No edicts titles so "No eddict" is correct everywhere
+ NO_EDICT:0 "§WNo Edict!§!"
+ NO_EDICT_PLAIN:0 "§WNo Edict Plain§!"
+
+ SHOCK_PHASE:0 "£icon_shock£ Shock"
+ FIRE_PHASE:0 "£icon_fire£ Fire"
+
+ ####### REstore buildings in provinceview
+ RESTORE_BUILDINGS_TEXT:0 "You scared buildings away \nClick here to call them back"
+
+ ##### Warning on declare war
+ WARN_NAVIES_OUT_OF_PORT:0 "§RSome of your navies are out of port!§!"
+ 
+ ######## Great project
+ SPEND_MANPOWER_TO_BOOST_PROGRESS:0 "Send §Y$NUMBER$§W children to do advanced math to bring the project forward by $DAYS|Y$ days"
+ SHIFT_SPEND_MANPOWER_TO_BOOST_PROGRESS:0 "§YShift + Click§! to send $NUMBER|Y$ children to do advanced math to bring the project forward by $DAYS|Y$ days"
+
+ ########## declare war cbs
+ cb_claim_desc:0 "$YEAR$"
+ cb_defection_desc:0 "$YEAR$"
+ cb_conquest_desc:0 "$YEAR$"
+ cb_core_desc:0 "$YEAR$"
+ cb_nationalist_desc:0 "null"
+ war_goal_take_province_desc:0 "$YEAR$"
+ nocasusbelli_desc:0 "~"
+ nocasusbelli:0 "No CB best CB"
+ 
+ ########### Artemis button
+ artemis_button_1:1 "Artemis UI Enabled      \n     Funny lines Enabled2    \n     Let them eat cake!!\n §R MONUMENTS ARE WIP §!"
+ button_artemis_ui:0 "artemis ddd"
+ 
+ ######### Recruit general ... Who shall lead
+ RECRUIT_GENERAL_IRO:1 "§YWho shall lead?§! for §Y$COST$§!£mil \n"
+ RECRUIT_ADMIRAL_IRO:1 "§YWho shall swim§! for §Y$COST$§!£dip \n"
+ CONFIRM_LEADER_DESC_GENERAL:0 "§RWho shall lead?§!\n\n This will cost $COST|-$!£mil ."
+ CONFIRM_LEADER_DESC_ADMIRAL:0 "§RWho shall swim?§!\n\nThis will cost §Y$COST$§!£dip ."
+ CONFIRM_LEADER_DESC_EXPLORER:0 "§RWho shall explore?§!\n\n This will cost §Y$COST$§!£dip ."
+ CONFIRM_LEADER_DESC_CONQ:0 "§RWho shall conquist?§!\n\n This will cost §Y$COST$§!£mil ."
+ CONFIRM_LEADER_TITLE:0 ""
+
+ PORT_BLOCKADE:0 "$WHO$ $TAX|0$ blockaded $VAL|0$"
+
+
+
+ ########## M O N U M E N T S
+ ############ £mil_1£ is a 1x1px file
+ forbidden_city_desc:0 "\n\n£great_project_forbidden_city£\n\n\n §R§!"
+ angkor_wat_desc:0 "\n\n£great_project_angkor_wat£\n\n\n §R§!"
+ petra_desc:0 "\n\n£great_project_petra£\n\n\n §R§!"
+ cologne_cathedral_desc:0 "\n\n£great_project_cologne_cathedral£\n\n\n §R§!"
+ kremlin_desc:1 "\n\n£great_project_kremlin£\n\n\n §R§!"
+ chichen_itza_desc:0 "\n\n£great_project_chichen_itza£\n\n\n §R§!"
+ himeji_castle_desc:0 "\n\n£great_project_himeji_castle£\n\n\n §R§!"
+ moai_desc:0 "\n\n£great_project_moai£\n\n\n §R§!"
+ stpeters_cathedral_desc:0 "\n\n£great_project_stpeters_cathedral£\n\n\n §R§!"
+ mount_fuji_desc:0 "\n\n£great_project_mount_fuji£\n\n\n §R§!"
+ tenochtitlan_desc:0 "\n\n£great_project_tenochtitlan£\n\n\n §R§!"
+ notre_dame_cathedral_desc:0 "\n\n£great_project_notre_dame_cathedral£\n\n\n §R§!"
+ shwedagon_pagoda_desc:0 "\n\n£great_project_shwedagon_pagoda£\n\n\n §R§!"
+ the_great_wall_of_china_desc:0 "\n\n£great_project_the_great_wall_of_china£\n\n\n §R§!"
+ ambras_castle_desc:0 "\n\n£great_project_ambras_castle£\n\n\n §R§!"
+ mesa_verde_desc:0 "\n\n£great_project_mesa_verde£\n\n\n §R§!"
+ taj_mahal_desc:0 "\n\n£great_project_taj_mahal£\n\n\n §R§!"
+ the_grand_palace_desc:0 "\n\n£great_project_the_grand_palace£\n\n\n §R§!"
+ bagan_temples_desc:0 "\n\n£great_project_bagan_temples£\n\n\n §R§!"
+ ait_benhaddou_desc:0 "\n\n£great_project_ait_benhaddou£\n\n\n §R§!"
+ registan_square_desc:0 "\n\n£great_project_registan_square£\n\n\n §R§!"
+ golden_temple_desc:0 "\n\n£great_project_golden_temple£\n\n\n §R§!"
+ jokhang_temple_desc:0 "\n\n£great_project_jokhang_temple£\n\n\n §R§!"
+ borobudur_temple_desc:0 "\n\n£great_project_borobudur_temple£\n\n\n §R§!"
+ temple_of_confucius_desc:0 "\n\n£great_project_temple_of_confucius£\n\n\n §R§!"
+ murud_janjira_desc:0 "\n\n£great_project_murud_janjira£\n\n\n §R§!"
+ pura_besakih_desc:0 "\n\n£great_project_pura_besakih£\n\n\n §R§!"
+ kanbawzathadi_palace_desc:0 "\n\n£great_project_kanbawzathadi_palace£\n\n\n §R§!"
+ pyramid_of_cheops_desc:0 "\n\n£great_project_pyramid_of_cheops£\n\n\n §R§!"
+ khami_ruins_desc:0 "\n\n£great_project_khami_ruins£\n\n\n §R§!"
+ prambanan_temple_desc:0 "\n\n£great_project_prambanan_temple£\n\n\n §R§!"
+ inukshuk_desc:0 "\n\n£great_project_inukshuk£\n\n\n §R§!"
+ fire_temple_of_ateshgah_desc:0 "\n\n£great_project_fire_temple_of_ateshgah£\n\n\n §R§!"
+ kiev_pechersk_lavra_desc:0 "\n\n£great_project_kiev_pechersk_lavra£\n\n\n §R§!"
+ pena_palace_desc:0 "\n\n£great_project_pena_palace£\n\n\n §R§!"
+ sankin_kotai_palaces_desc:0 "\n\n£great_project_sankin_kotai_palaces£\n\n\n §R§!"
+ mausoleum_at_halicarnassus_desc:0 "\n\n£great_project_mausoleum_at_halicarnassus£\n\n\n §R§!"
+ heddal_stave_church_desc:0 "\n\n£great_project_heddal_stave_church£\n\n\n §R§!"
+ belem_tower_desc:0 "\n\n£great_project_belem_tower£\n\n\n §R§!"
+ el_escorial_desc:0 "\n\n£great_project_el_escorial£\n\n\n §R§!"
+ potosi_desc:0 "\n\n£great_project_potosi£\n\n\n §R§!"
+ kaaba_desc:0 "\n\n£great_project_kaaba£\n\n\n §R§!"
+ holy_city_jerusalem_desc:0 "\n\n£great_project_holy_city_jerusalem£\n\n\n §R§!"
+ great_mosque_djenne_desc:0 "\n\n£great_project_great_mosque_djenne£\n\n\n §R§!"
+ imperial_city_hue_desc:0 "\n\n£great_project_imperial_city_hue£\n\n\n §R§!"
+ baiturrahman_grand_mosque_desc:0 "\n\n£great_project_baiturrahman_grand_mosque£\n\n\n §R§!"
+ bam_citadel_desc:0 "\n\n£great_project_bam_citadel£\n\n\n §R§!"
+ bara_katra_desc:0 "\n\n£great_project_bara_katra£\n\n\n §R§!"
+ bran_castle_desc:0 "\n\n£great_project_bran_castle£\n\n\n §R§!"
+ brandenburg_gate_desc:0 "\n\n£great_project_brandenburg_gate£\n\n\n §R§!"
+ buda_castle_desc:0 "\n\n£great_project_buda_castle£\n\n\n §R§!"
+ cahokia_desc:0 "\n\n£great_project_cahokia£\n\n\n §R§!"
+ cartagena_de_indias_desc:0 "\n\n£great_project_cartagena_de_indias£\n\n\n §R§!"
+ chan_chan_citadel_desc:0 "\n\n£great_project_chan_chan_citadel£\n\n\n §R§!"
+ doges_palace_desc:0 "\n\n£great_project_doges_palace£\n\n\n §R§!"
+ duomo_milano_desc:0 "\n\n£great_project_duomo_milano£\n\n\n §R§!"
+ dutch_polders_desc:0 "\n\n£great_project_dutch_polders£\n\n\n §R§!"
+ ellora_caves_desc:0 "\n\n£great_project_ellora_caves£\n\n\n §R§!"
+ erdene_zuu_desc:0 "\n\n£great_project_erdene_zuu£\n\n\n §R§!"
+ etchimiadzin_cathedral_desc:0 "\n\n£great_project_etchimiadzin_cathedral£\n\n\n §R§!"
+ fuerte_del_morro_desc:0 "\n\n£great_project_fuerte_del_morro£\n\n\n §R§!"
+ gomateshwara_statue_desc:0 "\n\n£great_project_gomateshwara_statue£\n\n\n §R§!"
+ chola_temples_desc:0 "\n\n£great_project_chola_temples£\n\n\n §R§!"
+ gyeongbok_palace_desc:0 "\n\n£great_project_gyeongbok_palace£\n\n\n §R§!"
+ hampi_desc:0 "\n\n£great_project_hampi£\n\n\n §R§!"
+ prague_desc:0 "\n\n£great_project_prague£\n\n\n §R§!"
+ holy_city_kairouan_desc:0 "\n\n£great_project_holy_city_kairouan£\n\n\n §R§!"
+ imam_hussein_al-abbas_desc:0 "\n\n£great_project_imam_hussein_al-abbas£\n\n\n §R§!"
+ kashi_vishwanath_desc:0 "\n\n£great_project_kashi_vishwanath£\n\n\n §R§!"
+ khajuraho_desc:0 "\n\n£great_project_khajuraho£\n\n\n §R§!"
+ kilwa_city_desc:0 "\n\n£great_project_kilwa_city£\n\n\n §R§!"
+ krakow_cloth_hall_desc:0 "\n\n£great_project_krakow_cloth_hall£\n\n\n §R§!"
+ maidan-e_naqsh-e_jahan_desc:0 "\n\n£great_project_maidan-e_naqsh-e_jahan£\n\n\n §R§!"
+ malbork_castle_desc:0 "\n\n£great_project_malbork_castle£\n\n\n §R§!"
+ malta_forts_desc:0 "\n\n£great_project_malta_forts£\n\n\n §R§!"
+ mehrangarh_fort_desc:0 "\n\n£great_project_mehrangarh_fort£\n\n\n §R§!"
+ nan_madoll_desc:0 "\n\n£great_project_nan_madoll£\n\n\n §R§!"
+ porcelain_tower_nanjing_desc:0 "\n\n£great_project_porcelain_tower_nanjing£\n\n\n §R§!"
+ qhapaq_nam_desc:1 "\n\n£great_project_qhapaq_nam£\n\n\n §R§!"
+ rila_monasteries_desc:0 "\n\n£great_project_rila_monasteries£\n\n\n §R§!"
+ churches_lalibela_desc:0 "\n\n£great_project_churches_lalibela£\n\n\n §R§!"
+ royal_palace_caserta_desc:0 "\n\n£great_project_royal_palace_caserta£\n\n\n §R§!"
+ san_antonio_missions_desc:0 "\n\n£great_project_san_antonio_missions£\n\n\n §R§!"
+ sankore_madrasah_desc:0 "\n\n£great_project_sankore_madrasah£\n\n\n §R§!"
+ santa_maria_del_fiore_desc:0 "\n\n£great_project_santa_maria_del_fiore£\n\n\n §R§!"
+ spiral_minaret_samarra_desc:0 "\n\n£great_project_spiral_minaret_samarra£\n\n\n §R§!"
+ sultan_ahmed_mosque_desc:0 "\n\n£great_project_sultan_ahmed_mosque£\n\n\n §R§!"
+ sun_temple_konarak_desc:0 "\n\n£great_project_sun_temple_konarak£\n\n\n §R§!"
+ swayambhunath_desc:0 "\n\n£great_project_swayambhunath£\n\n\n §R§!"
+ white_house_desc:0 "\n\n£great_project_white_house£\n\n\n §R§!"
+ tikal_desc:0 "\n\n£great_project_tikal£\n\n\n §R§!"
+ tiwanaku_desc:0 "\n\n£great_project_tiwanaku£\n\n\n §R§!"
+ tortuga_island_desc:0 "\n\n£great_project_tortuga_island£\n\n\n §R§!"
+ ulm_minster_great_project_desc:0 "\n\n£great_project_ulm_minster_great_project£\n\n\n §R§!"
+ walls_benin_desc:0 "\n\n£great_project_walls_benin£\n\n\n §R§!"
+ winter_palace_desc:0 "\n\n£great_project_winter_palace£\n\n\n §R§!"
+ zacatecas_mine_city_desc:0 "\n\n£great_project_zacatecas_mine_city£\n\n\n §R§!"
+
+#gov_modifiers
+
+ MODIFIER_ARTILLERY_BONUS_VS_FORT:0 " £1mil_1£ Artillery Bonus vs Fort"
+ MODIFIER_ARTILLERY_LEVELS_AVAILABLE_VS_FORT:0 " £mil_2£ Artillery Levels Available vs Fort"
+ MODIFIER_FIRE_DAMAGE:0 " £mil_2£ Land Fire damage "
+ MODIFIER_SHOCK_DAMAGE:0 " Shock Damage"
+ MODIFIER_FIRE_DAMAGE_RECIEVED:0 " Fire Damage Received"
+ LEADER_LAND_FIRE:0 " £mil_1£ Land Leader Fire"
+ LEADER_LAND_SHOCK:0 " Land Leader Shock"
+ MODIFIER_SIEGE_ABILITY:0 " £mil_0£ Siege Ability"
+ INFANTRY_POWER:0 " Infantry Combat Ability"
+ CAVALRY_POWER:0 " Cavalry Combat Ability"
+ ARTILLERY_POWER:0 " Artillery Combat Ability"
+ MODIFIER_DISCIPLINE:0 " Discipline"
+ MODIFIER_ALLOW_MERCENARY_DRILL:0 " Allow Mercenary units to Drill"
+ MODIFIER_ARMY_TRADITION_FROM_BATTLE:0 " Army Tradition From Battles"
+ HOSTILE_ATTRITION:0 " Attrition for Enemies"
+ MODIFIER_CAV_TO_INF_RATIO:0 " Cavalry to Infantry Ratio"
+ DEFENSIVENESS:0 " Fort Defense"
+ FORT_MAINTENANCE_MODIFIER:0 " Fort Maintenance"
+ MODIFIER_GARRISON_DAMAGE:0 " Garrison Army Damage"
+ MODIFIER_GARRISON_SIZE:0 " Garrison Size"
+ LAND_FORCELIMIT_MODIFIER:0 " Land Force Limit Modifier"
+ LAND_LEADER_MANEUVER:0 " Land Leader Maneuver"
+ LAND_MAINTENANCE_MODIFIER:0 " Land Maintenance Modifier"
+ MODIFIER_FREE_LEADER_POOL:0 " Leader(s) without Upkeep"
+ MANPOWER:0 " Manpower Increase"
+ MANPOWER_RECOVERY:0 " Manpower Recovery Speed"
+ MODIFIER_MANPOWER_IN_TRUE_FAITH_PROVINCES:0 " Manpower in True Faith provinces"
+ MERCENARY_COST:0 " Mercenary Cost"
+ MODIFIER_MERCENARY_DISCIPLINE:0 " Mercenary Discipline"
+ MODIFIER_MERCENARY_LEADER_ARMY_TRADITION:0 " Mercenary Leader Army Tradition Modifier"
+ MERC_MAINTENANCE_MODIFIER:0 " Mercenary Maintenance"
+ MODIFIER_MERCENARY_MANPOWER:1 " Mercenary Manpower"
+ LAND_MORALE:0 " Morale of Armies"
+ GLOBAL_MANPOWER:0 " National Manpower Modifier"
+ RECOVER_ARMY_MORALE_SPEED:0 " Recover Army Morale Speed"
+ REGIMENT_RECRUIT_SPEED:0 " Recruitment Time"
+ MODIFIER_REGIMENT_MANPOWER_USAGE:0 " Regiment Manpower Usage"
+ MODIFIER_REINFORCE_SPEED:0 " Reinforce Speed"
+ YEARLY_ARMY_TRADITION:0 " Yearly Army Tradition"
+ YEARLY_ARMY_TRADITION_DECAY:0 " Yearly Army Tradition Decay"
+ MODIFIER_MOVEMENT_SPEED:0 " Movement Speed"
+ MODIFIER_CAVALRY_FLANKING:0 " Cavalry Flanking Ability"
+ MODIFIER_SHOCK_DAMAGE_RECIEVED:0 " Shock Damage Received"
+ MODIFIER_MORALE_DAMAGE:0 " Morale Damage"
+ MODIFIER_MORALE_DAMAGE_RECIEVED:0 " Morale Damage Received"
+ MODIFIER_YEARLY_ARMY_PROFESSIONALISM:0 " Yearly Army Professionalism"

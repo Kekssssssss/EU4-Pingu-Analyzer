@@ -1,0 +1,11 @@
+owner = HOD
+controller = HOD
+add_core = HOD
+culture = kamchatkan
+religion = tengri_pagan_reformed
+base_tax = 1
+base_production = 2
+base_manpower = 1
+trade_goods = livestock
+capital = "Yarmanka"
+is_city = yes

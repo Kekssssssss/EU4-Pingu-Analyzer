@@ -1,0 +1,13 @@
+owner = QZX
+controller = QZX
+add_core = QZX
+culture = wu
+religion = confucianism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = grain
+capital = "Kumeyaay"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

@@ -79,6 +79,7 @@ const I18N = {
     colFireDmgRecv: 'Fire Dmg Recv.',
     colShockDmgRecv: 'Shock Dmg Recv.',
     colMoraleDmgRecv: 'Morale Dmg Recv.',
+    colResMoraleDmgRecv: 'Backline Morale Recv.',
     colInfCA: 'Inf. CA',
     colCavCA: 'Cav. CA',
     colArtCA: 'Art. CA',
@@ -239,6 +240,7 @@ const I18N = {
     colFireDmgRecv: 'Fire Dmg Recv.',
     colShockDmgRecv: 'Shock Dmg Recv.',
     colMoraleDmgRecv: 'Morale Dmg Recv.',
+    colResMoraleDmgRecv: 'Backline Morale Recv.',
     colInfCA: 'Inf. CA',
     colCavCA: 'Cav. CA',
     colArtCA: 'Art. CA',
@@ -507,6 +509,7 @@ const OVERVIEW_COLUMNS = {
   fireDmgRecv: { labelKey: 'colFireDmgRecv', getValue: (c) => Number(c.fireDmgRecv || 0), render: (c) => fmtSignedPct(c.fireDmgRecv), cls: (c) => getValueClass(c.fireDmgRecv, true) },
   shockDmgRecv: { labelKey: 'colShockDmgRecv', getValue: (c) => Number(c.shockDmgRecv || 0), render: (c) => fmtSignedPct(c.shockDmgRecv), cls: (c) => getValueClass(c.shockDmgRecv, true) },
   moraleDmgRecv: { labelKey: 'colMoraleDmgRecv', getValue: (c) => Number(c.moraleDmgRecv || 0), render: (c) => fmtSignedPct(c.moraleDmgRecv), cls: (c) => getValueClass(c.moraleDmgRecv, true) },
+  reserveMoraleDmgRecv: { labelKey: 'colResMoraleDmgRecv', getValue: (c) => -(Number(c.reservesOrganisation || 0)), render: (c) => fmtSignedPct(-(Number(c.reservesOrganisation || 0))), cls: (c) => getValueClass(-(Number(c.reservesOrganisation || 0)), true) },
   infCA: { labelKey: 'colInfCA', getValue: (c) => Number(c.infCA || 0), render: (c) => fmtSignedPct(c.infCA), cls: (c) => getValueClass(c.infCA) },
   cavCA: { labelKey: 'colCavCA', getValue: (c) => Number(c.cavCA || 0), render: (c) => fmtSignedPct(c.cavCA), cls: (c) => getValueClass(c.cavCA) },
   artCA: { labelKey: 'colArtCA', getValue: (c) => Number(c.artCA || 0), render: (c) => fmtSignedPct(c.artCA), cls: (c) => getValueClass(c.artCA) },
@@ -525,7 +528,7 @@ const OVERVIEW_SUBVIEWS = {
   military: [
     'forcelimit', 'armyTotal', 'morale', 'discipline', 'tactics',
     'fireDmg', 'shockDmg', 'moraleDmg',
-    'fireDmgRecv', 'shockDmgRecv', 'moraleDmgRecv',
+    'fireDmgRecv', 'shockDmgRecv', 'moraleDmgRecv', 'reserveMoraleDmgRecv',
     'infCA', 'cavCA', 'artCA',
     'siegeAbility', 'manpowerRecovery', 'armyTradition', 'armyProfessionalism', 'avgDrill'
   ],
@@ -1577,10 +1580,48 @@ function bindEvents() {
     if (file) handleSavegameFile(file);
   });
 
-  document.getElementById('btnLoadDemo').addEventListener('click', () => {
-    state.saveData = createDemoSaveData();
-    rebuildDatabasesAndRecalculate();
-    setSetupCollapsed(true);
+  document.getElementById('btnLoadDemo').addEventListener('click', async () => {
+    const demoPath = './test-saves/mp_Poland1523_01_02.eu4';
+    const demoName = 'mp_Poland1523_01_02.eu4';
+    const progWrap = document.getElementById('parseProgressWrap');
+    const progLabel = document.getElementById('parseProgressLabel');
+    const progPct = document.getElementById('parseProgressPct');
+    const progFill = document.getElementById('parseProgressFill');
+    const statusEl = document.getElementById('saveStatus');
+    const btn = document.getElementById('btnLoadDemo');
+
+    btn.disabled = true;
+    progWrap.classList.add('visible');
+    progLabel.textContent = `Loading ${demoName}...`;
+    progPct.textContent = '0%';
+    progFill.style.width = '0%';
+
+    try {
+      const res = await fetch(demoPath, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buf = await res.arrayBuffer();
+      const parsed = await parseSavegameFile(buf, demoName, (label, pct) => {
+        progLabel.textContent = label;
+        progPct.textContent = `${Math.round(pct)}%`;
+        progFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      });
+      parsed.isDemo = true;
+      state.saveData = parsed;
+      statusEl.className = 'status-badge status-ok';
+      statusEl.textContent = `Demo: ${demoName} (${parsed.date}, ${parsed.countries.length} nations)`;
+      rebuildDatabasesAndRecalculate();
+      setSetupCollapsed(true);
+    } catch (err) {
+      console.warn(`Could not load ${demoPath}, falling back to built-in demo data:`, err);
+      state.saveData = createDemoSaveData();
+      statusEl.className = 'status-badge status-ok';
+      statusEl.textContent = `Demo (${state.saveData.date}, ${state.saveData.countries.length} nations)`;
+      rebuildDatabasesAndRecalculate();
+      setSetupCollapsed(true);
+    } finally {
+      progWrap.classList.remove('visible');
+      btn.disabled = false;
+    }
   });
 
   // Step 2: Vanilla Folder

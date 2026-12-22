@@ -1,0 +1,12 @@
+owner = QXZ
+controller = QXZ
+add_core = QXZ
+culture = carib
+religion = hellenism
+base_tax = 5
+base_production = 3
+base_manpower = 3
+trade_goods = copper
+capital = "Suriname"
+is_city = yes
+discovered_by = high_american

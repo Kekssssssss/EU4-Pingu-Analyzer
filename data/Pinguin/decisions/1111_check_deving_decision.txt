@@ -1,0 +1,221 @@
+country_decisions = {
+
+    pingu_help_open = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            NOT = { has_country_flag = deving_ui_open }
+        }
+
+        allow = {
+            always = yes
+        }
+
+        effect = {
+            set_country_flag = deving_ui_open
+        }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_close = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        allow = {
+            always = yes
+        }
+
+        effect = {
+            clr_country_flag = deving_ui_open
+        }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_low_dev = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            NOT = { development = 15 }
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_low_dev_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_mid_dev = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            development = 15
+            NOT = { development = 30 }
+            NOT = { num_of_times_expanded_infrastructure = 2 }
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_mid_dev_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_no_infra = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            development = 15
+            NOT = { num_of_times_expanded_infrastructure = 1 }
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_no_infra_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_no_church = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            NOT = { development = 30 }
+            has_tax_building_trigger = no
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_no_church_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_prosperous = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            is_prosperous = yes
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_prosperous_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+
+    pingu_help_ramparts = {
+        major = yes
+        color = { 255 255 255 }
+
+        potential = {
+            has_country_flag = deving_ui_open
+        }
+
+        provinces_to_highlight = {
+            owned_by = ROOT
+            OR = {
+                has_building = ramparts
+                has_construction = ramparts
+            }
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = pingu_help_prosperous_ui
+                always = no
+            }
+        }
+
+        effect = { }
+
+        ai_will_do = {
+            factor = 0
+        }
+        ai_importance = 0
+    }
+}

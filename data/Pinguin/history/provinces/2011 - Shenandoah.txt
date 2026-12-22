@@ -1,0 +1,12 @@
+owner = ETO
+controller = ETO
+add_core = ETO
+culture = creek
+religion = totemism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = livestock
+capital = "Shenandoah"
+is_city = yes
+discovered_by = high_american

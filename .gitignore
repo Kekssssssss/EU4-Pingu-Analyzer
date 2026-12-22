@@ -1,6 +1,8 @@
-# Große Test-Savegames und Archive nicht versionieren
-test-saves/
+# Große Test-Savegames und Archive nicht versionieren (Demo-Savegame ausgenommen)
+test-saves/*
+!test-saves/mp_Poland1523_01_02.eu4
 *.eu4
+!test-saves/mp_Poland1523_01_02.eu4
 *.zip
 
 # System- & Editor-Dateien

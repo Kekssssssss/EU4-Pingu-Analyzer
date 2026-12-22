@@ -1,0 +1,12 @@
+owner = XZQ
+controller = XZQ
+add_core = XZQ
+culture = carib
+religion = animism
+base_tax = 4
+base_production = 4
+base_manpower = 3
+trade_goods = cloth
+capital = "Timon"
+is_city = yes
+discovered_by = high_american

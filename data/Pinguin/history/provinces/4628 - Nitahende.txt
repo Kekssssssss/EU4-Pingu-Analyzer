@@ -1,0 +1,13 @@
+owner = APA
+controller = APA
+add_core = APA
+culture = apache
+religion = totemism
+base_tax = 2
+base_production = 2
+base_manpower = 1
+trade_goods = cotton
+capital = "Nitahende"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

@@ -1,0 +1,12 @@
+owner = EOR
+controller = EOR
+add_core = EOR
+culture = aboriginal
+religion = animism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = unknown
+capital = "Waveroo"
+is_city = yes
+discovered_by = high_american

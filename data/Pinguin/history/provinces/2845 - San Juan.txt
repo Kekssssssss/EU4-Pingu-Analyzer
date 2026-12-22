@@ -1,0 +1,13 @@
+owner = KUE
+controller = KUE
+add_core = KUE
+culture = mapuche
+religion = totemism
+base_tax = 5
+base_production = 3
+base_manpower = 5
+trade_goods = wool
+capital = "San Juan"
+is_city = yes
+discovered_by = high_american
+ = 20

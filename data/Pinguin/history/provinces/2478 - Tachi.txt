@@ -1,0 +1,12 @@
+owner = QZX
+controller = QZX
+add_core = QZX
+culture = wu
+religion = confucianism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = cotton
+capital = "Tachi"
+is_city = yes
+discovered_by = high_american

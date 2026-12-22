@@ -1,0 +1,12 @@
+owner = CCQ
+controller = CCQ
+add_core = CCQ
+culture = patagonian
+religion = totemism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = cotton
+capital = "Patagonia Oriental"
+is_city = yes
+discovered_by = high_american

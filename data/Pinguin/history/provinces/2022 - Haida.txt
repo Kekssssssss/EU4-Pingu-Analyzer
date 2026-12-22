@@ -1,0 +1,12 @@
+owner = YKT
+controller = YKT
+add_core = YKT
+culture = yokuts
+religion = totemism
+base_tax = 3
+base_production = 2
+base_manpower = 2
+trade_goods = tobacco
+capital = "Haida"
+is_city = yes
+discovered_by = high_american

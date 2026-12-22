@@ -1,0 +1,7 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = old_egyptian
+religion = kemetism
+technology_group = high_american
+capital = 2509
+

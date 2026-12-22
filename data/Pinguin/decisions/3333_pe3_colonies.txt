@@ -1,0 +1,73 @@
+country_decisions = {
+    colonist_venture = {
+		major = yes
+		color =   { 255 127 36 }
+		potential = {
+			ai = no
+			#OR = {
+			#	has_idea = quest_for_the_new_world
+			#	has_idea = additional_colonists
+			#}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		allow = {
+			dip_tech = 5
+			NOT = {
+				has_country_modifier = "colonist_venture"
+			}
+			#OR = {
+			#	full_idea_group = exploration_ideas
+			#	full_idea_group = expansion_ideas
+			#}
+		}
+		effect = {
+            add_adm_power = -25
+            add_dip_power = -25
+			create_explorer = { tradition = 50 }
+			clr_country_flag = colonist_venture_decision
+			set_country_flag = colonist_venture_decision
+			add_country_modifier = {
+				name = "colonist_venture"
+				duration = 7300
+			}
+		}
+	}
+	
+    colonial_venture = {
+		major = yes
+		color =   { 255 127 36 }
+		potential = {
+			ai = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		allow = {
+			dip_tech = 5
+			treasury = 250
+			NOT = {
+				has_country_modifier = "colonial_venture"
+			}
+			#OR = {
+			#	full_idea_group = exploration_ideas
+			#	full_idea_group = expansion_ideas
+			#}
+		}
+		effect = {
+			add_treasury = -150
+            add_adm_power = -50
+            add_dip_power = -50
+            add_mil_power = -50
+			create_explorer = { tradition = 50 }
+			create_conquistador = { tradition = 50 }
+			clr_country_flag = colonial_venture_decision
+			set_country_flag = colonial_venture_decision
+			add_country_modifier = {
+				name = "colonial_venture"
+				duration = 7300
+			}
+		}
+	}
+}

@@ -1,0 +1,20 @@
+government = monarchy
+add_government_reform = female_new_world_state
+primary_culture = atlantean
+religion = hellenism
+technology_group = high_american
+capital = 2890	# Marajo
+
+1424.1.1 = {
+	monarch = {
+		name = "Sofia"
+		dynasty = "Apollonid"
+		birth_date = 1392.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+		female = yes
+	}
+}
+
+

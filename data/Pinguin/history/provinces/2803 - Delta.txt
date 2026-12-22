@@ -1,0 +1,16 @@
+owner = QJZ
+controller = QJZ
+add_core = QJZ
+culture = carib
+religion = hellenism
+base_tax = 4
+base_production = 4
+base_manpower = 5
+trade_goods = wool
+capital = "Delta"
+is_city = yes
+discovered_by = high_american
+add_permanent_province_modifier = {
+    name = plain_estuary_modifier
+    duration = -1
+}

@@ -1,0 +1,12 @@
+owner = ZNI
+controller = ZNI
+add_core = ZNI
+culture = pueblo
+religion = totemism
+base_tax = 2
+base_production = 2
+base_manpower = 1
+trade_goods = tobacco
+capital = "Chiricahua"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,12 @@
+owner = ZQX
+controller = ZQX
+add_core = ZQX
+culture = togoku
+religion = shinto
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = tobacco
+capital = "Opata"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,13 @@
+owner = ZXJ
+controller = ZXJ
+add_core = ZXJ
+culture = old_egyptian
+religion = kemetism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = grain
+capital = "Satuskhdin"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

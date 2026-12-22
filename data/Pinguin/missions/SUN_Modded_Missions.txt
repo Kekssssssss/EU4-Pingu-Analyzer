@@ -1,0 +1,626 @@
+﻿sun_modded_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+    potential = {
+        tag = SUN
+    }
+    has_country_shield = yes
+
+    sun_modded_mission_1 = {
+        icon = mission_oceania_build_army_mission
+        position = 1
+        required_missions = { }
+
+        provinces_to_highlight = {
+        }
+
+        trigger = {
+            num_of_generals = 1
+            army_size_percentage = 1
+        }
+
+        effect = {
+            2690 = { add_permanent_claim = ROOT }
+            4792 = { add_permanent_claim = ROOT }
+            631 = { add_permanent_claim = ROOT }
+
+            surabaya_area = {
+                add_permanent_claim = ROOT
+            }
+            east_java_area = {
+                add_permanent_claim = ROOT
+            }
+
+            add_country_modifier = {
+                name = sun_modifier_1
+                duration = 7300
+            }
+        }
+    }
+
+    sun_modded_mission_2 = {
+        icon = mission_invade_island
+        position = 2
+        required_missions = { sun_modded_mission_1 }
+
+        provinces_to_highlight = {
+            OR = {
+                province_id = 628
+                province_id = 629
+            }
+            OR = {
+                NOT = { owned_by = ROOT }
+                NOT = { is_core = ROOT }
+                local_autonomy = 30
+            }
+        }
+
+        trigger = {
+            628 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+            629 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+        }
+
+        effect = {
+            makassar_area = {
+                add_permanent_claim = ROOT
+            }
+            south_sulawesi_area = {
+                add_permanent_claim = ROOT
+            }
+
+            add_country_modifier = {
+                name = sun_modifier_2
+                duration = 9125
+            }
+        }
+    }
+
+    sun_modded_mission_3 = {
+        icon = mng_tame_china_sorrow
+        position = 3
+        required_missions = { sun_modded_mission_2 }
+
+        provinces_to_highlight = {
+            OR = {
+                area = makassar_area
+                area = south_sulawesi_area
+            }
+            NOT = {
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+        }
+
+        trigger = {
+            num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                OR = {
+                    area = makassar_area
+                    area = south_sulawesi_area
+                }
+                value = 6
+            }
+        }
+
+        effect = {
+            visayas_area = {
+                add_permanent_claim = ROOT
+            }
+            west_mindanao_area = {
+                add_permanent_claim = ROOT
+            }
+            mindanao_area = {
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+}
+
+sun_modded_slot_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = SUN
+	}
+	has_country_shield = yes
+
+	sun_develop_cities_modded = {
+		icon = mission_develop_the_capital
+		required_missions = { }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 624
+				province_id = 4791
+				province_id = 630
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 20 }
+				NOT = { religion = ROOT }
+			}
+		}
+		trigger = {
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			624 = {
+				owned_by = ROOT
+				development = 20
+				religion = ROOT
+			}
+			4791 = {
+				owned_by = ROOT
+				development = 20
+				religion = ROOT
+			}
+			630 = {
+				owned_by = ROOT
+				development = 20
+				religion = ROOT
+			}
+		}
+		effect = {
+			630 = {
+				change_province_name = "Jayakerta"
+				rename_capital = "Jayakerta"
+			}
+			4791 = {
+				center_of_trade = 1
+			}
+			if = {
+				limit = {
+					NOT = { tag = BAN }
+					NOT = { tag = CRB }
+				}
+				country_event = {
+					id = flavor_sun.2
+				}
+			}
+			else_if = {
+				limit = {
+					tag = BAN
+				}
+				624 = {
+					add_base_tax = 2
+					add_base_production = 2
+					add_base_manpower = 2
+				}
+			}
+			else_if = {
+				limit = {
+					tag = CRB
+				}
+				4791 = {
+					add_base_tax = 2
+					add_base_production = 2
+					add_base_manpower = 2
+				}
+			}
+		}
+	}
+
+	sun_modded_mission_4 = {
+		icon = mam_harness_spice_trade
+		position = 2
+		required_missions = {  }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			OR = {
+				num_of_colonists = 2
+				dip_tech = 10
+			}
+		}
+		effect = {
+			add_country_modifier = {
+                name = sun_modifier_3
+                duration = 10950
+            }
+		}
+	}
+
+	sun_modded_mission_5 = {
+		icon = mission_mnd_maj_cloves
+		position = 3
+		required_missions = { sun_modded_mission_4 }
+		provinces_to_highlight = {
+            OR = {
+                area = molluca_area
+                area = spice_islands_area
+            }
+            NOT = {
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+        }
+
+        trigger = {
+            num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                OR = {
+                    area = molluca_area
+                    area = spice_islands_area
+                }
+                value = 6
+            }
+        }
+		effect = {
+			add_years_of_income = 1.5
+		}
+	}
+
+	sun_modded_mission_6 = {
+		icon = mission_rb_conquer_bengal
+		position = 4
+		required_missions = { sun_modded_mission_3 sun_modded_mission_5 }
+		provinces_to_highlight = {
+			area = northern_polynesia_area
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 15 }
+			}
+		}
+		trigger = {
+			northern_polynesia_area = {
+				type = all
+				owned_by = ROOT
+				development = 15
+			}
+		}
+		effect = {
+			add_years_of_owned_provinces_production_income = {
+				years = 5
+				trigger = {
+					OR = {
+						trade_goods = spices
+						trade_goods = cloves
+					}
+				}
+				custom_tooltip = MONOPOLY_INCOME_SUNDA_DESC
+			}
+		}
+	}
+
+}
+
+sun_modded_slot_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = SUN
+	}
+	has_country_shield = yes
+
+	sun_modded_mission_7 = {
+		icon = mission_censorate
+		position = 1
+		required_missions = {  }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			stability = 3
+
+			custom_trigger_tooltip = {
+				tooltip = sun_advisors_level_3_tt
+				employed_advisor = {
+					category = ADM
+					skill = 3
+				}
+				employed_advisor = {
+					category = DIP
+					skill = 3
+				}
+				employed_advisor = {
+					category = MIL
+					skill = 3
+				}
+			}
+
+			is_in_deficit = no
+			NOT = { num_of_loans = 1 }
+		}
+		effect = {
+			add_mercantilism = 10
+			add_prestige = 15
+		}
+	}
+
+	sun_modded_mission_8 = {
+		icon = mission_iron_and_copper
+		position = 2
+		required_missions = { sun_modded_mission_7 sun_develop_cities_modded }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				OR = {
+					trade_goods = copper
+					trade_goods = iron
+				}
+				development = 20
+				value = 2
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = sun_perma_modifier_1
+				duration = -1
+			}
+		}
+	}
+
+	sun_modded_mission_9 = {
+		icon = mission_patronize_local_gods
+		position = 3
+		required_missions = { sun_modded_mission_8 }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			OR = {
+				any_ally = {
+					religion_group = dharmic
+					total_development = ROOT
+				}
+				total_development = 1300
+			}
+			any_owned_province = {
+				trade_goods = fish
+				development = 15
+				controlled_by = owner
+			}
+			
+		}
+		effect = {
+			country_event = {
+				id = malay_event_modded.1
+			}
+		}
+	}
+
+	sun_modded_mission_10 = {
+		icon = mission_invade_maharashtra
+		position = 5
+		required_missions = { sun_modded_mission_9 sun_modded_mission_6 }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			OR = {
+				trading_part = {
+					trade_goods = grain
+					value = 0.1
+				}
+				trading_part = {
+					trade_goods = livestock
+					value = 0.1
+				}
+				trading_part = {
+					trade_goods = cloth
+					value = 0.1
+				}
+			}
+		}
+		effect = {
+
+			country_event_with_option_insight = {
+				id = malay_event_modded.2
+
+				option_1 = "
+					custom_tooltip = sun_option_grain_tt
+					add_country_modifier = {
+						name = sun_perma_mod_6
+						duration = -1
+					}
+				"
+				option_2 = "
+					custom_tooltip = sun_option_livestock_tt
+					add_country_modifier = {
+						name = sun_perma_mod_7
+						duration = -1
+					}
+				"
+				option_3 = "
+				custom_tooltip = sun_option_cloth_tt
+					add_country_modifier = {
+						name = sun_perma_mod_8
+						duration = -1
+					}
+				"
+				option_4 = "
+					add_dip_power = 50
+				"
+				option_5 = "
+					custom_tooltip = sun_option_bonus_tt
+					add_country_modifier = {
+						name = sun_perma_mod_9
+						duration = -1
+					}
+				"
+			}
+		}
+	}
+
+}
+
+sun_modded_slot_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = SUN
+	}
+	has_country_shield = yes
+
+	sun_modded_mission_11 = {
+		icon = mission_protect_jain_communities
+		position = 1
+		required_missions = {  }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = obj_convert_10_provinces_tooltip
+				check_variable = { which = num_converted_religion value = 10 }
+			}
+		}
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+	}
+
+	sun_modded_mission_12 = {
+		icon = mission_the_tamil_trade_guilds
+		position = 2
+		required_missions = { sun_modded_mission_11 }
+		provinces_to_highlight = {
+			area = makassar_area
+			NOT = {
+				AND = {
+					owned_by = ROOT
+					culture = sundanese
+				}
+			}
+		}
+		trigger = {
+			OR = {
+				AND = {
+					accepted_culture = sulawesi
+					accepted_culture = moluccan
+				}
+				OR = {
+					primary_culture = sulawesi
+					primary_culture = moluccan
+				}
+				num_of_owned_provinces_with = {
+					area = makassar_area
+					culture = sundanese
+					value = 4
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = sun_perma_modifier_2
+				duration = -1
+			}
+		}
+	}
+
+	sun_modded_mission_13 = {
+		icon = mission_conquer_orissa_vij
+		position = 4
+		required_missions = { sun_modded_mission_12 }
+
+		provinces_to_highlight = {
+		}
+
+		trigger = {
+			OR = {
+				adm_tech = 16
+				tag = MSA
+				tag = CRB
+			}
+		}
+
+		effect = {
+			custom_tooltip = sun_modded_mission_13_reward_tt
+
+			if = {
+				limit = { tag = CRB }
+				add_country_modifier = {
+					name = sun_perma_mod_3
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = { tag = MSA }
+				add_country_modifier = {
+					name = sun_perma_mod_4
+					duration = -1
+				}
+			}
+			else = {
+				add_adm_power = 200
+				add_dip_power = 200
+				add_mil_power = 200
+			}
+		}
+	}
+
+}
+
+sun_modded_slot_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = SUN
+	}
+	has_country_shield = yes
+
+	sun_modded_mission_14 = {
+		icon = mng_inward_perfection
+		position = 3
+		required_missions = { sun_modded_mission_12 }
+		provinces_to_highlight = {
+		}
+		trigger = {
+			development_in_provinces = {
+				value = 600
+				region = moluccas_region
+			}
+		}
+		effect = {
+			zhejiang_area = {
+                add_permanent_claim = ROOT
+            }
+            jiangxi_area = {
+                add_permanent_claim = ROOT
+            }
+		}
+	}
+
+	sun_modded_mission_15 = {
+		icon = mission_crisis_ming_dynasty
+		position = 4
+		required_missions = { sun_modded_mission_14 }
+		provinces_to_highlight = {
+			OR = {
+				area = zhejiang_area
+				area = jiangxi_area
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		trigger = {
+			zhejiang_area = {
+				type = all
+				owned_by = ROOT
+			}
+			jiangxi_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = sun_perma_mod_5
+				duration = -1
+			}
+		}
+	}
+
+}

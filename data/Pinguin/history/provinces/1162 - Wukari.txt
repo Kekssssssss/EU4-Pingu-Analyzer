@@ -1,0 +1,12 @@
+owner = ZZZ
+controller = ZZZ
+add_core = ZZZ
+culture = hausa
+religion = shamanism
+base_tax = 2
+base_production = 4
+base_manpower = 3
+trade_goods = unknown
+capital = "Wukari"
+is_city = yes
+discovered_by = sub_saharan

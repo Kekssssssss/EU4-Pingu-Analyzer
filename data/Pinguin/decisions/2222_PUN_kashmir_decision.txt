@@ -1,0 +1,34 @@
+country_decisions = {
+    PUN_dressed_in_kashmir = {
+        major = yes
+        color =  { 0 191 255 }
+        potential = {
+            tag = PUN
+            has_country_flag = pun_dressed_in_kashmir_unlocked
+        }
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = PUN_kashmir_cooldown_tt
+                OR = {
+                    NOT = {
+                        has_country_flag = pun_kashmir_cooldown
+                    }
+                    had_country_flag = {
+                        flag = pun_kashmir_cooldown
+                        days = 3650
+                    }
+                }
+            }
+        }
+        effect = {
+            clr_country_flag = pun_kashmir_cooldown
+            set_country_flag = pun_kashmir_cooldown
+            country_event = {
+                id = punjab_modded_event.8
+            }
+        }
+        ai_will_do = {
+            factor = 0
+        }
+    }
+}

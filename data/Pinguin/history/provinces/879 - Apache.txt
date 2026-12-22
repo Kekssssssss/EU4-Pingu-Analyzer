@@ -1,0 +1,12 @@
+owner = ZNI
+controller = ZNI
+add_core = ZNI
+culture = pueblo
+religion = totemism
+base_tax = 2
+base_production = 1
+base_manpower = 2
+trade_goods = tobacco
+capital = "Apache"
+is_city = yes
+discovered_by = high_american

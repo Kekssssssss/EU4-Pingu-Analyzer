@@ -1,0 +1,18 @@
+government = monarchy
+add_government_reform = feudalism_reform
+technology_group = eastern
+religion = catholic
+primary_culture = ruthenian
+capital = 4541	# Drohobycz
+
+1420.1.1 = {
+	monarch = {
+		name = "Stanislaw"
+		monarch_name = "Stanislaw I"
+		dynasty = "Piast"
+		birth_date = 1400.1.1
+		dip = 3
+		adm = 2
+		mil = 3
+	}
+}

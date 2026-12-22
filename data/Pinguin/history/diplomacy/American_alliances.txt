@@ -1,0 +1,7 @@
+# End of Cuzco-Calchaqui Union
+union = {
+	first = CSU
+	second = CCQ
+	start_date = 1419.8.16
+	end_date = 1437.12.9
+}

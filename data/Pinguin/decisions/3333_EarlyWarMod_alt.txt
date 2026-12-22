@@ -1,0 +1,40 @@
+country_decisions = {
+
+	#IndependenceWar = {
+	#	major = yes
+	#	color =   { 255 127 36 }
+	#	potential = {
+	#		ai = no
+	#		NOT = { has_country_flag = fought_independence }
+	#	}
+	#	provinces_to_highlight = {
+	#	}
+	#	allow = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = viper_dont_die
+	#		}
+	#		#NOT = { is_year = 1450 }
+	#	}
+	#	effect = {
+	#		add_country_modifier = {
+	#			name = independence_warrior
+	#			duration = 3650
+	#		}
+	#		add_country_modifier = {
+	#			name = independence_warrior_2
+	#			duration = 14600
+	#		}
+	#		capital_scope = {
+	#			add_province_modifier = {
+	#				name = independence_warrior_3
+	#				duration = 14600
+	#			}
+	#		}
+	#		set_country_flag = fought_independence
+	#	}
+	#	ai_will_do = {
+	#		factor = 0
+	#	}
+	#	ai_importance = 0
+	#}
+}

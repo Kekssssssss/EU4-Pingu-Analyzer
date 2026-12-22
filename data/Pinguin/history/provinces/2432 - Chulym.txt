@@ -1,0 +1,15 @@
+owner = YUK
+controller = YUK
+add_core = YUK
+culture = tungus
+religion = animism
+base_tax = 2
+base_production = 3
+base_manpower = 1
+trade_goods = livestock
+capital = "Chulym"
+is_city = yes
+discovered_by = KAS
+discovered_by = muslim
+discovered_by = ottoman
+discovered_by = nomad_group

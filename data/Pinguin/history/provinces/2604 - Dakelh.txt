@@ -1,0 +1,12 @@
+owner = CNK
+controller = CNK
+add_core = CNK
+culture = chinook
+religion = totemism
+base_tax = 3
+base_production = 2
+base_manpower = 2
+trade_goods = tobacco
+capital = "Dakelh"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,14 @@
+#1089 - Wiradjuri
+
+culture = gamilaraay
+religion = animism
+capital = "Wiradjuri"
+trade_goods = unknown
+hre = no
+base_tax = 3 
+base_production = 3
+base_manpower = 2
+owner = EOR
+controller = EOR
+add_core = EOR
+discovered_by = aboriginal_tech

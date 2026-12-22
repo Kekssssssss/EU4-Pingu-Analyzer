@@ -1,0 +1,323 @@
+namespace = arab_persian_alliance
+
+country_event = {
+    id = arab_persian_alliance.1
+    title = arab_persian_alliance.1.t
+    desc = arab_persian_alliance.1.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.1.a # ally Persia
+        trigger = {
+            PER = { exists = yes }
+            NOT = { is_rival = ROOT }
+            ROOT = { NOT = { is_rival = PREV } }
+        }
+
+        
+        set_country_flag = arb_chose_persia
+
+        PER = {
+            country_event = {
+                id = arab_persian_alliance.2
+                days = 1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.1.b # ally Eranshahr
+        trigger = {
+            ERS = { exists = yes }
+            NOT = { is_rival = ROOT }
+            ROOT = { NOT = { is_rival = PREV } }
+        }
+
+        
+        set_country_flag = arb_chose_eranshahr
+
+        ERS = {
+            country_event = {
+                id = arab_persian_alliance.3
+                days = 1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.1.c # ally Mamluks
+        trigger = {
+            MAM = { exists = yes }
+            NOT = { is_rival = ROOT }
+            ROOT = { NOT = { is_rival = PREV } }
+        }
+
+        
+        set_country_flag = arb_chose_mameluks
+
+        MAM = {
+            country_event = {
+                id = arab_persian_alliance.4
+                days = 1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.1.e # ally Hisn Kayfa / Ayyubids
+        trigger = {
+            HSN = { exists = yes }
+            NOT = { is_rival = ROOT }
+            ROOT = { NOT = { is_rival = PREV } }
+        }
+
+        
+        set_country_flag = arb_chose_ayyubids
+
+        HSN = {
+            country_event = {
+                id = arab_persian_alliance.5
+                days = 1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.1.f # ally Ethiopia
+        trigger = {
+            ETH = { exists = yes }
+            NOT = { is_rival = ROOT }
+            ROOT = { NOT = { is_rival = PREV } }
+        }
+
+        
+        set_country_flag = arb_chose_ethiopia
+
+        ETH = {
+            country_event = {
+                id = arab_persian_alliance.6
+                days = 1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.1.g # Alone
+        ai_chance = {
+            factor = 100
+        }
+
+        set_country_flag = arb_chose_self
+        add_country_modifier = {
+            name = arabian_self_reliance
+            duration = -1
+        }
+    }
+}
+
+country_event = {
+    id = arab_persian_alliance.2
+    title = arab_persian_alliance.2.t
+    desc = arab_persian_alliance.2.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.2.a # Accept
+        ai_chance = {
+            factor = 100
+        }
+
+        add_country_modifier = {
+            name = persia_alliance_arabia
+            duration = -1
+        }
+
+        FROM = {
+            add_country_modifier = {
+                name = arab_alliance_persia
+                duration = -1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.2.b # Refuse
+        
+
+        FROM = {
+            clr_country_flag = arb_chose_persia
+            country_event = {
+                id = arab_persian_alliance.1
+                days = 1
+            }
+        }
+    }
+}
+
+country_event = {
+    id = arab_persian_alliance.3
+    title = arab_persian_alliance.3.t
+    desc = arab_persian_alliance.3.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.3.a # Accept
+        ai_chance = {
+            factor = 100
+        }
+
+        add_country_modifier = {
+            name = eranshahr_alliance_arabia
+            duration = -1
+        }
+
+        FROM = {
+            add_country_modifier = {
+                name = arab_alliance_eranshahr
+                duration = -1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.3.b # Refuse
+        
+
+        FROM = {
+            clr_country_flag = arb_chose_eranshahr
+            country_event = {
+                id = arab_persian_alliance.1
+                days = 1
+            }
+        }
+    }
+}
+
+country_event = {
+    id = arab_persian_alliance.4
+    title = arab_persian_alliance.4.t
+    desc = arab_persian_alliance.4.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.4.a # Accept
+        ai_chance = {
+            factor = 100
+        }
+
+        add_country_modifier = {
+            name = mamluks_alliance_arabia
+            duration = -1
+        }
+
+        FROM = {
+            add_country_modifier = {
+                name = arab_alliance_mamluks
+                duration = -1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.4.b # Refuse
+        
+
+        FROM = {
+            clr_country_flag = arb_chose_mameluks
+            country_event = {
+                id = arab_persian_alliance.1
+                days = 1
+            }
+        }
+    }
+}
+
+country_event = {
+    id = arab_persian_alliance.5
+    title = arab_persian_alliance.5.t
+    desc = arab_persian_alliance.5.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.5.a # Accept
+        ai_chance = {
+            factor = 100
+        }
+
+        add_country_modifier = {
+            name = ayyubids_alliance_arabia
+            duration = -1
+        }
+
+        FROM = {
+            add_country_modifier = {
+                name = arab_alliance_ayyubids
+                duration = -1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.5.b # Refuse
+        
+
+        FROM = {
+            clr_country_flag = arb_chose_ayyubids
+            country_event = {
+                id = arab_persian_alliance.1
+                days = 1
+            }
+        }
+    }
+}
+
+country_event = {
+    id = arab_persian_alliance.6
+    title = arab_persian_alliance.6.t
+    desc = arab_persian_alliance.6.d
+    picture = PRINCE_BISHOP_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = arab_persian_alliance.6.a # Accept
+        ai_chance = {
+            factor = 100
+        }
+
+        add_country_modifier = {
+            name = ethiopia_alliance_arabia
+            duration = -1
+        }
+
+        FROM = {
+            add_country_modifier = {
+                name = arab_alliance_ethiopia
+                duration = -1
+            }
+        }
+    }
+
+    option = {
+        name = arab_persian_alliance.6.b # Refuse
+        
+
+        FROM = {
+            clr_country_flag = arb_chose_ethiopia
+            country_event = {
+                id = arab_persian_alliance.1
+                days = 1
+            }
+        }
+    }
+}

@@ -1,0 +1,1130 @@
+namespace = customisation
+
+country_event = {
+    id = customisation.1
+    title = customisation.1.t
+    desc = customisation.1.d
+    picture = customization_event_picture
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { NOT = { has_country_flag = customisation_init } }
+            set_country_flag = customisation_init
+            set_variable = { which = customisation_clicks value = 0 }
+        }
+    }
+
+    # ===== TIER 1 =====
+
+    # A1
+    option = {
+        name = customisation.1.a
+        trigger = {
+            NOT = { has_country_flag = picked_a1 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_a1 duration = -1 }
+        set_country_flag = picked_a1
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # B1
+    option = {
+        name = customisation.1.b
+        trigger = {
+            NOT = { has_country_flag = picked_b1 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b1 duration = -1 }
+        set_country_flag = picked_b1
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # C1
+    option = {
+        name = customisation.1.c
+        trigger = {
+            NOT = { has_country_flag = picked_c1 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c1 duration = -1 }
+        set_country_flag = picked_c1
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # D1
+    option = {
+        name = customisation.1.d1
+        trigger = {
+            NOT = { has_country_flag = picked_d1 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_d1 duration = -1 }
+        set_country_flag = picked_d1
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # ===== TIER 2 =====
+
+    # A2
+    option = {
+        name = customisation.1.e
+        trigger = {
+            OR = { has_country_flag = picked_a1 has_country_flag = picked_b1 }
+            NOT = { has_country_flag = picked_a2 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_a2 duration = -1 }
+        set_country_flag = picked_a2
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # B2
+    option = {
+        name = customisation.1.f
+        trigger = {
+            OR = { has_country_flag = picked_a1 has_country_flag = picked_b1 }
+            NOT = { has_country_flag = picked_b2 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b2 duration = -1 }
+        set_country_flag = picked_b2
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # C2
+    option = {
+        name = customisation.1.g
+        trigger = {
+            OR = { has_country_flag = picked_c1 has_country_flag = picked_d1 }
+            NOT = { has_country_flag = picked_c2 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c2 duration = -1 }
+        set_country_flag = picked_c2
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # D2
+    option = {
+        name = customisation.1.h
+        trigger = {
+            OR = { has_country_flag = picked_c1 has_country_flag = picked_d1 }
+            NOT = { has_country_flag = picked_d2 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_d2 duration = -1 }
+        set_country_flag = picked_d2
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # ===== TIER 3 (GATES) =====
+
+    # A3
+    option = {
+        name = customisation.1.i
+        trigger = {
+            OR = { spy_ideas = 7 maritime_ideas = 7 }
+            OR = { has_country_flag = picked_a2 has_country_flag = picked_b2 }
+            NOT = { has_country_flag = picked_a3 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_a3 duration = -1 }
+        set_country_flag = picked_a3
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # B3
+    option = {
+        name = customisation.1.j
+        trigger = {
+            OR = { has_country_flag = picked_a2 has_country_flag = picked_b2 }
+            NOT = { has_country_flag = picked_b3 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b3 duration = -1 }
+        if = {
+            limit = {
+                OR = { religious_ideas = 7 theocracy_gov_ideas = 7 }
+            }
+            add_country_modifier = { name = customisation_modifier_pinguin_b3_bonus duration = -1 }
+        }
+        set_country_flag = picked_b3
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # C3
+    option = {
+        name = customisation.1.k
+        trigger = {
+            OR = { has_country_flag = picked_c2 has_country_flag = picked_d2 }
+            NOT = { has_country_flag = picked_c3 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c3 duration = -1 }
+        if = {
+            limit = {
+                OR = { humanist_ideas = 7 plutocracy_ideas = 7 }
+            }
+            add_country_modifier = { name = customisation_modifier_pinguin_c3_bonus duration = -1 }
+        }
+        set_country_flag = picked_c3
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # D3
+    option = {
+        name = customisation.1.l
+        trigger = {
+            OR = { court_ideas = 7 influence_ideas = 7 }
+            OR = { has_country_flag = picked_c2 has_country_flag = picked_d2 }
+            NOT = { has_country_flag = picked_d3 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_d3 duration = -1 }
+        set_country_flag = picked_d3
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # ===== TIER 4 =====
+
+    option = {
+        name = customisation.1.m
+        trigger = {
+            OR = {
+                has_country_flag = picked_b3
+                has_country_flag = picked_a3
+            }
+            
+            NOT = { has_country_flag = picked_b4 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b4 duration = -1 }
+        set_country_flag = picked_b4
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    option = {
+        name = customisation.1.n
+        trigger = {
+            OR = {
+                has_country_flag = picked_c3
+                has_country_flag = picked_d3
+            }
+            
+            NOT = { has_country_flag = picked_c4 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c4 duration = -1 }
+        set_country_flag = picked_c4
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # ===== TIER 5 =====
+
+    option = {
+        name = customisation.1.o
+        trigger = {
+            OR = {
+                has_country_flag = picked_b4
+                has_country_flag = picked_c4
+            }
+            NOT = { has_country_flag = picked_b5 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b5 duration = -1 }
+        set_country_flag = picked_b5
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    option = {
+        name = customisation.1.p
+        trigger = {
+            OR = {
+                has_country_flag = picked_b4
+                has_country_flag = picked_c4
+            }
+            NOT = { has_country_flag = picked_c5 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c5 duration = -1 }
+        set_country_flag = picked_c5
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    # ===== TIER 6 =====
+
+    option = {
+        name = customisation.1.q
+        trigger = {
+            has_country_flag = picked_b5
+            NOT = { has_country_flag = picked_b6 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        add_country_modifier = { name = customisation_modifier_pinguin_b6 duration = -1 }
+        if = {
+            limit = {
+                NOT = { total_development = 500 }
+            }
+            add_country_modifier = { name = customisation_modifier_pinguin_b6_bonus duration = -1 }
+        }
+        set_country_flag = picked_b6
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    option = {
+        name = customisation.1.r
+        trigger = {
+            has_country_flag = picked_c5
+            NOT = { has_country_flag = picked_c6 }
+            NOT = { check_variable = { which = customisation_clicks value = 6 } }
+        }
+        ai_chance = { factor = 1000 }
+        add_country_modifier = { name = customisation_modifier_pinguin_c6 duration = -1 }
+        if = {
+            limit = {
+                NOT = { total_development = 500 }
+            }
+            add_country_modifier = { name = customisation_modifier_pinguin_c6_bonus duration = -1 }
+        }
+        set_country_flag = picked_c6
+        hidden_effect = {
+            change_variable = { which = customisation_clicks value = 1 }
+
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = customisation_clicks value = 6 } }
+                }
+                country_event = { id = customisation.5 }
+            }
+        }
+    }
+
+    option = {
+        name = customisation.1.show_more
+        country_event = { id = customisation.2 }
+    }
+
+    option = {
+        name = customisation.1.close
+    }
+}
+
+
+country_event = {
+    id = customisation.2
+    title = customisation.2.t
+    desc = customisation.2.d
+    picture = customization_event_picture
+    is_triggered_only = yes
+
+    option = {
+        name = customisation.2.a
+        country_event = {
+            id = customisation.1
+        }
+    }
+    option = {
+        name = customisation.2.b
+
+        # ===== TIER 1 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d1
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 2 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d2
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 3 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_b3_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b3_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_c3_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c3_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d3
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 4 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b4
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b4
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c4
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c4
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 5 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b5
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b5
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c5
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c5
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 6 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b6
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b6
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_b6_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b6_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c6
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c6
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_c6_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c6_bonus
+                    duration = -1
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = customisation.3
+    title = customisation.3.t
+    desc = customisation.3.d
+    picture = USA_EXPLORERS_eventPicture
+
+    trigger = {
+        has_idea = global_empire
+        NOT = { has_country_flag = customisation_exploration_extra_clicks }
+    }
+
+    mean_time_to_happen = {
+        days = 30
+    }
+
+    immediate = {
+        set_country_flag = customisation_exploration_extra_clicks
+    }
+
+    option = {
+        name = customisation.3.a
+        custom_tooltip = extra_clicks_tt
+        change_variable = {
+            which = customisation_clicks
+            value = -2
+        }
+    }
+}
+
+country_event = {
+    id = customisation.4
+    title = customisation.4.t
+    desc = customisation.4.d
+    picture = TRIBUTE_TO_TATARS_eventPicture
+
+    trigger = {
+        has_idea = marcher_lords
+        NOT = { has_country_flag = customisation_influence_extra_clicks }
+    }
+
+    mean_time_to_happen = {
+        days = 30
+    }
+
+    immediate = {
+        set_country_flag = customisation_influence_extra_clicks
+    }
+
+    option = {
+        name = customisation.4.a
+        custom_tooltip = extra_clicks_tt
+        change_variable = {
+            which = customisation_clicks
+            value = -2
+        }
+    }
+}
+
+country_event = {
+    id = customisation.5
+    title = customisation.5.t
+    desc = customisation.5.d
+    picture = customization_event_picture
+    is_triggered_only = yes
+
+    option = {
+        name = customisation.5.a
+        country_event = {
+            id = customisation.1
+        }
+    }
+
+    option = {
+        name = customisation.5.b
+
+        # ===== TIER 1 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c1
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d1
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d1
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 2 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c2
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d2
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d2
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 3 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_a3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_a3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_b3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_b3_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b3_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c3
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_c3_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c3_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_d3
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_d3
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 4 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b4
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b4
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c4
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c4
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 5 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b5
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b5
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c5
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c5
+                    duration = -1
+                }
+            }
+        }
+
+
+        # ===== TIER 6 =====
+
+        if = {
+            limit = {
+                has_country_flag = picked_b6
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b6
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_b6_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_b6_bonus
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_flag = picked_c6
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c6
+                    duration = -1
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                has_country_modifier = customisation_modifier_pinguin_c6_bonus
+            }
+            tooltip = {
+                add_country_modifier = {
+                    name = customisation_modifier_pinguin_c6_bonus
+                    duration = -1
+                }
+            }
+        }
+    }
+
+}
+

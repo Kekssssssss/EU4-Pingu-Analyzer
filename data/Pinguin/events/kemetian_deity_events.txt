@@ -1,0 +1,189 @@
+namespace = kemetism_deity
+
+country_event = {
+	id = kemetism_deity.1
+	title = kemetism_deity.1.t
+	desc = kemetism_deity.1.desc
+	picture = ra_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_ra_blessing }
+		NOT = { had_country_flag = { flag = ra_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = ra
+		}
+	}
+	option = {
+		name = kemetism_deity.1.a
+		add_prestige_or_monarch_power = {
+            amount = 25
+        }
+		if = {
+			limit = { has_personal_deity = ra }
+			add_country_modifier = {
+				name = kemetism_ra_blessing
+				duration = 3650
+			}
+			set_country_flag = ra_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = kemetism_deity.2
+	title = kemetism_deity.2.t
+	desc = kemetism_deity.2.desc
+	picture = kemet_pyramid_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_osiris_blessing }
+		NOT = { had_country_flag = { flag = osiris_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = osiris
+		}
+	}
+	option = {
+		name = kemetism_deity.2.a
+		create_general = { tradition = 60 }
+		if = {
+			limit = { has_personal_deity = osiris }
+			add_country_modifier = {
+				name = kemetism_osiris_blessing
+				duration = 3650
+			}
+			set_country_flag = osiris_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = kemetism_deity.3
+	title = kemetism_deity.3.t
+	desc = kemetism_deity.3.desc
+	picture = isis_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_isis_blessing }
+		NOT = { had_country_flag = { flag = isis_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = isis
+		}
+	}
+	option = {
+		name = kemetism_deity.3.a
+		add_inflation = -1
+		if = {
+			limit = { has_personal_deity = isis }
+			add_country_modifier = {
+				name = kemetism_isis_blessing
+				duration = 3650
+			}
+			set_country_flag = isis_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = kemetism_deity.4
+	title = kemetism_deity.4.t
+	desc = kemetism_deity.4.desc
+	picture = kemet_army_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_ptah_blessing }
+		NOT = { had_country_flag = { flag = ptah_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = ptah
+		}
+	}
+	option = {
+		name = kemetism_deity.4.a
+		add_years_of_income = 0.15
+		if = {
+			limit = { has_personal_deity = ptah }
+			add_country_modifier = {
+				name = kemetism_ptah_blessing
+				duration = 3650
+			}
+			set_country_flag = ptah_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = kemetism_deity.5
+	title = kemetism_deity.5.t
+	desc = kemetism_deity.5.desc
+	picture = kemet_building_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_bastet_blessing }
+		NOT = { had_country_flag = { flag = bastet_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = bastet
+		}
+	}
+	option = {
+		name = kemetism_deity.5.a
+		add_dip_power = 75
+		if = {
+			limit = { has_personal_deity = bastet }
+			add_country_modifier = {
+				name = kemetism_bastet_blessing
+				duration = 3650
+			}
+			set_country_flag = bastet_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = kemetism_deity.6
+	title = kemetism_deity.6.t
+	desc = kemetism_deity.6.desc
+	picture = kemet_army_2_event_picture
+	trigger = {
+		religion = kemetism
+		NOT = { has_country_modifier = kemetism_sekhmet_blessing }
+		NOT = { had_country_flag = { flag = sekhmet_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = sekhmet
+		}
+	}
+	option = {
+		name = kemetism_deity.6.a
+		add_yearly_manpower = 0.5
+		if = {
+			limit = { has_personal_deity = sekhmet }
+			add_country_modifier = {
+				name = kemetism_sekhmet_blessing
+				duration = 3650
+			}
+			set_country_flag = sekhmet_recent_blessing
+		}
+	}
+}

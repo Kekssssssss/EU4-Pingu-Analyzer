@@ -1,0 +1,17 @@
+#Nsenga
+
+owner = RZW
+controller = RZW
+add_core = RZW
+culture = nyasa
+religion = shamanism #Fetishism
+capital = "Nsenga"
+is_city = yes
+base_manpower = 2
+trade_goods = livestock
+hre = no
+base_tax = 2
+base_production = 3
+discovered_by = central_african
+
+1572.1.1 = { discovered_by = POR }

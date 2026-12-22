@@ -1,0 +1,7 @@
+government = republic
+add_government_reform = irish_high_republic
+government_rank = 3
+technology_group = western
+religion = norse_pagan_reformed
+primary_culture = irish
+capital = 4118	# Cork

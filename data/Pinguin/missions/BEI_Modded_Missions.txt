@@ -1,0 +1,503 @@
+﻿bei_modded_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+    potential = { tag = BEI }
+    has_country_shield = yes
+
+    bei_modded_mission_1 = {
+        icon = mission_grand_bengali_shipyards
+        position = 1
+        required_missions = {  }
+        provinces_to_highlight = {
+            
+        }
+        trigger = {
+            num_of_admirals = 1
+            army_size_percentage = 1
+        }
+        effect = {
+            639 = { add_permanent_claim = ROOT }
+            2707 = { add_permanent_claim = ROOT }
+            4800 = { add_permanent_claim = ROOT }
+            4801 = { add_permanent_claim = ROOT }
+            kutai_area = { add_permanent_claim = ROOT }
+            add_country_modifier = {
+                name = bei_modifier_1
+                duration = 7300
+            }
+        }
+    }
+
+    bei_modded_mission_2 = {
+        icon = mission_a_million_rice_fields
+        position = 2
+        required_missions = { bei_modded_mission_1 }
+        provinces_to_highlight = {
+            OR = {
+                province_id = 639
+                province_id = 2707
+                province_id = 4800
+                province_id = 4801
+                area = kutai_area
+            }
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = {
+            639 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+            2707 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+            4800 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+            4801 = {
+                owned_by = ROOT
+                is_core = ROOT
+                NOT = { local_autonomy = 30 }
+            }
+        }
+        effect = {
+            kalimantan_area = { add_permanent_claim = ROOT }
+            south_sumatra_area = { add_permanent_claim = ROOT }
+            jambi_area = { add_permanent_claim = ROOT }
+            620 = { add_permanent_claim = ROOT }
+            add_country_modifier = {
+                name = bei_modifier_2
+                duration = 9125
+            }
+        }
+    }
+
+    bei_modded_mission_3 = {
+        icon = mission_jawal_silver_mine
+        position = 3
+        required_missions = { bei_modded_mission_2 }
+        provinces_to_highlight = {
+            OR = {
+                area = jambi_area
+                province_id = 620
+                province_id = 622
+                province_id = 623
+                province_id = 2678
+            }
+            NOT = {
+                owned_by = ROOT
+            }
+        }
+        trigger = {
+            620 = {
+				owned_by = ROOT
+			}
+            622 = {
+				owned_by = ROOT
+			}
+            623 = {
+				owned_by = ROOT
+			}
+            2678 = {
+				owned_by = ROOT
+			}
+            jambi_area = {
+				type = all
+				owned_by = ROOT
+			}
+        }
+        effect = {
+            central_sumatra_area = { add_permanent_claim = ROOT }
+            north_sumatra_area = { add_permanent_claim = ROOT }
+            batak_area = { add_permanent_claim = ROOT }
+            minangkabau_area = { add_permanent_claim = ROOT }
+        }
+    }
+
+}
+
+bei_modded_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+    potential = { tag = BEI }
+    has_country_shield = yes
+
+    bei_modded_mission_4 = {
+        icon = mission_jungle
+        position = 2
+        required_missions = {  }
+        provinces_to_highlight = {
+            province_id = 4803
+            OR = {
+                NOT = { owned_by = ROOT }
+                NOT = { development = 15 }
+            }
+        }
+        trigger = {
+            4803 = {
+                owned_by = ROOT
+                development = 15
+            }
+        }
+        effect = {
+            2706 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+            2708 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+        }
+    }
+
+    bei_modded_mission_5 = {
+        icon = mission_gawans_madrasar
+        position = 3
+        required_missions = { bei_modded_mission_4 }
+        provinces_to_highlight = {
+            OR = { province_id = 2706 province_id = 2708 }
+        }
+        trigger = {
+            2706 = {
+                owned_by = ROOT
+                OR = {
+                    has_building = workshop
+                    has_building = counting_house
+                }
+                OR = {
+                    has_building = temple
+				    has_building = cathedral
+                }
+            }
+            2708 = {
+                owned_by = ROOT
+                OR = {
+                    has_building = workshop
+                    has_building = counting_house
+                }
+                OR = {
+                    has_building = temple
+				    has_building = cathedral
+                }
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = bei_modifier_3
+                duration = 7300
+            }
+        }
+    }
+
+    bei_modded_mission_6 = {
+        icon = mam_hormuz_straits
+        position = 4
+        required_missions = { bei_modded_mission_3 bei_modded_mission_5 }
+        provinces_to_highlight = {
+            province_id = 620
+        }
+        trigger = {
+            620 = {
+                owned_by = ROOT
+                OR = {
+                    has_building = fort_15th
+                    has_building = fort_16th
+                    has_building = fort_17th
+                    has_building = fort_18th
+                }
+            }
+        }
+        effect = {
+            johor_area = { add_permanent_claim = ROOT }
+            malacca_area = { add_permanent_claim = ROOT }
+            add_country_modifier = {
+                name = bei_perma_mod_1
+                duration = -1
+            }
+        }
+    }
+
+    bei_modded_mission_16 = {
+        icon = mission_indian_ocean_supremacy
+        position = 5
+        required_missions = { bei_modded_mission_6 }
+        provinces_to_highlight = {
+            OR = { area = johor_area area = malacca_area }
+            NOT = { owned_by = ROOT }
+        }
+        trigger = {
+            johor_area = {
+                type = all
+                owned_by = ROOT
+            }
+            malacca_area = {
+                type = all
+                owned_by = ROOT
+            }
+        }
+        effect = {
+            malaya_area = { add_permanent_claim = ROOT }
+            north_malaya_area = { add_permanent_claim = ROOT }
+            tenasserim_area = { add_permanent_claim = ROOT }
+        }
+    }
+
+}
+
+bei_modded_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+    potential = { tag = BEI }
+    has_country_shield = yes
+
+    bei_modded_mission_7 = {
+        icon = mission_south_indian_trade
+        position = 1
+        required_missions = {  }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            OR = {
+                num_of_light_ship = 30
+                num_of_galley = 30
+            }
+        }
+        effect = {
+        custom_tooltip = bei_modded_mission_7_reward_tt
+
+        if = {
+            limit = { num_of_light_ship = 30 }
+            add_country_modifier = {
+                name = bei_modifier_4
+                duration = 7300
+            }
+        }
+
+        if = {
+            limit = { num_of_galley = 30 }
+            add_country_modifier = {
+                name = bei_modifier_5
+                duration = 7300
+            }
+        }
+    }
+    }
+
+    bei_modded_mission_8 = {
+        icon = yem_coffee
+        position = 2
+        required_missions = { bei_modded_mission_7 }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                trade_goods = incense
+                development = 15
+                value = 2
+            }
+        }
+        effect = {
+            add_years_of_income = 2
+        }
+    }
+
+    bei_modded_mission_9 = {
+        icon = qng_high_qing_era
+        position = 3
+        required_missions = { bei_modded_mission_8 }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            OR = {
+                any_ally = {
+                    culture_group = east_asian
+                    total_development = ROOT
+                }
+                total_development = 1300
+            }
+            any_owned_province = {
+                trade_goods = chinaware
+                development = 15
+            }
+        }
+        effect = {
+            custom_tooltip = bei_modded_mission_9_reward_tt
+            country_event = { id = malay_event_modded.3 }
+        }
+    }
+
+    bei_modded_mission_10 = {
+        icon = mng_expand_bogue
+        position = 5
+        required_missions = { bei_modded_mission_9 bei_modded_mission_6 }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                NOT = { local_autonomy = 1 }
+                OR = {
+                    has_building = shipyard
+                    has_building = grand_shipyard
+                }
+                OR = {
+                    has_building = coastal_defence
+                    has_building = naval_battery
+                }
+                value = 40
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = bei_perma_mod_2
+                duration = -1
+            }
+        }
+    }
+
+}
+
+bei_modded_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+    potential = { tag = BEI }
+    has_country_shield = yes
+
+    bei_modded_mission_11 = {
+        icon = mission_the_caliph
+        position = 1
+        required_missions = {  }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            custom_trigger_tooltip = {
+                tooltip = obj_convert_10_provinces_tooltip
+                check_variable = { which = num_converted_religion value = 10 }
+            }
+        }
+        effect = {
+            add_adm_power = 100
+        }
+    }
+
+    bei_modded_mission_12 = {
+        icon = mission_dominate_persian_gulf
+        position = 2
+        required_missions = { bei_modded_mission_11 }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                province_has_center_of_trade_of_level = 2
+                value = 6
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = bei_perma_mod_6
+                duration = -1
+            }
+        }
+    }
+
+    bei_modded_mission_13 = {
+        icon = mission_the_firman
+        position = 4
+        required_missions = { bei_modded_mission_12 }
+        provinces_to_highlight = {
+        }
+        trigger = {
+            OR = {
+                tag = BAN
+                tag = MSA
+                AND = {
+                    tag = BEI
+                    adm_tech = 16
+                }
+            }
+        }
+        effect = {
+            custom_tooltip = bei_modded_mission_13_reward_tt
+            if = {
+                limit = { tag = BAN }
+                add_country_modifier = {
+                    name = bei_perma_mod_3
+                    duration = -1
+                }
+            }
+            else_if = {
+                limit = { tag = MSA }
+                add_country_modifier = {
+                    name = bei_perma_mod_4
+                    duration = -1
+                }
+            }
+            else = {
+                add_adm_power = 200
+                add_dip_power = 200
+                add_mil_power = 200
+            }
+        }
+    }
+
+}
+
+bei_modded_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+    potential = { tag = BEI }
+    has_country_shield = yes
+
+    bei_modded_mission_14 = {
+        icon = mission_grand_bengali_shipyards
+        position = 3
+        required_missions = { bei_modded_mission_12 }
+        provinces_to_highlight = {
+            region = malaya_region
+            NOT = { owned_by = ROOT }
+        }
+        trigger = {
+            development_in_provinces = {
+                value = 800
+                region = malaya_region
+            }
+        }
+        effect = {
+            burma_region = { add_permanent_claim = ROOT }
+        }
+    }
+
+    bei_modded_mission_15 = {
+        icon = mission_upper_burma_campaign
+        position = 4
+        required_missions = { bei_modded_mission_14 }
+        provinces_to_highlight = {
+            region = burma_region
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = {
+            num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                region = burma_region
+                value = 20
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = bei_perma_mod_5
+                duration = -1
+            }
+        }
+    }
+
+}

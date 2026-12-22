@@ -1,0 +1,806 @@
+namespace = punjab_modded_event
+
+country_event = {
+    id = punjab_modded_event.1
+    title = punjab_modded_event.1.t
+    desc = punjab_modded_event.1.desc
+    picture = RELIGIOUS_TURMOIL_eventPicture
+
+    trigger = {
+        tag = PUN
+        NOT = { has_country_flag = pun_religious_path_chosen }
+    }
+
+    mean_time_to_happen = {
+        months = 18
+
+        modifier = {
+            factor = 0.5
+            stability = 1
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.1.a
+        set_country_flag = pun_religious_path_chosen
+        add_country_modifier = {
+            name = pun_religious_settlement
+            duration = 7300
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.1.b
+        change_religion = sunni
+        set_country_flag = pun_religious_path_chosen
+        add_country_modifier = {
+            name = pun_religious_settlement
+            duration = 7300
+        }
+        add_stability = 1
+        add_corruption = -2
+    }
+
+    option = {
+        name = punjab_modded_event.1.c
+        change_religion = hinduism
+        change_technology_group = indian
+        set_country_flag = pun_religious_path_chosen
+        add_country_modifier = {
+            name = pun_religious_settlement
+            duration = 7300
+        }
+    }
+}
+
+
+country_event = {
+    id = punjab_modded_event.2
+    title = punjab_modded_event.2.t
+    desc = punjab_modded_event.2.desc
+    picture = DIPLOMACY_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = punjab_modded_event.2.a
+
+        trigger = {
+            alliance_with = QOM
+            QOM = {
+                has_opinion = {
+                    who = ROOT
+                    value = 125
+                }
+            }
+        }
+
+        set_country_flag = pun_partner_chosen
+
+        add_country_modifier = {
+            name = pun_friend_persia
+            duration = -1
+        }
+
+        QOM = {
+            country_event_with_option_insight = {
+                id = punjab_modded_event.3
+
+                option_1 = "
+                    add_country_modifier = {
+                        name = pun_friend_partner
+                        duration = -1
+                    }
+                "
+            }
+        }
+
+        custom_tooltip = pun_friend_warning_tt
+    }
+
+    option = {
+        name = punjab_modded_event.2.b
+
+        trigger = {
+            alliance_with = KAK
+            KAK = {
+                has_opinion = {
+                    who = ROOT
+                    value = 125
+                }
+            }
+        }
+
+        set_country_flag = pun_partner_chosen
+
+        add_country_modifier = {
+            name = pun_friend_kara
+            duration = -1
+        }
+
+        KAK = {
+            country_event_with_option_insight = {
+                id = punjab_modded_event.4
+
+                option_1 = "
+                    add_country_modifier = {
+                        name = pun_friend_partner
+                        duration = -1
+                    }
+                "
+            }
+        }
+
+        custom_tooltip = pun_friend_warning_tt
+    }
+
+    option = {
+        name = punjab_modded_event.2.c
+
+        trigger = {
+            alliance_with = MER
+            MER = {
+                has_opinion = {
+                    who = ROOT
+                    value = 125
+                }
+            }
+        }
+
+        set_country_flag = pun_partner_chosen
+
+        add_country_modifier = {
+            name = pun_friend_rajput
+            duration = -1
+        }
+
+        MER = {
+            country_event_with_option_insight = {
+                id = punjab_modded_event.5
+
+                option_1 = "
+                    add_country_modifier = {
+                        name = pun_friend_partner
+                        duration = -1
+                    }
+                "
+            }
+        }
+
+        custom_tooltip = pun_friend_warning_tt
+    }
+
+    option = {
+        name = punjab_modded_event.2.d
+
+        set_country_flag = pun_no_partner
+
+        add_country_modifier = {
+            name = pun_friend_independent
+            duration = -1
+        }
+    }
+}
+
+
+
+country_event = {
+    id = punjab_modded_event.3
+    title = punjab_modded_event.3.t
+    desc = punjab_modded_event.3.desc
+    picture = praying_hellenists_event_picture
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            save_global_event_target_as = pun_partner
+            set_country_flag = pun_partner_selected
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.3.a
+        add_country_modifier = {
+            name = pun_friend_partner
+            duration = -1
+        }
+        custom_tooltip = pun_friend_warning_tt
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.4
+    title = punjab_modded_event.4.t
+    desc = punjab_modded_event.4.desc
+    picture = praying_hellenists_event_picture
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            save_global_event_target_as = pun_partner
+            set_country_flag = pun_partner_selected
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.4.a
+        add_country_modifier = {
+            name = pun_friend_partner
+            duration = -1
+        }
+        custom_tooltip = pun_friend_warning_tt
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.5
+    title = punjab_modded_event.5.t
+    desc = punjab_modded_event.5.desc
+    picture = praying_hellenists_event_picture
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            save_global_event_target_as = pun_partner
+            set_country_flag = pun_partner_selected
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.5.a
+        add_country_modifier = {
+            name = pun_friend_partner
+            duration = -1
+        }
+        custom_tooltip = pun_friend_warning_tt
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.6
+    title = punjab_modded_event.6.t
+    desc = punjab_modded_event.6.desc 
+    picture = MAMLUK_WARRIORS_eventPicture
+
+    trigger = {
+        has_country_flag = pun_partner_selected
+        has_country_flag = pun_banner_exchange_unlocked
+        OR = {
+            NOT = {
+                has_country_flag = pun_banner_exchange_cooldown
+            }
+            had_country_flag = {
+                flag = pun_banner_exchange_cooldown
+                days = 3650
+            }
+        }
+        exists = PUN
+        capital_scope = {
+            controlled_by = ROOT
+        }
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    immediate = {
+        clr_country_flag = pun_banner_exchange_cooldown
+        set_country_flag = pun_banner_exchange_cooldown
+    }
+
+    option = {
+        name = punjab_modded_event.6.a
+        add_years_of_income = -0.5
+        PUN = {
+            add_years_of_income = 0.5
+        }
+        hidden_effect = {
+            capital_scope = {
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+                banner_cavalry = ROOT
+            }
+            PUN = {
+                change_variable = {
+                    which = pun_banner_event_count
+                    value = 1
+                }
+            }
+        }
+        custom_tooltip = pun_banner_cavalry_tt
+    }
+
+    option = {
+        name = punjab_modded_event.6.b
+        add_years_of_income = -0.3
+        PUN = {
+            add_years_of_income = 0.3
+        }
+        hidden_effect = {
+            capital_scope = {
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+                banner_infantry = ROOT
+            }
+            PUN = {
+                change_variable = {
+                    which = pun_banner_event_count
+                    value = 1
+                }
+            }
+        }
+        custom_tooltip = pun_banner_infantry_tt
+    }
+    option = {
+        name = punjab_modded_event.6.c
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.7
+    title = punjab_modded_event.7.t
+    desc = punjab_modded_event.7.desc
+    picture = 3_Rajput_Estate__eventPicture
+
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            AND = {
+                has_country_flag = pun_partner_chosen
+                NOT = {
+                    has_country_flag = pun_friendship_protected
+                }
+                exists = event_target:pun_partner
+                FROM = {
+                    is_country = event_target:pun_partner
+                }
+            }
+
+            AND = {
+                has_country_flag = pun_partner_selected
+                NOT = {
+                    has_country_flag = pun_friendship_protected
+                }
+                FROM = {
+                    has_country_flag = pun_partner_chosen
+                }
+            }
+        }
+    }
+
+    
+    option = {
+        name = punjab_modded_event.7.a
+
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_country_flag = pun_partner_chosen
+                }
+
+                remove_country_modifier = pun_friend_persia
+                remove_country_modifier = pun_friend_kara
+                remove_country_modifier = pun_friend_rajput
+
+                event_target:pun_partner = {
+                    remove_country_modifier = pun_friend_partner
+                }
+            }
+            else = {
+                remove_country_modifier = pun_friend_partner
+
+                FROM = {
+                    remove_country_modifier = pun_friend_persia
+                    remove_country_modifier = pun_friend_kara
+                    remove_country_modifier = pun_friend_rajput
+                }
+            }
+        }
+
+        custom_tooltip = PUN_friendship_broken_tt
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.8
+    title = punjab_modded_event.8.t
+    desc = punjab_modded_event.8.desc
+    picture = 6_Rajput_Estate_eventPicture
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            save_event_target_as = pun_kashmir_sender
+
+            # Strongest eligible ally, with a human player preferred.
+            random_ally = {
+                limit = {
+                    PUN_kashmir_eligible = yes
+                }
+                save_event_target_as = pun_kashmir_ally
+            }
+            if = {
+                limit = {
+                    has_saved_event_target = pun_kashmir_ally
+                }
+                every_ally = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        total_development = event_target:pun_kashmir_ally
+                    }
+                    save_event_target_as = pun_kashmir_ally
+                }
+                random_ally = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                    }
+                    save_event_target_as = pun_kashmir_ally
+                }
+                every_ally = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                        total_development = event_target:pun_kashmir_ally
+                    }
+                    save_event_target_as = pun_kashmir_ally
+                }
+            }
+
+            # Strongest eligible known country, excluding the ally candidate.
+            random_known_country = {
+                limit = {
+                    PUN_kashmir_eligible = yes
+                    NOT = {
+                        tag = ROOT
+                    }
+                    if = {
+                        limit = {
+                            has_saved_event_target = pun_kashmir_ally
+                        }
+                        NOT = {
+                            tag = event_target:pun_kashmir_ally
+                        }
+                    }
+                }
+                save_event_target_as = pun_kashmir_powerful
+            }
+            if = {
+                limit = {
+                    has_saved_event_target = pun_kashmir_powerful
+                }
+                every_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                        total_development = event_target:pun_kashmir_powerful
+                    }
+                    save_event_target_as = pun_kashmir_powerful
+                }
+                random_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                    }
+                    save_event_target_as = pun_kashmir_powerful
+                }
+                every_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                        total_development = event_target:pun_kashmir_powerful
+                    }
+                    save_event_target_as = pun_kashmir_powerful
+                }
+            }
+
+            # Wealthiest eligible known country, excluding the first two candidates.
+            random_known_country = {
+                limit = {
+                    PUN_kashmir_eligible = yes
+                    NOT = {
+                        tag = ROOT
+                    }
+                    if = {
+                        limit = {
+                            has_saved_event_target = pun_kashmir_ally
+                        }
+                        NOT = {
+                            tag = event_target:pun_kashmir_ally
+                        }
+                    }
+                    if = {
+                        limit = {
+                            has_saved_event_target = pun_kashmir_powerful
+                        }
+                        NOT = {
+                            tag = event_target:pun_kashmir_powerful
+                        }
+                    }
+                }
+                save_event_target_as = pun_kashmir_wealthy
+            }
+            if = {
+                limit = {
+                    has_saved_event_target = pun_kashmir_wealthy
+                }
+                every_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_powerful
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_powerful
+                            }
+                        }
+                        monthly_income = event_target:pun_kashmir_wealthy
+                    }
+                    save_event_target_as = pun_kashmir_wealthy
+                }
+                random_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_powerful
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_powerful
+                            }
+                        }
+                    }
+                    save_event_target_as = pun_kashmir_wealthy
+                }
+                every_known_country = {
+                    limit = {
+                        PUN_kashmir_eligible = yes
+                        ai = no
+                        was_player = yes
+                        NOT = {
+                            tag = ROOT
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_ally
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_ally
+                            }
+                        }
+                        if = {
+                            limit = {
+                                has_saved_event_target = pun_kashmir_powerful
+                            }
+                            NOT = {
+                                tag = event_target:pun_kashmir_powerful
+                            }
+                        }
+                        monthly_income = event_target:pun_kashmir_wealthy
+                    }
+                    save_event_target_as = pun_kashmir_wealthy
+                }
+            }
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.8.a
+        trigger = {
+            has_saved_event_target = pun_kashmir_ally
+        }
+        custom_tooltip = PUN_kashmir_offer_tt
+        hidden_effect = {
+            event_target:pun_kashmir_ally = {
+                country_event = {
+                    id = punjab_modded_event.9
+                }
+            }
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.8.b
+        trigger = {
+            has_saved_event_target = pun_kashmir_powerful
+        }
+        custom_tooltip = PUN_kashmir_offer_tt
+        hidden_effect = {
+            event_target:pun_kashmir_powerful = {
+                country_event = {
+                    id = punjab_modded_event.9
+                }
+            }
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.8.c
+        trigger = {
+            has_saved_event_target = pun_kashmir_wealthy
+        }
+        custom_tooltip = PUN_kashmir_offer_tt
+        hidden_effect = {
+            event_target:pun_kashmir_wealthy = {
+                country_event = {
+                    id = punjab_modded_event.9
+                }
+            }
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.8.d
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.9
+    title = punjab_modded_event.9.t
+    desc = punjab_modded_event.9.desc
+    picture = 11_Jain_Estate_eventPicture
+    is_triggered_only = yes
+    major = yes
+
+    major_trigger = {
+        tag = PUN
+    }
+
+    option = {
+        name = punjab_modded_event.9.a
+
+        ai_chance = {
+            factor = 1
+            modifier = {
+                factor = 0
+                NOT = {
+                    years_of_income = 1
+                }
+            }
+        }
+
+        add_years_of_income = -1
+        custom_tooltip = pun_will_get_money_tt
+
+        add_country_modifier = {
+            name = pun_kashmir_accepted
+            duration = 3650
+        }
+
+        hidden_effect = {
+            FROM = {
+                country_event = {
+                    id = punjab_modded_event.10
+                    days = 1
+                }
+            }
+        }
+    }
+
+    option = {
+        name = punjab_modded_event.9.b
+
+        ai_chance = {
+            factor = 1
+            modifier = {
+                factor = 0
+                years_of_income = 1
+            }
+        }
+
+
+        hidden_effect = {
+            FROM = {
+                country_event = {
+                    id = punjab_modded_event.11
+                    days = 1
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.10
+    title = punjab_modded_event.10.t
+    desc = punjab_modded_event.10.desc
+    picture = 12_Maratha_Estate_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = punjab_modded_event.10.a
+        add_years_of_income = 1
+    }
+}
+
+country_event = {
+    id = punjab_modded_event.11
+    title = punjab_modded_event.11.t
+    desc = punjab_modded_event.11.desc
+    picture = 13_Maratha_Estate_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = punjab_modded_event.11.a
+        add_country_modifier = {
+            name = pun_kashmir_rejected
+            duration = 3650
+        }
+    }
+}

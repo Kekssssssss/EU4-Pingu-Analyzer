@@ -1,0 +1,8 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = atlantean
+religion = hellenism
+technology_group = high_american
+capital = 490	# Bani
+
+

@@ -1,0 +1,236 @@
+namespace = animism_deity
+country_event = {
+    id = animism_deity.1
+    title = animism_deity.1.t
+    desc = animism_deity.1.desc
+    picture = great_spirit_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = great_spirit_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = great_spirit_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = great_spirit
+        }
+    }
+
+    option = {
+        name = animism_deity.1.a
+        add_stability = 2
+
+        if = {
+            limit = { has_personal_deity = great_spirit }
+            add_country_modifier = {
+                name = great_spirit_blessing
+                duration = 3650
+            }
+            set_country_flag = great_spirit_recent_blessing
+        }
+    }
+}
+country_event = {
+    id = animism_deity.2
+    title = animism_deity.2.t
+    desc = animism_deity.2.desc
+    picture = spirit_realm_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = spirit_realm_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = spirit_realm_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = spirit_realm
+        }
+    }
+
+    option = {
+        name = animism_deity.2.a
+        add_dip_power = 25
+        add_mil_power = 25
+
+        if = {
+            limit = { has_personal_deity = spirit_realm }
+            add_country_modifier = {
+                name = spirit_realm_blessing
+                duration = 3650
+            }
+            set_country_flag = spirit_realm_recent_blessing
+        }
+    }
+}
+country_event = {
+    id = animism_deity.3
+    title = animism_deity.3.t
+    desc = animism_deity.3.desc
+    picture = mana_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = mana_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = mana_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = mana
+        }
+    }
+
+    option = {
+        name = animism_deity.3.a
+        add_yearly_manpower = 0.5
+
+        if = {
+            limit = { has_personal_deity = mana }
+            add_country_modifier = {
+                name = mana_blessing
+                duration = 5475
+            }
+            set_country_flag = mana_recent_blessing
+        }
+    }
+}
+country_event = {
+    id = animism_deity.4
+    title = animism_deity.4.t
+    desc = animism_deity.4.desc
+    picture = shroud_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = shroud_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = shroud_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = shroud
+        }
+    }
+
+    option = {
+        name = animism_deity.4.a
+        add_mil_power = 50
+
+        if = {
+            limit = { has_personal_deity = shroud }
+            add_country_modifier = {
+                name = shroud_blessing
+                duration = 3650
+            }
+            set_country_flag = shroud_recent_blessing
+        }
+    }
+}
+country_event = {
+    id = animism_deity.5
+    title = animism_deity.5.t
+    desc = animism_deity.5.desc
+    picture = chaos_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = chaos_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = chaos_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = chaos
+        }
+    }
+
+    option = {
+        name = animism_deity.5.a
+        add_stability = -1
+
+        if = {
+            limit = { has_personal_deity = chaos }
+            add_country_modifier = {
+                name = chaos_blessing
+                duration = 3650
+            }
+            set_country_flag = chaos_recent_blessing
+        }
+    }
+}
+country_event = {
+    id = animism_deity.6
+    title = animism_deity.6.t
+    desc = animism_deity.6.desc
+    picture = cycle_event_picture
+
+    trigger = {
+        religion = animism
+        NOT = { has_country_modifier = cycle_blessing }
+        NOT = {
+            had_country_flag = {
+                flag = cycle_recent_blessing
+                days = 7300
+            }
+        }
+    }
+
+    mean_time_to_happen = {
+        months = 288
+        modifier = {
+            factor = 0.5
+            has_personal_deity = cycle
+        }
+    }
+
+    option = {
+        name = animism_deity.6.a
+        add_years_of_income = 1
+
+        if = {
+            limit = { has_personal_deity = cycle }
+            add_country_modifier = {
+                name = cycle_blessing
+                duration = 3650
+            }
+            set_country_flag = cycle_recent_blessing
+        }
+    }
+}

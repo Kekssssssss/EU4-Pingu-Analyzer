@@ -1,0 +1,25 @@
+country_decisions = {
+	naval_maritime = {
+		major = yes
+		color =   { 255 127 36 }
+		potential = {
+			full_idea_group = naval_ideas
+		}
+		provinces_to_highlight = {
+
+		}
+		allow = {
+			hidden_trigger = {
+				NOT = { has_country_flag = naval_modifier_for_marines_flag }
+			}
+			stability = 1
+		}
+		effect = {
+			set_country_flag = naval_modifier_for_marines_flag
+			add_country_modifier = {
+				name = naval_marines
+				duration = -1
+			}
+		}
+	}
+}

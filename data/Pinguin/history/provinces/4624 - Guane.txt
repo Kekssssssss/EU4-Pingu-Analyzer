@@ -1,0 +1,12 @@
+owner = LAC
+controller = LAC
+add_core = LAC
+culture = atlantean
+religion = mesoamerican_religion
+base_tax = 1
+base_production = 3
+base_manpower = 2
+trade_goods = sugar
+capital = "Guane"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,12 @@
+owner = PCJ
+controller = PCJ
+add_core = PCJ
+culture = aimara
+religion = inti
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = cocoa
+capital = "Quillacas"
+is_city = yes
+discovered_by = high_american

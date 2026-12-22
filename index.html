@@ -378,7 +378,7 @@
               <span data-i18n="combatResHintPost">from 0% to -200%.</span>)
             </span>
             <div class="c-flex-row" style="gap: 6px;">
-              <span class="text-xs text-muted" data-i18n="combatRfBothLabel">Reinforcement (both, 1–10× CW):</span>
+              <span class="text-xs text-muted" data-i18n="combatRfBothLabel">Reinforcement (both, 1–5× CW):</span>
               <button type="button" class="btn btn-xs" id="btnGlobalRfOff" data-i18n="combatRfOffBtn">Off</button>
               <select class="combat-input" id="global-rf-select" style="width: auto; padding: 3px 8px; font-size: 12px;">
                 <option value="off" data-i18n="combatRfOffOpt">Off (Unlimited)</option>
@@ -388,11 +388,6 @@
                 <option value="3">3× CW</option>
                 <option value="4">4× CW</option>
                 <option value="5">5× CW</option>
-                <option value="6">6× CW</option>
-                <option value="7">7× CW</option>
-                <option value="8">8× CW</option>
-                <option value="9">9× CW</option>
-                <option value="10">10× CW</option>
               </select>
             </div>
           </div>
@@ -587,6 +582,15 @@
             <span class="text-xs text-muted" data-i18n="combatTArmiesHint">All modifiers, reserve morale &amp; reinforcement apply per army.</span>
           </div>
           <div id="t-army-grid" class="combat-grid-3"></div>
+          <div id="t-progress" class="tourney-progress" hidden>
+            <div class="tourney-progress-head">
+              <span id="t-progress-label" class="tourney-progress-label"></span>
+              <span id="t-progress-stats" class="tourney-progress-stats mono">0%</span>
+            </div>
+            <div class="tourney-progress-track">
+              <div id="t-progress-fill" class="tourney-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
         </div>
 
         <div id="t-results" class="combat-section-stack" hidden>

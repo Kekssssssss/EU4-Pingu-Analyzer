@@ -1,0 +1,12 @@
+owner = ZQX
+controller = ZQX
+add_core = ZQX
+culture = togoku
+religion = shinto
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = tobacco
+capital = "Guaycura"
+is_city = yes
+discovered_by = high_american

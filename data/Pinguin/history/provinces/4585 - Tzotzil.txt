@@ -1,0 +1,15 @@
+owner = ITZ
+controller = ITZ
+add_core = ITZ
+culture = lacandon
+religion = mesoamerican_religion
+base_tax = 2
+base_production = 1
+base_manpower = 3
+trade_goods = cocoa
+capital = "Tzotzil"
+is_city = yes
+discovered_by = high_american
+latent_trade_goods = {
+    coal
+}

@@ -1,0 +1,395 @@
+### SLOT A ###
+ZQX_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZQX    # Takeda
+            tag = SOP    # Roninkoku
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    ZQX_A1 = {
+        icon = mission_rice_field
+        required_missions = { }
+        position = 1
+
+        provinces_to_highlight = { 
+            OR = {
+                owned_by = MSC
+                area = nayarit_area
+            }
+        }
+
+        trigger = { 
+            OR = {
+                AND = {
+                    alliance_with = MSC
+                    reverse_has_opinion = { who = MSC value = 125 }
+                    MSC = { owes_favors = { who = ROOT value = 20 } }
+                    MSC = { trust = { who = ROOT value = 70 } }
+                }
+                nayarit_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+            }
+        }
+
+        effect = { 
+            custom_tooltip = takeda_vassalize_msc_tt
+            if = {
+                limit = {
+                    alliance_with = MSC
+                    reverse_has_opinion = { who = MSC value = 125 }
+                    MSC = { owes_favors = { who = ROOT value = 20 } }
+                    MSC = { trust = { who = ROOT value = 70 } }
+                }
+                hidden_effect = { vassalize = MSC }
+            }
+            apacheria_area = { 
+                limit = { 
+                    NOT = { 
+                        is_core = ROOT 
+                    } 
+                    NOT = { 
+                        is_permanent_claim = ROOT 
+                    } 
+                } 
+                add_permanent_claim = ROOT 
+            } 
+        }
+    }
+
+
+    #
+    ZQX_A2 = {
+        icon = mission_native_dev_capital
+        required_missions = { ZQX_A1 }
+        position = 2
+        provinces_to_highlight = {
+            OR = {
+                owned_by = ZNI
+                area = apacheria_area
+            }
+        }
+        trigger = {
+            OR = {
+                AND = {
+                    alliance_with = ZNI
+                    reverse_has_opinion = { who = ZNI value = 125 }
+                    ZNI = { owes_favors = { who = ROOT value = 20 } }
+                    ZNI = { trust = { who = ROOT value = 70 } }
+                }
+                apacheria_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+            }
+        }
+        effect = { 
+            custom_tooltip = takeda_vassalize_zuni_tt
+            if = {
+                limit = {
+                    alliance_with = ZNI
+                    reverse_has_opinion = { who = ZNI value = 125 }
+                    ZNI = { owes_favors = { who = ROOT value = 20 } }
+                    ZNI = { trust = { who = ROOT value = 70 } }
+                }
+                hidden_effect = { vassalize = ZNI }
+            }
+            colorado_plateau_area = { 
+                limit = { 
+                    NOT = { 
+                        is_core = ROOT 
+                    } 
+                    NOT = { 
+                        is_permanent_claim = ROOT 
+                    } 
+                } 
+                add_permanent_claim = ROOT 
+            } 
+            pecos_area = { 
+                limit = { 
+                    NOT = { 
+                        is_core = ROOT 
+                    } 
+                    NOT = { 
+                        is_permanent_claim = ROOT 
+                    } 
+                } 
+                add_permanent_claim = ROOT 
+            } 
+        }
+    }
+
+    #
+    ZQX_A3 = {
+        icon = mission_look_west
+        required_missions = { ZQX_A2 ZQX_B3 }
+        position = 4
+        provinces_to_highlight = { province_id = 1240 }
+        trigger = {
+            1240 = { owned_by = ROOT OR = { has_building = dock has_building = drydock } }
+        }
+        effect = { 
+            japan_region = { limit = { NOT = { is_core = ROOT } NOT = { is_claim = ROOT } } add_claim = ROOT }
+        }
+    }
+
+    #
+    ZQX_A4 = {
+        icon = mng_end_sengoku_jidai
+        required_missions = { ZQX_A3 }
+        position = 5
+        provinces_to_highlight = {
+            region = japan_region
+            NOT = { owned_by = ROOT }
+        }
+        trigger = { num_of_owned_provinces_with = { value = 15 region = japan_region } }
+        effect = { add_country_modifier = { name = ZQX_perma_mod_1 duration = -1 } }
+    }
+}
+
+
+### SLOT B ###
+ZQX_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = { tag = ZQX tag = SOP }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    ZQX_B1 = {
+        icon = mission_plc_governance_act
+        required_missions = { }
+        position = 1
+        trigger = { is_in_deficit = no innovativeness = 15 splendor = 800 }
+        effect = { add_country_modifier = { name = kem_mod_1 duration = 7300 } }
+    }
+
+    #
+    ZQX_B2 = {
+        icon = mission_japanese_samurai
+        required_missions = { ZQX_B1 }
+        position = 2
+        trigger = { army_professionalism = 0.2 }
+        effect = { add_splendor = 200 }
+    }
+
+    #
+    ZQX_B3 = {
+        icon = mission_african_gold
+        required_missions = { ZQX_B2 }
+        position = 3
+        trigger = { treasury = 1500 NOT = { num_of_loans = 1 } adm_power = 700 dip_power = 700 mil_power = 700 }
+        effect = { add_country_modifier = { name = kem_mod_2 duration = 7300 } }
+    }
+
+    #
+    ZQX_B4 = {
+        icon = mng_tame_china_sorrow
+        required_missions = { ZQX_C4 }
+        position = 5
+        provinces_to_highlight = { province_id = 2620 }
+        trigger = { 2620 = { owned_by = ROOT province_has_center_of_trade_of_level = 3 } }
+        effect = { add_years_of_income = 2 }
+    }
+}
+
+
+### SLOT C ###
+ZQX_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = { tag = ZQX tag = SOP }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    ZQX_C1 = {
+        icon = mission_extent_yasak_to_the_east
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { 
+            area = arizona_area has_discovered = ROOT NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+        trigger = { arizona_area = { type = all country_or_non_sovereign_subject_holds = ROOT } }
+        effect = { nayarit_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT } }
+    }
+
+    #
+    ZQX_C2 = {
+        icon = native_royal_marriage
+        required_missions = { ZQX_C1 }
+        position = 2
+        provinces_to_highlight = { area = nayarit_area has_discovered = ROOT NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+        trigger = { nayarit_area = { type = all country_or_non_sovereign_subject_holds = ROOT } }
+        effect = { colorado_plateau_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT } pecos_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT } }
+    }
+
+    #
+    ZQX_C3 = {
+        icon = jap_edo_jidai
+        required_missions = { ZQX_C2 }
+        position = 3
+        provinces_to_highlight = { OR = { area = colorado_plateau_area area = pecos_area } has_discovered = ROOT NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+        trigger = { colorado_plateau_area = { type = all country_or_non_sovereign_subject_holds = ROOT } pecos_area = { type = all country_or_non_sovereign_subject_holds = ROOT } }
+        effect = { add_country_modifier = { name = kem_mod_3 duration = 7300 } }
+    }
+
+    #
+    ZQX_C4 = {
+        icon = jap_imjin_war
+        required_missions = { ZQX_B3 ZQX_C3 ZQX_D3 }
+        position = 4
+        trigger = { tag = SOP }
+        effect = { add_country_modifier = { name = ZQX_perma_mod_2 duration = -1 } }
+    }
+
+    #
+    ZQX_C5 = {
+        icon = mission_asian_city
+        required_missions = { ZQX_C4 }
+        position = 5
+        trigger = { reform_level = 7 }
+        effect = { remove_government_reform = new_world_state }
+    }
+
+    #
+    ZQX_C6 = {
+        icon = jap_financial_cliques
+        required_missions = { ZQX_B4 ZQX_D4 ZQX_C5 }
+        position = 6
+        provinces_to_highlight = { province_id = 1020 }
+        trigger = { 1020 = { NOT = { nationalism = 1 } religion = shinto owned_by = ROOT } }
+        effect = { add_country_modifier = { name = ZQX_perma_mod_3 duration = -1 } }
+    }
+}
+
+
+### SLOT D ###
+ZQX_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = { tag = ZQX tag = SOP }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    ZQX_D1 = {
+        icon = mission_vedic_education
+        required_missions = { }
+        position = 1
+        trigger = { num_of_owned_provinces_with = { value = 10 development = 10 has_tax_building_trigger = yes } }
+        effect = { change_adm = 1 change_dip = 1 }
+    }
+
+    #
+    ZQX_D2 = {
+        icon = qng_high_qing_era
+        required_missions = { ZQX_D1 }
+        position = 2
+        trigger = { num_of_owned_provinces_with = { value = 3 development = 20 has_trade_building_trigger = yes } }
+        effect = { add_country_modifier = { name = kem_mod_4 duration = 7300 } }
+    }
+
+    #
+    ZQX_D3 = {
+        icon = jap_kirishtan_realm
+        required_missions = { ZQX_D2 }
+        position = 3
+        trigger = { OR = { num_of_owned_provinces_with = { value = 25 has_manpower_building_trigger = yes } num_of_owned_provinces_with = { value = 25 has_forcelimit_building_trigger = yes } } }
+        effect = { if = { limit = { has_dlc = "Rights of Man" NOT = { num_of_ruler_traits = { amount = 3 } } } add_ruler_personality = strict_personality } else = { add_army_tradition = 20 } }
+    }
+
+    #
+    ZQX_D4 = {
+        icon = jap_bugeijuuhappan
+        required_missions = { ZQX_C4 }
+        position = 5
+        trigger = { num_of_owned_provinces_with = { value = 10 has_building = soldier_households has_tax_building_trigger = yes development = 20 } }
+        effect = { 
+            #add_mil_tech = 1
+            add_mil_power = 300
+        }
+    }
+}
+
+
+### SLOT E ###
+ZQX_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = { tag = ZQX tag = SOP }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    ZQX_E1 = {
+        icon = mng_outer_city_beijing
+        required_missions = { }
+        position = 1
+        trigger = { num_of_owned_provinces_with = { religion = shinto value = 25 has_tax_building_trigger = yes } }
+        effect = { change_dip = 1 }
+    }
+
+    #
+    ZQX_E2 = {
+        icon = mng_inward_perfection
+        required_missions = { ZQX_E1 }
+        position = 2
+        trigger = { num_of_owned_provinces_with = { culture = ROOT value = 25 has_tax_building_trigger = yes development = 10 } }
+        effect = { add_country_modifier = { name = ZQX_perma_mod_4 duration = -1 } }
+    }
+
+    #
+    ZQX_E3 = {
+        icon = mng_kingdom_joseon
+        required_missions = { ZQX_D3 ZQX_E2 }
+        position = 4
+        trigger = { 
+            OR = { 
+                num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = { 
+                    region = korea_region 
+                    value = 10
+                } 
+                num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = { 
+                    region = manchuria_region 
+                    value = 20
+                } 
+            } 
+        }
+        effect = { add_country_modifier = { name = ZQX_perma_mod_5 duration = -1 } }
+    }
+
+    #
+    ZQX_E4 = {
+        icon = jap_five_regent_houses
+        required_missions = { ZQX_E3 }
+        position = 5
+        trigger = { num_of_owned_provinces_with = { has_building = cathedral value = 20 } }
+        effect = { change_adm = 2 change_dip = 2 change_mil = 2 add_country_modifier = { name = kem_mod_5 duration = 7300 } }
+    }
+}

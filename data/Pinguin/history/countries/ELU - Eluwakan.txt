@@ -1,0 +1,29 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = delaware
+religion = totemism
+technology_group = high_american
+capital = 950	# Chesapeak
+
+
+1399.1.1 = {
+	monarch = {
+		name = "Hewek"
+		dynasty = "Nuya"
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}
+
+1420.1.1 = {
+	heir = {
+		name = "Teloman"
+		dynasty = "Nuya"
+		birth_date = 1420.1.1
+		claim = 95
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}

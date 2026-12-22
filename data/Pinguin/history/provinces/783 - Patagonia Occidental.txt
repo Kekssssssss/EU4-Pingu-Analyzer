@@ -1,0 +1,12 @@
+owner = MPC
+controller = MPC
+add_core = MPC
+culture = mapuche
+religion = totemism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = copper
+capital = "Patagonia Occidental"
+is_city = yes
+discovered_by = high_american

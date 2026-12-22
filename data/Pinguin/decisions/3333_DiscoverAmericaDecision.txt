@@ -1,0 +1,193 @@
+country_decisions = {
+
+	discover_decision = {
+		major = yes
+		color =   { 255 127 36 }
+		potential = {
+			OR = {
+				capital_scope = {
+					superregion = north_america_superregion
+				}
+				capital_scope = {
+					superregion = andes_superregion
+				}
+				capital_scope = {
+					superregion = central_america_superregion
+				}
+				capital_scope = {
+					superregion = south_america_superregion
+				}
+			}
+			NOT = { has_country_flag = discovered_new_americas_flag }
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+			#ai = yes
+		}
+		effect = {
+			set_country_flag = discovered_new_americas_flag
+			brazil_region = {
+				discover_country = ROOT
+			}
+			la_plata_region = {
+				discover_country = ROOT
+			}
+			colombia_region = {
+				discover_country = ROOT
+			}
+			peru_region = {
+				discover_country = ROOT
+			}
+			upper_peru_region = {
+				discover_country = ROOT
+			}
+			canada_region = {
+				discover_country = ROOT
+			}
+			great_lakes_region = {
+				discover_country = ROOT
+			}
+			northeast_america_region = {
+				discover_country = ROOT
+			}
+			southeast_america_region = {
+				discover_country = ROOT
+			}
+			mississippi_region = {
+				discover_country = ROOT
+			}
+			great_plains_region = {
+				discover_country = ROOT
+			}
+			california_region = {
+				discover_country = ROOT
+			}
+			cascadia_region = {
+				discover_country = ROOT
+			}
+			hudson_bay_region = {
+				discover_country = ROOT
+			}
+			mexico_region = {
+				discover_country = ROOT
+			}
+			rio_grande_region = {
+				discover_country = ROOT
+			}
+			carribeans_region = {
+				discover_country = ROOT
+			}
+			central_america_region = {
+				discover_country = ROOT
+			}
+			american_east_coast_region = {
+				discover_country = ROOT
+			}
+			caribbean_sea_region = {
+				discover_country = ROOT
+			}
+			north_east_pacific_region = {
+				discover_country = ROOT
+			}
+			pacific_south_america_region = {
+				discover_country = ROOT
+			}
+			atlantic_south_america_region = {
+				discover_country = ROOT
+			}
+			gulf_stream_area = {
+				discover_country = ROOT
+			}
+			gulf_of_st_lawrence_area = {
+				discover_country = ROOT
+			}
+			north_atlantic_area = {
+				discover_country = ROOT
+			}
+			add_prestige = -60
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+	discover_ociania_decision = {
+		major = yes
+		color =   { 255 127 36 }
+		potential = {
+			tag = EOR
+			NOT = { has_country_flag = discovered_ociania_flag }
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+			ai = no
+		}
+		effect = {
+			set_country_flag = discovered_ociania_flag
+			australia_region = {
+				discover_country = ROOT
+			}
+			south_west_pacific_region = {
+				discover_country = ROOT
+			}
+			east_indian_ocean_region = {
+				discover_country = ROOT
+			}
+			moluccas_region = {
+				discover_country = ROOT
+			}
+			oceanea_region = {
+				discover_country = ROOT
+			}
+			1419 = {
+				discover_country = ROOT
+			}
+			1417 = {
+				discover_country = ROOT
+			}
+			1418 = {
+				discover_country = ROOT
+			}
+			1410 = {
+				discover_country = ROOT
+			}
+			1408 = {
+				discover_country = ROOT
+			}
+			1790 = {
+				discover_country = ROOT
+			}
+			1791 = {
+				discover_country = ROOT
+			}
+			1790 = {
+				discover_country = ROOT
+			}
+			add_prestige = -30
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	#weihnachtsrunde_decision = {
+	#	major = yes
+	#	color =   { 255 127 36 }
+	#	potential = {
+	#		ai = no
+	#	}
+	#	allow = {
+	#		NOT = { has_country_flag = weihnachtsmodifier_flag }
+	#	}
+	#	effect = {
+	#		set_country_flag = weihnachtsmodifier_flag
+	#		add_country_modifier = {
+	#			name = weihnachtsmod
+	#			duration = 36500
+	#		}
+	#	}
+	#}
+}

@@ -1,0 +1,6 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = norse
+religion = norse_pagan_reformed
+technology_group = high_american
+capital = 994	# Stadacona

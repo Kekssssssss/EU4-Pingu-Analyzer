@@ -1,0 +1,487 @@
+
+namespace = early_war
+
+# YUK vs OIR
+country_event = {
+    id = early_war.1
+    title = early_war.1.t
+    desc = early_war.1.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = YUK
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        OIR = {
+            ai = yes
+        }
+        war_with = OIR
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.1.a
+
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# PUN vs TIM
+country_event = {
+    id = early_war.2
+    title = early_war.2.t
+    desc = early_war.2.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = PUN
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        TIM = {
+            ai = yes
+        }
+        war_with = TIM
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.2.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# QOM vs TIM
+country_event = {
+    id = early_war.3
+    title = early_war.3.t
+    desc = early_war.3.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = QOM
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        TIM = {
+            ai = yes
+        }
+        war_with = TIM
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.3.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# MYS vs VIJ
+country_event = {
+    id = early_war.4
+    title = early_war.4.t
+    desc = early_war.4.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = MYS
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        VIJ = {
+            ai = yes
+        }
+        war_with = VIJ
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.4.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# MYS vs BAH
+country_event = {
+    id = early_war.5
+    title = early_war.5.t
+    desc = early_war.5.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = MYS
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        BAH = {
+            ai = yes
+        }
+        war_with = BAH
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.5.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# HSN vs TUR
+country_event = {
+    id = early_war.6
+    title = early_war.6.t
+    desc = early_war.6.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = HSN
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        TUR = {
+            ai = yes
+        }
+        war_with = TUR
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.6.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# HSN vs MAM
+country_event = {
+    id = early_war.7
+    title = early_war.7.t
+    desc = early_war.7.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = HSN
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        MAM = {
+            ai = yes
+        }
+        war_with = MAM
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.7.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# NAJ vs MAM
+country_event = {
+    id = early_war.8
+    title = early_war.8.t
+    desc = early_war.8.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = NAJ
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        MAM = {
+            ai = yes
+        }
+        war_with = MAM
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.8.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# BLO vs MOS
+country_event = {
+    id = early_war.9
+    title = early_war.9.t
+    desc = early_war.9.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = BLO
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        MOS = {
+            ai = yes
+        }
+        war_with = MOS
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.9.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# FEO vs GOL
+country_event = {
+    id = early_war.10
+    title = early_war.10.t
+    desc = early_war.10.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = FEO
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        GOL = {
+            ai = yes
+        }
+        war_with = GOL
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.10.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}
+
+# BNG vs JNP
+country_event = {
+    id = early_war.11
+    title = early_war.11.t
+    desc = early_war.11.d
+    picture = BATTLE_eventPicture
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = BNG
+        ai = no
+        NOT = {
+            is_year = 1460
+        }
+        JNP = {
+            ai = yes
+        }
+        war_with = JNP
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = early_war.11.a
+        add_manpower = 10
+        add_treasury = 300
+
+        custom_tooltip = early_war_units_tt
+
+        hidden_effect = {
+            capital_scope = {
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+                infantry = ROOT
+            }
+        }
+    }
+}

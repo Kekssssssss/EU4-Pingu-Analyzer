@@ -1,0 +1,34 @@
+government = tribal
+add_government_reform = tribal_federation
+technology_group = muslim
+primary_culture = bedouin_arabic
+religion = shiite
+capital = 392 # Deraiyah
+religious_school = maliki_school
+
+#Amirs of ad-Dar'iya
+
+1425.1.1 = {
+	monarch = {
+		name = "Watban"
+		dynasty = "Sa'ud"
+		adm = 4
+		dip = 4
+		mil = 5
+	}
+	add_piety = 0.1
+}
+
+1440.1.1 = {
+	heir = {
+		name = "Mani"
+		monarch_name = "Mani"
+		dynasty = "Sa'ud"
+		birth_date = 1439.1.1
+		death_date = 1475.1.1
+		claim = 95
+		adm = 5
+		dip = 4
+		mil = 6
+	}
+}

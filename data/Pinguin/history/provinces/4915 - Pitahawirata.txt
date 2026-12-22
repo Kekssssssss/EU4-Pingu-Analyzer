@@ -1,0 +1,12 @@
+owner = ZXK
+controller = ZXK
+add_core = ZXK
+culture = pawnee
+religion = totemism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = tobacco
+capital = "Pitahawirata"
+is_city = yes
+discovered_by = high_american

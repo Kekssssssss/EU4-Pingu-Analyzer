@@ -1,0 +1,171 @@
+namespace = yuk_vassal_event
+
+country_event = {
+    id = yuk_vassal_event.1
+    title = yuk_vassal_event.1.t
+    desc = yuk_vassal_event.1.d
+    picture = USA_COLONIZATION_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = yuk_vassal_event.1.a
+        custom_tooltip = yuk_vassal_event.1.tt
+
+        hidden_effect = {
+            if = {
+                limit = {
+                    NOT = { exists = SVD }
+                }
+                okhotsk_area = {
+                    limit = { owned_by = ROOT }
+                    add_core = SVD
+                }
+                release = SVD
+                vassalize = SVD
+                SVD = {
+                    change_government = monarchy
+                    add_government_reform = siberian_march
+                    add_country_modifier = {
+                        name = yuk_loyal_vassal
+                        duration = -1
+                    }
+                }
+            }
+
+            if = {
+                limit = {
+                    NOT = { exists = SVC }
+                }
+                buryatia_area = {
+                    limit = { owned_by = ROOT }
+                    add_core = SVC
+                }
+                release = SVC
+                vassalize = SVC
+                SVC = {
+                    change_government = monarchy
+                    add_government_reform = siberian_march
+                    add_country_modifier = {
+                        name = yuk_loyal_vassal
+                        duration = -1
+                    }
+                }
+            }
+        }
+    }
+
+    option = {
+        name = yuk_vassal_event.1.b
+        add_adm_power = 50
+        add_dip_power = 50
+        add_mil_power = 50
+    }
+}
+
+country_event = {
+    id = yuk_vassal_event.2
+    title = yuk_vassal_event.2.t
+    desc = yuk_vassal_event.2.d
+    picture = northamericagfx_FEAST_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = yuk_vassal_event.2.a
+        custom_tooltip = yuk_vassal_event.2.tt
+
+        hidden_effect = {
+            if = {
+                limit = {
+                    NOT = { exists = SVA }
+                }
+                kara_area = {
+                    limit = { owned_by = ROOT }
+                    add_core = SVA
+                }
+                release = SVA
+                vassalize = SVA
+                SVA = {
+                    change_government = monarchy
+                    add_government_reform = siberian_march
+                    add_country_modifier = {
+                        name = yuk_loyal_vassal
+                        duration = -1
+                    }
+                }
+            }
+
+            if = {
+                limit = {
+                    NOT = { exists = SVB }
+                }
+                ishim_area = {
+                    limit = { owned_by = ROOT }
+                    add_core = SVB
+                }
+                release = SVB
+                vassalize = SVB
+                SVB = {
+                    change_government = monarchy
+                    add_government_reform = siberian_march
+                    add_country_modifier = {
+                        name = yuk_loyal_vassal
+                        duration = -1
+                    }
+                }
+            }
+        }
+    }
+
+    option = {
+        name = yuk_vassal_event.2.b
+        add_adm_power = 50
+        add_dip_power = 50
+        add_mil_power = 50
+    }
+}
+
+country_event = {
+    id = yuk_vassal_event.3
+    title = yuk_vassal_event.3.t
+    desc = yuk_vassal_event.3.d
+    picture = BYZ_REVOLUTION_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = yuk_vassal_event.3.a
+        trigger = {
+            has_idea = improved_foraging
+        }
+        add_country_modifier = {
+            name = yuk_mod_4
+            duration = -1
+        }
+    }
+
+    option = {
+        name = yuk_vassal_event.3.b
+        trigger = {
+            has_idea = organised_mercenary_recruitment
+        }
+        add_country_modifier = {
+            name = yuk_mod_5
+            duration = -1
+        }
+    }
+
+    option = {
+        name = yuk_vassal_event.3.c
+        trigger = {
+            has_idea = expanded_supply_trains
+        }
+        add_country_modifier = {
+            name = yuk_mod_6
+            duration = -1
+        }
+    }
+
+    option = {
+        name = yuk_vassal_event.3.e
+        add_mil_power = 50
+    }
+}

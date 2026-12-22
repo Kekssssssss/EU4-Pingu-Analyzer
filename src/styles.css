@@ -2159,6 +2159,52 @@ body {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
+.tourney-progress {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tourney-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.tourney-progress-label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tourney-progress-stats {
+  color: var(--gold-bright);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tourney-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tourney-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
 @media (max-width: 1120px) {
   .combat-grid-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,0 +1,35 @@
+namespace = nw_unification
+
+
+
+country_event = {
+	id = nw_unification.9
+	title = nw_unification.9.t
+	desc = nw_unification.9.d
+	picture = NORSE_TEMPLE_eventPicture
+
+	trigger = {
+		NOT = { has_country_flag = gained_integrator_mod_flag }
+		ai = yes
+		OR = {
+			tag = ZJQ
+			tag = VXQ
+			tag = XZV
+			tag = JZX
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = nw_unification.8.a
+		add_country_modifier = {
+			name = new_world_dominator
+			duration = 9125
+		}
+		set_country_flag = gained_integrator_mod_flag
+		ai_chance = { factor = 100 }
+	}
+
+	
+}

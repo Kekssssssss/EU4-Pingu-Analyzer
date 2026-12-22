@@ -1,0 +1,29 @@
+country_decisions = {
+
+    heathen_rome = {
+        major = yes
+        color =  { 0 191 255 }
+        potential = {
+            tag = ROM
+            NOT = { has_country_flag = heathen_rome_flag }
+        }
+        provinces_to_highlight = {
+
+        }
+        allow = {
+            is_at_war = no
+        }
+        effect = {
+            change_religion = hellenism
+            add_country_modifier = {
+                name = heathen_rome_temp
+                duration = 9125
+            }
+            add_country_modifier = {
+                name = heathen_rome_perma
+                duration = -1
+            }
+            set_country_flag = heathen_rome_flag
+        }
+    }
+}

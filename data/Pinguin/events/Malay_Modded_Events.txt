@@ -1,0 +1,132 @@
+namespace = malay_event_modded
+
+# Shared event file for Sunda (SUN) and Brunei (BEI) missions.
+
+country_event = {
+    id = malay_event_modded.1
+    title = malay_event_modded.1.t
+    desc = malay_event_modded.1.d
+    picture = indiangfx_RELIGIOUS_TURMOIL_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = malay_event_modded.1.a
+        random_owned_province = {
+            limit = {
+                is_core = ROOT
+                controlled_by = owner
+                trade_goods = fish
+                development = 15
+            }
+
+            change_trade_goods = silk
+
+            add_permanent_province_modifier = {
+                name = sun_silk_production
+                duration = -1
+            }
+        }
+    }
+}
+
+country_event = {
+    id = malay_event_modded.2
+    title = malay_event_modded.2.t
+    desc = malay_event_modded.2.d
+    picture = indiangfx_LAND_MILITARY_eventPicture
+    is_triggered_only = yes
+
+    option = {
+        name = malay_event_modded.2.a
+        trigger = {
+            trading_part = {
+                trade_goods = grain
+                value = 0.01
+            }
+        }
+        add_country_modifier = {
+            name = sun_perma_mod_6
+            duration = -1
+        }
+    }
+
+    option = {
+        name = malay_event_modded.2.b
+        trigger = {
+            trading_part = {
+                trade_goods = livestock
+                value = 0.01
+            }
+        }
+        add_country_modifier = {
+            name = sun_perma_mod_7
+            duration = -1
+        }
+    }
+
+    option = {
+        name = malay_event_modded.2.c
+        trigger = {
+            trading_part = {
+                trade_goods = cloth
+                value = 0.01
+            }
+        }
+        add_country_modifier = {
+            name = sun_perma_mod_8
+            duration = -1
+        }
+    }
+
+    option = {
+        name = malay_event_modded.2.f
+        add_dip_power = 50
+    }
+
+    option = {
+        name = malay_event_modded.2.e
+        trigger = {
+            OR = {
+                trading_bonus = { trade_goods = grain value = yes }
+                trading_bonus = { trade_goods = livestock value = yes }
+                trading_bonus = { trade_goods = cloth value = yes }
+            }
+        }
+        highlight = yes
+        add_country_modifier = {
+            name = sun_perma_mod_9
+            duration = -1
+        }
+    }
+}
+
+country_event = {
+    id = malay_event_modded.3
+    title = malay_event_modded.3.t
+    desc = malay_event_modded.3.d
+    picture = TRADE_GOODS_PLANTATION_GOODS_IN_WAREHOUSE_eventPicture
+
+    is_triggered_only = yes
+
+    option = {
+        name = malay_event_modded.3.a
+
+        random_owned_province = {
+            limit = {
+                trade_goods = chinaware
+                development = 15
+            }
+
+            add_permanent_province_modifier = {
+                name = bei_chinaware_production
+                duration = -1
+            }
+
+            add_institution_embracement = {
+                which = printing_press
+                value = 100
+            }
+        }
+    }
+}

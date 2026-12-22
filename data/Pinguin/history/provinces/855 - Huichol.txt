@@ -1,0 +1,12 @@
+owner = MSC
+controller = MSC
+add_core = MSC
+culture = mescalero
+religion = totemism
+base_tax = 2
+base_production = 1
+base_manpower = 2
+trade_goods = cotton
+capital = "Huichol"
+is_city = yes
+discovered_by = high_american

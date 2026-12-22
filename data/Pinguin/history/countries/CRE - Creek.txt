@@ -1,0 +1,32 @@
+government = monarchy
+add_government_reform = new_world_state
+government_rank = 1
+primary_culture = creek
+religion = totemism
+technology_group = high_american
+capital = 925
+
+1420.1.1 = {
+	monarch = {
+		name = "Brim"
+		dynasty = "Katonka"
+		birth_date = 1397.12.18
+		adm = 4
+		dip = 4
+		mil = 4
+	}
+}
+
+1420.1.1 = {
+	heir = {
+		name = "Reno"
+		monarch_name = "Reno I"
+		dynasty = "Katonka"
+		birth_date = 1425.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 4
+		dip = 4
+		mil = 4
+	}
+}

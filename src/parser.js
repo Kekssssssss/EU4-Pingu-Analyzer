@@ -13,7 +13,8 @@ export const CATEGORY_FOLDERS = [
   'personal_deities', 'fetishist_cults', 'ages', 'defender_of_faith',
   'hegemons', 'imperial_reforms', 'parliament_issues',
   'triggered_modifiers', 'province_triggered_modifiers',
-  'defines', 'country_tags', 'units', 'religious_schools'
+  'defines', 'country_tags', 'units', 'religious_schools',
+  'subject_types', 'mercenary_companies'
 ];
 
 const KNOWN_MIL_KEYS = new Set([
@@ -572,11 +573,14 @@ function parseCountryBlock(tag, blockBody, advisorMap, playerMap) {
     weightedInterestSum += amt * interest;
   }
 
-  // Ledger & income
+  // Ledger & income (exclude one-time effects via estimated_monthly_income, plus incoming/outgoing subsidies)
   const ledger = (c.ledger && typeof c.ledger === 'object') ? c.ledger : {};
-  const monthlyIncome = Number(ledger.lastmonthincome ?? c.estimated_monthly_income ?? 0);
-  const monthlyExpense = Number(ledger.lastmonthexpense ?? 0);
   const incTable = Array.isArray(ledger.lastmonthincometable) ? ledger.lastmonthincometable.map(Number) : [];
+  const expTable = Array.isArray(ledger.lastmonthexpensetable) ? ledger.lastmonthexpensetable.map(Number) : [];
+  const subsidiesIn = Number(incTable[7] || 0);
+  const subsidiesOut = Number(expTable[4] || 0);
+  const monthlyIncome = Math.max(0, Number(c.estimated_monthly_income ?? ledger.lastmonthincome ?? 0) - subsidiesIn);
+  const monthlyExpense = Math.max(0, Number(ledger.lastmonthexpense ?? 0) - subsidiesOut);
   const incomeBreakdown = incTable.length > 0
     ? { tax: incTable[0] || 0, production: incTable[1] || 0, trade: incTable[2] || 0, gold: incTable[3] || 0 }
     : null;
@@ -1069,8 +1073,18 @@ export async function parseSavegameFile(input, filename = 'savegame.eu4', onProg
 
 export function detectModCategory(relPath) {
   const norm = relPath.replace(/\\/g, '/').toLowerCase();
+  const isYml = norm.endsWith('.yml');
+  if (isYml && (norm.includes('/localisation/') || norm.startsWith('localisation/'))) {
+    if (norm.includes('_l_english.yml') || norm.includes('_l_german.yml')) {
+      return 'localisation';
+    }
+    return null;
+  }
   const isTxt = norm.endsWith('.txt');
   const isLua = norm.endsWith('.lua');
+  if (isTxt && (norm === 'map/area.txt' || norm.endsWith('/map/area.txt'))) {
+    return 'areas';
+  }
   if (!isTxt && !isLua) return null;
   for (const cat of CATEGORY_FOLDERS) {
     if (norm.includes(`/${cat}/`) || norm.startsWith(`${cat}/`) || norm.includes(`common/${cat}/`)) {
@@ -1160,6 +1174,103 @@ export function parseModFileIntoDb(category, text, filename, db, countryNames, l
     while ((m = COUNTRY_TAG_RE.exec(text)) !== null) {
       const cleanName = m[2].replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ');
       countryNames[m[1]] = cleanName;
+      count++;
+    }
+    return count;
+  }
+
+  if (category === 'localisation') {
+    const lowerFile = String(filename || '').toLowerCase();
+    const lang = lowerFile.includes('_l_german.yml') ? 'de' : (lowerFile.includes('_l_english.yml') ? 'en' : null);
+    if (!lang) return 0;
+    if (!db.localisation || typeof db.localisation !== 'object') db.localisation = {};
+    if (!db.localisation[lang] || typeof db.localisation[lang] !== 'object') db.localisation[lang] = {};
+    let count = 0;
+    const LOC_TAG_RE = /^\s*([A-Z0-9]{3}):\d*\s+"([^"]+)"/gm;
+    let m;
+    while ((m = LOC_TAG_RE.exec(text)) !== null) {
+      db.localisation[lang][m[1]] = m[2].trim();
+      count++;
+    }
+    return count;
+  }
+
+  if (category === 'areas') {
+    if (!db.areas || typeof db.areas !== 'object') db.areas = {};
+    let count = 0;
+    const areaRe = /^\s*([a-z0-9_]+)\s*=\s*\{([^}]*)\}/gm;
+    const cleaned = text.replace(/#[^\r\n]*/g, '');
+    let m;
+    while ((m = areaRe.exec(cleaned)) !== null) {
+      const areaName = m[1];
+      const body = m[2];
+      const ids = body.match(/\d+/g);
+      if (!ids) continue;
+      for (const id of ids) {
+        db.areas[id] = areaName;
+        count++;
+      }
+    }
+    return count;
+  }
+
+  if (category === 'subject_types') {
+    if (!db.subject_types || typeof db.subject_types !== 'object') db.subject_types = {};
+    const parsedSt = parseClausewitz(text);
+    const rawMap = {};
+    for (const [k, block] of Object.entries(parsedSt)) {
+      if (Array.isArray(block)) {
+        const lastObj = [...block].reverse().find((item) => item && typeof item === 'object' && !Array.isArray(item) && Object.keys(item).length > 0);
+        if (lastObj) rawMap[k] = lastObj;
+      } else if (block && typeof block === 'object') {
+        rawMap[k] = block;
+      }
+    }
+    const resolveSt = (key, seen = new Set()) => {
+      if (seen.has(key)) return { forcelimit_to_overlord: 0, overlord_modifiers: [] };
+      seen.add(key);
+      const block = rawMap[key];
+      if (!block) return { forcelimit_to_overlord: 0, overlord_modifiers: [] };
+      const base = (typeof block.copy_from === 'string' && rawMap[block.copy_from])
+        ? resolveSt(block.copy_from, seen)
+        : { forcelimit_to_overlord: 0, overlord_modifiers: [] };
+      const flShare = typeof block.forcelimit_to_overlord === 'number'
+        ? block.forcelimit_to_overlord
+        : base.forcelimit_to_overlord;
+      let ovMods = [...base.overlord_modifiers];
+      for (const item of toArray(block.modifier_overlord)) {
+        if (item === 'clear') {
+          ovMods = [];
+        } else if (item && typeof item === 'object' && typeof item.modifier === 'string') {
+          ovMods.push(item.modifier);
+        }
+      }
+      return {
+        forcelimit_to_overlord: round5(flShare),
+        overlord_modifiers: ovMods
+      };
+    };
+    let count = 0;
+    for (const key of Object.keys(rawMap)) {
+      if (key === 'default') continue;
+      db.subject_types[key] = resolveSt(key);
+      count++;
+    }
+    return count;
+  }
+
+  if (category === 'mercenary_companies') {
+    if (!db.mercenary_companies || typeof db.mercenary_companies !== 'object') db.mercenary_companies = {};
+    const parsedMc = parseClausewitz(text);
+    let count = 0;
+    for (const [key, block] of Object.entries(parsedMc)) {
+      if (!block || typeof block !== 'object' || Array.isArray(block)) continue;
+      const entry = {
+        regiments_per_development: typeof block.regiments_per_development === 'number' ? block.regiments_per_development : 0,
+        modifier: extractMilMods(block.modifier)
+      };
+      if (typeof block.home_province === 'number') entry.home_province = block.home_province;
+      db.mercenary_companies[key] = entry;
       count++;
     }
     return count;

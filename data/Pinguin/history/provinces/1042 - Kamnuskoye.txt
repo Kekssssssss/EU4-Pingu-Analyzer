@@ -1,0 +1,11 @@
+owner = CHU
+controller = CHU
+add_core = CHU
+culture = kamchatkan
+religion = tengri_pagan_reformed
+base_tax = 3
+base_production = 2
+base_manpower = 4
+trade_goods = fur
+capital = "Kamnuskoye"
+is_city = yes

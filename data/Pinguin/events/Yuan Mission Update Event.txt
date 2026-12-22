@@ -1,0 +1,31 @@
+namespace = yuan_modded
+
+country_event = {
+    id = yuan_modded.1
+    title = yuan_modded.1.t
+    desc = yuan_modded.1.d
+    picture = GREAT_POWER_eventPicture
+
+    trigger = {
+        tag = YUA
+        is_emperor_of_china = yes
+        NOT = {
+            has_country_flag = yuan_modded_missions_updated
+        }
+    }
+
+    mean_time_to_happen = {
+        days = 1
+    }
+
+    option = {
+        name = yuan_modded.1.a
+
+        add_prestige = 20
+
+        hidden_effect = {
+            set_country_flag = yuan_modded_missions_updated
+            swap_non_generic_missions = yes
+        }
+    }
+}

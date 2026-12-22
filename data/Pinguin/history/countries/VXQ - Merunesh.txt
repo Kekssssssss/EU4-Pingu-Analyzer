@@ -1,0 +1,31 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = old_egyptian
+religion = kemetism
+technology_group = high_american
+capital = 4885
+
+1424.1.1 = {
+	monarch = {
+		name = "Neheb"
+		dynasty = "Bubastis"
+		birth_date = 1392.1.1
+		adm = 4
+		dip = 4
+		mil = 4
+	}
+}
+
+1424.1.1 = {
+	heir = {
+		name = "Neheb"
+		monarch_name = "Neheb II"
+		dynasty = "Bubastis"
+		birth_date = 1424.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 3
+		dip = 6
+		mil = 3
+	}
+}

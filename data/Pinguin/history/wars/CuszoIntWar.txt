@@ -1,0 +1,15 @@
+name = "Crusade of Cuzco"
+war_goal = {
+	type = superiority_crusade
+	casus_belli = cb_crusade
+}
+
+1443.1.1 = {
+	add_attacker = CSU
+	add_defender = CCQ
+}
+
+1444.11.11 = {
+	rem_attacker = CSU
+	rem_defender = CCQ
+}

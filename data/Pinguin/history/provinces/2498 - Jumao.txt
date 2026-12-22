@@ -1,0 +1,12 @@
+owner = APA
+controller = APA
+add_core = APA
+culture = apache
+religion = totemism
+base_tax = 2
+base_production = 1
+base_manpower = 2
+trade_goods = copper
+capital = "Jumao"
+is_city = yes
+discovered_by = high_american

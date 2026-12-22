@@ -1,0 +1,12 @@
+owner = CSU
+controller = CSU
+add_core = CSU
+culture = inca
+religion = inti
+base_tax = 3
+base_production = 3
+base_manpower = 3
+trade_goods = wool
+capital = "Quero"
+is_city = yes
+discovered_by = high_american

@@ -1,0 +1,9 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = togoku
+religion = shinto
+technology_group = chinese
+capital = 2476	# Kumeya
+
+
+

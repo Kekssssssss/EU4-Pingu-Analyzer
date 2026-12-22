@@ -1,0 +1,13 @@
+owner = EOR
+controller = EOR
+add_core = EOR
+culture = aboriginal
+religion = animism
+base_tax = 1
+base_production = 2
+base_manpower = 1
+trade_goods = unknown
+capital = "Wurundjeri"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

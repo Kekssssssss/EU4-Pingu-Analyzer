@@ -1,0 +1,867 @@
+### SLOT A ###
+YUK_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = YUK
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    YUK_C1 = {
+        icon = mission_weather_the_troubles
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { 
+        }
+        trigger = {
+            num_of_generals = 1
+            army_size_percentage = 1
+        }
+        
+        effect = {
+            tannu_uriankhai_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			} 
+            ob_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			uliastai_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			altai_sayan_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+            add_country_modifier = {
+                name = yuk_mod_1
+                duration = 14600
+            }
+        }
+    }
+
+    #
+    YUK_C2 = {
+        icon = mission_serfdom
+        required_missions = { YUK_C1 }
+        position = 2
+        provinces_to_highlight = { 
+			area = tannu_uriankhai_area
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            tannu_uriankhai_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            mongolia_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+        }
+    }
+
+    #
+    YUK_C4 = {
+        icon = mission_raid_hosts
+        required_missions = { YUK_C2 }
+        position = 3
+
+        trigger = {
+            tag = YUK
+        }
+
+        effect = {
+            custom_tooltip = YUK_C4_reward_tt
+
+            country_event_with_option_insight = {
+                id = yuk_vassal_event.3
+
+                option_1 = "
+                    add_country_modifier = {
+                        name = yuk_mod_4
+                        duration = -1
+                    }
+                "
+                option_2 = "
+                    add_country_modifier = {
+                        name = yuk_mod_5
+                        duration = -1
+                    }
+                "
+                option_3 = "
+                    add_country_modifier = {
+                        name = yuk_mod_6
+                        duration = -1
+                    }
+                "
+                option_4 = "
+                    add_mil_power = 50
+                "
+            }
+        }
+    }
+
+    #
+    YUK_C3 = {
+        icon = mission_cocoa
+        required_missions = { YUK_C4 }
+        position = 4
+        provinces_to_highlight = { 
+            region = mongolia_region
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				region = mongolia_region
+			}
+        }
+        effect = { 
+            add_country_modifier = {
+                name = yuk_mod_2
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    YUK_A3 = {
+        icon = mission_plc_golden_liberty
+        required_missions = { YUK_C3 }
+        position = 5
+        provinces_to_highlight = { 
+        }
+        trigger = {
+            OR = {
+                NOT = { exists = KAK }
+                AND = {
+                    exists = KAK
+                    OR = {
+                        alliance_with = KAK
+                        KAK = {
+                            OR = {
+                                is_rival = ROOT
+                                ROOT = { is_rival = PREV }
+                            }
+                        }
+                        KAK = {
+                            OR = {
+                                has_opinion_modifier = {
+                                    who = ROOT
+                                    modifier = insulted
+                                }
+                                has_opinion_modifier = {
+                                    who = ROOT
+                                    modifier = scornfully_insulted
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            stability = 2
+			
+        }
+        effect = { 
+			add_government_reform = siberian_theocracy_buffed
+			change_government_reform_progress = 50
+        }
+    }
+
+    #
+    YUK_A4 = {
+        icon = mission_central_asian_city
+        required_missions = { YUK_A3 }
+        position = 6
+        provinces_to_highlight = {
+            area = transoxiana_area
+            NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+            transoxiana_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        effect = { 
+            add_country_modifier = {
+                name = YUK_Jackets
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT B ###
+YUK_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = YUK
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    YUK_E1 = {
+        icon = mission_the_songhai_campaign
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = {
+            OR = {
+                AND = {
+                    province_id = 1064
+                    NOT = { owned_by = ROOT }
+                }
+                AND = {
+                    province_id = 1068
+                    NOT = { owned_by = ROOT }
+                }
+            }
+        }
+        trigger = {
+            owns = 1064
+            owns = 1068
+        }
+        effect = {
+            ob_area = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            yrtesh_area = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            ishim_area = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            aqmola_area = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+
+    #
+    YUK_E2 = {
+        icon = mission_beyond_the_urals
+        required_missions = { YUK_E1 }
+        position = 2
+
+        provinces_to_highlight = {
+            OR = {
+                area = ob_area
+                area = ishim_area
+            }
+            NOT = {
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+        }
+
+        trigger = {
+            ob_area = {
+                type = all
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+            ishim_area = {
+                type = all
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+        }
+
+        effect = {
+            add_country_modifier = {
+                name = yuk_mod_3
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    YUK_E3 = {
+        icon = mission_tribal_wargames
+        required_missions = { YUK_E2 }
+        position = 3
+
+        provinces_to_highlight = {
+            OR = {
+                AND = {
+                    area = kara_area
+                    OR = {
+                        NOT = { owned_by = ROOT }
+                        NOT = { is_core = ROOT }
+                    }
+                }
+                AND = {
+                    area = ishim_area
+                    OR = {
+                        NOT = { owned_by = ROOT }
+                        NOT = { is_core = ROOT }
+                    }
+                }
+            }
+        }
+
+        trigger = {
+            kara_area = {
+                type = all
+                owned_by = ROOT
+                is_core = ROOT
+            }
+            ishim_area = {
+                type = all
+                owned_by = ROOT
+                is_core = ROOT
+            }
+        }
+
+        effect = {
+            country_event = {
+                id = yuk_vassal_event.2
+            }
+        }
+    }
+
+    #
+    YUK_B3 = {
+        icon = mission_entrepot_of_india
+        required_missions = { YUK_C4 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = { 
+            treasury = 1500
+            NOT = { num_of_loans = 1 }
+            adm_power = 700
+            dip_power = 700
+            mil_power = 700
+        }
+        effect = { 
+            add_country_modifier = {
+                name = kem_mod_2
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    YUK_E4 = {
+        icon = mission_horde_religion
+        required_missions = { YUK_C3 YUK_D3 }
+        position = 5
+        provinces_to_highlight = {
+            region = north_china_region
+            owned_by = ROOT
+            NOT = {
+                has_building = cathedral
+            }
+        }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                has_building = cathedral
+                value = 10
+                region = north_china_region
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = yuk_china_mod
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT C ###
+YUK_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = YUK
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    YUK_D1 = {
+        icon = mission_wine_monopolies
+        required_missions = { }
+        position = 1
+
+        trigger = {
+            OR = {
+                AND = {
+                    alliance_with = CHU
+                    CHU = {
+                        has_opinion = {
+                            who = ROOT
+                            value = 100
+                        }
+                    }
+                }
+                AND = {
+                    CHU = { is_subject_of = ROOT }
+                    CHU = {
+                        has_opinion = {
+                            who = ROOT
+                            value = 100
+                        }
+                    }
+                }
+                NOT = { exists = CHU }
+            }
+        }
+
+        effect = {
+            custom_tooltip = YUK_D1_vassal_tt
+            if = {
+                limit = {
+                    exists = CHU
+                    NOT = { CHU = { is_subject_of = ROOT } }
+                }
+                vassalize = CHU
+            }
+
+            if = {
+                limit = {
+                    exists = HOD
+                    HOD = {
+                        is_subject = no
+                        has_opinion = {
+                            who = ROOT
+                            value = 100
+                        }
+                    }
+                }
+                vassalize = HOD
+            }
+
+            if = {
+                limit = {
+                    exists = CHV
+                    CHV = {
+                        is_subject = no
+                        has_opinion = {
+                            who = ROOT
+                            value = 100
+                        }
+                    }
+                }
+                vassalize = CHV
+            }
+
+            east_siberia_region = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            hidden_effect = {
+                east_siberia_region = {
+                    discover_country = CHU
+                    discover_country = HOD
+                    discover_country = CHV
+                }
+                west_siberia_region = {
+                    discover_country = CHU
+                    discover_country = HOD
+                    discover_country = CHV
+                }
+            }
+        }
+    }
+
+    #
+    YUK_D2 = {
+        icon = mission_collect_yasak
+        required_missions = { YUK_D1 }
+        position = 2
+        provinces_to_highlight = { 
+            region = east_siberia_region
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+        }
+        trigger = { 
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				region = east_siberia_region
+			}
+            
+        }
+        effect = { 
+            add_adm_power = 50
+            add_dip_power = 50
+			add_mil_power = 50
+			change_government_reform_progress = 50
+            1047 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+            2446 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+            1056 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+            1057 = {
+				create_colony_mission_reward_province = {
+					country = ROOT
+				}
+			}
+        }
+    }
+
+    #
+    YUK_D3 = {
+        icon = mission_rb_unite_the_clans
+        required_missions = { YUK_D2 }
+        position = 4
+        provinces_to_highlight = {
+            OR = {
+                AND = {
+                    area = buryatia_area
+                    NOT = { owned_by = ROOT }
+                }
+                AND = {
+                    area = buryatia_area
+                    NOT = { is_core = ROOT }
+                }
+                AND = {
+                    area = okhotsk_area
+                    NOT = { owned_by = ROOT }
+                }
+                AND = {
+                    area = okhotsk_area
+                    NOT = { is_core = ROOT }
+                }
+            }
+        }
+        trigger = {
+            buryatia_area = {
+                type = all
+                owned_by = ROOT
+                is_core = ROOT
+            }
+            okhotsk_area = {
+                type = all
+                owned_by = ROOT
+                is_core = ROOT
+            }
+        }
+
+        effect = {
+            country_event = {
+                id = yuk_vassal_event.1
+            }
+            manchuria_region = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+}
+
+
+### SLOT D ###
+YUK_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = YUK
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    YUK_A1 = {
+        icon = mission_rb_colonise_canada
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 10
+                development = 10
+                has_tax_building_trigger = yes
+            }
+        }
+        effect = { 
+            change_adm = 1
+            change_dip = 1
+        }
+    }
+
+    #
+    YUK_A2 = {
+        icon = mission_extent_yasak_to_the_east
+        required_missions = { YUK_A1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 3
+                development = 20
+                has_trade_building_trigger = yes
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = kem_mod_4
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    YUK_B4 = {
+        icon = mission_amur_acquisition
+        required_missions = { YUK_A2 YUK_B2 }
+        position = 3
+        provinces_to_highlight = { 
+            province_id = 1064
+        }
+        trigger = {
+            num_of_trade_embargos = 3
+			1064 = { # Tomsk
+				trade_node_value = 40
+			}
+        }
+        effect = { 
+            add_years_of_income = 2
+        }
+    }
+
+    #
+    YUK_C5 = {
+        icon = mission_parthenon
+        required_missions = { YUK_B4 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = {
+            reform_level = 8
+        }
+        effect = { 
+            add_inflation = -4
+            add_corruption = -2
+            change_government_reform_progress = 100
+        }
+    }
+
+    #
+    YUK_C6 = {
+        icon = unify_piedmont
+        required_missions = { YUK_C5 YUK_D4 }
+        position = 5
+        trigger = {
+			NOT = { great_power_rank = 5 }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = yuk_mod_7
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT E ###
+YUK_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = YUK
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    YUK_B1 = {
+        icon = reformatio_sigismundi
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+            is_in_deficit = no
+            OR = {
+				philosopher = 3
+				natural_scientist = 3
+				artist = 3
+			}
+            splendor = 800
+        }
+        effect = { 
+            add_country_modifier = {
+                name = yuk_mod_12
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    YUK_B2 = {
+        icon = mam_harness_spice_trade
+        required_missions = { YUK_B1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = { 
+            stability = 2
+            prestige = 50
+        }
+        effect = { 
+            add_splendor = 200
+        }
+    }
+
+    #
+    YUK_D4 = {
+        icon = mission_recruit_streltsy
+        required_missions = { YUK_B2 }
+        position = 4
+
+        trigger = {
+            mercantilism = 80
+            OR = {
+                statesman = 5
+                naval_reformer = 5
+                trader = 5
+                spymaster = 5
+            }
+        }
+
+        effect = {
+            custom_tooltip = YUK_D4_statesman_tt
+            tooltip = {
+                add_country_modifier = {
+                    name = yuk_mod_8
+                    duration = -1
+                }
+            }
+
+            custom_tooltip = YUK_D4_naval_reformer_tt
+            tooltip = {
+                add_country_modifier = {
+                    name = yuk_mod_9
+                    duration = -1
+                }
+            }
+
+            custom_tooltip = YUK_D4_trader_tt
+            tooltip = {
+                add_country_modifier = {
+                    name = yuk_mod_10
+                    duration = -1
+                }
+            }
+
+            custom_tooltip = YUK_D4_spymaster_tt
+            tooltip = {
+                add_country_modifier = {
+                    name = yuk_mod_11
+                    duration = -1
+                }
+            }
+
+            hidden_effect = {
+                if = {
+                    limit = { statesman = 5 }
+                    add_country_modifier = {
+                        name = yuk_mod_8
+                        duration = -1
+                    }
+                }
+                else_if = {
+                    limit = { naval_reformer = 5 }
+                    add_country_modifier = {
+                        name = yuk_mod_9
+                        duration = -1
+                    }
+                }
+                else_if = {
+                    limit = { trader = 5 }
+                    add_country_modifier = {
+                        name = yuk_mod_10
+                        duration = -1
+                    }
+                }
+                else_if = {
+                    limit = { spymaster = 5 }
+                    add_country_modifier = {
+                        name = yuk_mod_11
+                        duration = -1
+                    }
+                }
+            }
+        }
+    }
+}

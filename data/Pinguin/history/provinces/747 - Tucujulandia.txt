@@ -1,0 +1,12 @@
+owner = ZVX
+controller = ZVX
+add_core = ZVX
+culture = atlantean
+religion = hellenism
+base_tax = 4
+base_production = 4
+base_manpower = 3
+trade_goods = cloth
+capital = "Tucujulandia"
+is_city = yes
+discovered_by = high_american

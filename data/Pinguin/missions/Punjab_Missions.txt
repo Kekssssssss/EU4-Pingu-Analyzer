@@ -1,0 +1,703 @@
+PUN_A_missions = {
+    slot = 1
+    generic = no
+    ai = yes
+    potential = { tag = PUN }
+    has_country_shield = yes
+
+    PUN_A1 = {
+        icon = mission_subdue_the_afghans
+        position = 1
+        trigger = {
+            army_size_percentage = 1
+            employed_advisor = { category = MIL }
+        }
+        effect = {
+            lahore_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            sistan_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            ghor_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+    PUN_A2 = {
+        icon = mission_the_tiger_triumphant
+        position = 2
+        required_missions = { PUN_A1 }
+        provinces_to_highlight = {
+            area = lahore_area
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = {
+            lahore_area = {
+                type = all
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+        }
+        effect = {
+            multan_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            sirhind_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            add_country_modifier = { name = pun_mod_1 duration = 9125 }
+        }
+    }
+    PUN_A3 = {
+        icon = mng_nomadic_frontier
+        position = 3
+        required_missions = { PUN_A2 }
+        provinces_to_highlight = {
+            OR = { province_id = 508 province_id = 506 }
+            NOT = {
+                AND = {
+                    owned_by = ROOT
+                    development = 10
+                    fort_level = 2
+                }
+            }
+        }
+        trigger = {
+            508 = { owned_by = ROOT development = 10 fort_level = 2 }
+            506 = { owned_by = ROOT development = 10 fort_level = 2 }
+        }
+        effect = {
+            508 = { add_permanent_province_modifier = { name = pun_mod_2 duration = -1 } }
+            506 = { add_permanent_province_modifier = { name = pun_mod_2 duration = -1 } }
+        }
+    }
+
+    PUN_A6 = {
+        icon = mission_restore_the_pagan_kingdom
+        position = 6
+        required_missions = { PUN_A3 PUN_B5 }
+
+        provinces_to_highlight = {
+            OR = {
+                region = west_india_region
+                region = hindusthan_region
+            }
+            NOT = { owned_by = ROOT }
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 70
+                OR = {
+                    region = west_india_region
+                    region = hindusthan_region
+                }
+            }
+        }
+
+        effect = {
+            add_country_modifier = {
+                name = pun_mod_18
+                duration = -1
+            }
+        }
+    }
+}
+
+PUN_B_missions = {
+    slot = 2
+    generic = no
+    ai = yes
+    potential = { tag = PUN }
+    has_country_shield = yes
+
+    PUN_B2 = {
+        icon = mission_the_sultanate_restored
+        position = 2
+        required_missions = { PUN_A1 }
+        provinces_to_highlight = {
+            OR = { area = sistan_area area = ghor_area }
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = {
+            sistan_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+            ghor_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+        }
+        effect = {
+            kalat_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            makran_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+    PUN_B3 = {
+        icon = mission_end_manipuri_raids
+        position = 3
+        required_missions = { PUN_B2 }
+        provinces_to_highlight = {
+            province_id = 2225
+            NOT = {
+                AND = {
+                    owned_by = ROOT
+                    religion = ROOT
+                    development = 12
+                }
+            }
+        }
+        trigger = {
+            2225 = { owned_by = ROOT religion = ROOT development = 12 }
+        }
+        effect = {
+            if = {
+                limit = { religion = vajrayana }
+                2225 = { add_permanent_province_modifier = { name = pun_mod_3 duration = -1 } }
+            }
+            else = { add_stability = 1 }
+        }
+    }
+    PUN_B4 = {
+        icon = mission_omani_marines
+        position = 4
+        required_missions = { PUN_A3 PUN_B3 }
+        provinces_to_highlight = {
+            OR = { area = kalat_area area = makran_area }
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = {
+            kalat_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+            makran_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+        }
+        effect = { 
+            add_mercantilism = 5
+            add_inflation = -2
+        }
+    }
+    PUN_B5 = {
+        icon = mission_arabian_ports
+        position = 5
+        required_missions = { PUN_B4 }
+        provinces_to_highlight = {
+            OR = { province_id = 2233 province_id = 2231 province_id = 575 }
+            NOT = {
+                AND = {
+                    owned_by = ROOT
+                    development = 15
+                    has_building = shipyard
+                }
+            }
+        }
+        trigger = {
+            2233 = { owned_by = ROOT development = 15 has_building = shipyard }
+            2231 = { owned_by = ROOT development = 15 has_building = shipyard }
+            575 = { owned_by = ROOT development = 15 has_building = shipyard }
+        }
+        effect = {
+            hidden_effect = {
+                434 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                575 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                2231 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                2232 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                2233 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                576 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                577 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+                2068 = { add_permanent_province_modifier = { name = pun_mod_4 duration = -1 } }
+
+                2233 = { add_permanent_province_modifier = { name = pun_mod_5 duration = -1 } }
+                2231 = { add_permanent_province_modifier = { name = pun_mod_5 duration = -1 } }
+                575 = { add_permanent_province_modifier = { name = pun_mod_5 duration = -1 } }
+            }
+
+            custom_tooltip = PUN_B5_reward_tt
+
+            kerman_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            mogostan_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+    PUN_B6 = {
+        icon = mission_portuguese_oman
+        position = 6
+        required_missions = { PUN_B5 }
+        provinces_to_highlight = {
+            province_id = 2220
+            NOT = {
+                AND = {
+                    owned_by = ROOT
+                    development = 20
+                    religion = ROOT
+                }
+            }
+        }
+        trigger = {
+            2220 = { owned_by = ROOT development = 20 religion = ROOT }
+        }
+        effect = {
+            add_country_modifier = { name = pun_mod_6 duration = 9125 }
+            add_years_of_income = 1
+        }
+    }
+}
+
+PUN_C_missions = {
+    slot = 3
+    generic = no
+    ai = yes
+    potential = { tag = PUN }
+    has_country_shield = yes
+
+    PUN_C1 = {
+        icon = mission_protect_jain_communities
+        position = 1
+        trigger = {
+            custom_trigger_tooltip = {
+                tooltip = PUN_religious_path_trigger_tt
+                has_country_flag = pun_religious_path_chosen
+            }
+        }
+        effect = {
+            balkh_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            birjand_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            mashhad_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            herat_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            merv_area = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_permanent_claim = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+    PUN_C2 = {
+        icon = mission_arabian_thalassocracy
+        position = 2
+        required_missions = { PUN_C1 }
+        trigger = {
+            OR = {
+                religious_unity = 1
+                custom_trigger_tooltip = {
+                    tooltip = PUN_religious_unity_tt
+                    OR = {
+                        has_idea = tolerance_idea
+                        has_idea = deus_vult
+                    }
+                }
+            }
+        }
+        effect = {
+            custom_tooltip = PUN_religion_choice_reward_modifier_tt
+            if = { limit = { religion = vajrayana } add_country_modifier = { name = pun_mod_7 duration = -1 } }
+            else_if = { limit = { religion = sunni } add_country_modifier = { name = pun_mod_8 duration = -1 } }
+            else_if = { limit = { religion = hinduism } add_country_modifier = { name = pun_mod_9 duration = -1 } }
+            else = { add_country_modifier = { name = pun_mod_10 duration = -1 } }
+        }
+    }
+    PUN_C3 = {
+        icon = per_muslim_integration
+        position = 3
+        required_missions = { PUN_C2 }
+        trigger = {
+            is_in_deficit = no
+            custom_trigger_tooltip = {
+                tooltip = PUN_advisor_trigger_tt
+                OR = {
+                    employed_advisor = { type = inquisitor skill = 5 }
+                    employed_advisor = { type = theologian skill = 5 }
+                }
+            }
+        }
+        effect = {
+            if = { limit = { religion = vajrayana } add_country_modifier = { name = pun_mod_11 duration = -1 } }
+            else = { add_country_modifier = { name = pun_mod_12 duration = -1 } }
+        }
+    }
+    PUN_C4 = {
+        icon = mission_conquer_persia
+        position = 4
+        required_missions = { PUN_B3 PUN_D3 }
+
+        provinces_to_highlight = {
+            region = persia_region
+            NOT = { owned_by = ROOT }
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                region = persia_region
+                value = 50
+            }
+        }
+
+        effect = {
+            add_country_modifier = {
+                name = pun_mod_19
+                duration = -1
+            }
+        }
+    }
+    PUN_C5 = {
+        icon = mam_harness_spice_trade
+        position = 5
+        provinces_to_highlight = {
+            owned_by = ROOT
+            NOT = {
+                OR = {
+                    has_building = workshop
+                    has_building = counting_house
+                }
+            }
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 20
+                OR = { has_building = workshop has_building = counting_house }
+            }
+        }
+        effect = { add_country_modifier = { name = pun_mod_13 duration = 9125 } }
+    }
+    PUN_C6 = {
+        icon = mission_son_own_develop_clothes_and_salt
+        position = 6
+        required_missions = { PUN_C5 }
+        provinces_to_highlight = {
+            owned_by = ROOT
+            trade_goods = cotton
+            NOT = {
+                AND = {
+                    development = 20
+                    has_building = plantations
+                }
+            }
+        }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 5
+                development = 20
+                trade_goods = cotton
+                has_building = plantations
+            }
+        }
+        effect = {
+            every_owned_province = {
+                limit = {
+                    development = 20
+                    trade_goods = cotton
+                    has_building = plantations
+                }
+                hidden_effect = {
+                    add_permanent_province_modifier = {
+                        name = pun_mod_14
+                        duration = -1
+                    }
+                }
+            }
+            custom_tooltip = PUN_cotton_plantations_tooltip
+
+            add_years_of_owned_provinces_production_income = {
+                years = 10
+                trigger = { trade_goods = cotton }
+                custom_tooltip = PUN_cotton_production_tooltip
+            }
+        }
+    }
+}
+
+PUN_D_missions = {
+    slot = 4
+    generic = no
+    ai = yes
+    potential = { tag = PUN }
+    has_country_shield = yes
+
+    PUN_D3 = {
+        icon = mission_finest_carpets
+        position = 3
+        required_missions = { PUN_C2 }
+        provinces_to_highlight = {
+            area = kashmir_area
+            NOT = { development = 10 }
+        }
+        trigger = {
+            kashmir_area = { type = all development = 10 }
+        }
+        effect = { add_country_modifier = { name = pun_mod_15 duration = 9125 } }
+    }
+    PUN_D4 = {
+        icon = mam_refine_the_furusiyya
+        position = 4
+        required_missions = { PUN_D3 }
+        provinces_to_highlight = {
+            area = kashmir_area
+            NOT = {
+                OR = {
+                    has_building = barracks
+                    has_building = training_fields
+                }
+            }
+        }
+        trigger = {
+            kashmir_area = {
+                type = all
+                OR = { has_building = barracks has_building = training_fields }
+            }
+        }
+        effect = { add_country_modifier = { name = pun_mod_16 duration = -1 } }
+        effect = { add_country_modifier = { name = pun_mod_16_2 duration = -1 } }
+    }
+    PUN_D5 = {
+        icon = mission_end_the_shan_domination
+        position = 5
+        required_missions = { PUN_D4 }
+        trigger = {
+            inflation = 0
+            corruption = 0
+            num_of_loans = 0
+            num_of_banners = 50
+        }
+        effect = { add_country_modifier = { name = pun_mod_17 duration = -1 } }
+    }
+
+    PUN_E3 = {
+        icon = mission_conquer_bengal_tau
+        position = 7
+        required_missions = { PUN_E2 PUN_C6 }
+
+        trigger = {
+            OR = {
+                is_year = 1600
+
+                custom_trigger_tooltip = {
+                    tooltip = PUN_E3_banner_counter_tt
+                    check_variable = {
+                        which = pun_banner_event_count
+                        value = 5
+                    }
+                }
+            }
+        }
+
+        effect = {
+            add_years_of_income = 1
+            set_country_flag = pun_dressed_in_kashmir_unlocked
+            set_country_flag = pun_friendship_protected
+
+            if = {
+                limit = {
+                    has_country_flag = pun_partner_chosen
+                }
+
+                event_target:pun_partner = {
+                    set_country_flag = pun_friendship_protected
+                }
+            }
+
+            custom_tooltip = PUN_E3_decision_reward_tt
+        }
+    }
+}
+
+PUN_E_missions = {
+    slot = 5
+    generic = no
+    ai = yes
+    potential = { tag = PUN }
+    has_country_shield = yes
+
+    PUN_E1 = {
+        icon = mission_protect_albania
+        position = 5
+
+        trigger = {
+            OR = {
+                AND = {
+                    alliance_with = KAK
+                    KAK = {
+                        has_opinion = {
+                            who = ROOT
+                            value = 125
+                        }
+                    }
+                }
+                AND = {
+                    alliance_with = QOM
+                    QOM = {
+                        has_opinion = {
+                            who = ROOT
+                            value = 125
+                        }
+                    }
+                }
+                AND = {
+                    alliance_with = MER
+                    MER = {
+                        has_opinion = {
+                            who = ROOT
+                            value = 125
+                        }
+                    }
+                }
+                stability = 3
+            }
+        }
+
+        
+        effect = {
+            custom_tooltip = PUN_E1_reward_tt
+
+            country_event_with_option_insight = {
+                id = punjab_modded_event.2
+
+                option_1 = "
+                    add_country_modifier = {
+                        name = pun_friend_persia
+                        duration = -1
+                    }
+                "
+
+                option_2 = "
+                    add_country_modifier = {
+                        name = pun_friend_kara
+                        duration = -1
+                    }
+                "
+
+                option_3 = "
+                    add_country_modifier = {
+                        name = pun_friend_rajput
+                        duration = -1
+                    }
+                "
+
+                option_4 = "
+                    add_country_modifier = {
+                        name = pun_friend_independent
+                        duration = -1
+                    }
+                "
+            }
+        }
+    }
+
+    PUN_E2 = {
+        icon = mission_into_the_west
+        position = 6
+        required_missions = { PUN_E1 }
+
+        trigger = {
+            OR = {
+                custom_trigger_tooltip = {
+                    tooltip = PUN_E2_ally_trigger_tt
+
+                    has_country_flag = pun_partner_chosen
+                    exists = event_target:pun_partner
+
+                    event_target:pun_partner = {
+                        alliance_with = ROOT
+                        trust = {
+                            who = ROOT
+                            value = 100
+                        }
+                    }
+
+                    trust = {
+                        who = event_target:pun_partner
+                        value = 100
+                    }
+                }
+
+                custom_trigger_tooltip = {
+                    tooltip = PUN_E2_independent_trigger_tt
+
+                    has_country_flag = pun_no_partner
+                    is_year = 1550
+                    stability = 3
+                }
+            }
+        }
+
+        effect = {
+            if = {
+                limit = {
+                    has_country_flag = pun_partner_chosen
+                }
+
+                event_target:pun_partner = {
+                    set_country_flag = pun_banner_exchange_unlocked
+                }
+            }
+            else = {
+                hidden_effect = {
+                    add_adm_power = 100
+                    add_dip_power = 100
+                    add_mil_power = 100
+                }
+            }
+
+            custom_tooltip = PUN_E2_reward_tt
+        }
+    }
+
+}

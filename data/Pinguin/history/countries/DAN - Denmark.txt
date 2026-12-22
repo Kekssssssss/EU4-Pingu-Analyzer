@@ -1,0 +1,147 @@
+government = monarchy
+add_government_reform = kalmar_union
+primary_culture = danish
+religion = catholic
+technology_group = western
+historical_friend = NOR
+capital = 12 #Sjaelland
+
+change_estate_land_share = {
+	estate = estate_nobles
+	share = 8
+}
+change_estate_land_share = {
+	estate = estate_church
+	share = -15
+}
+change_estate_land_share = {
+	estate = estate_burghers
+	share = 7
+}
+
+1397.6.17 = {
+	monarch = {
+		name = "Eric VII"
+		dynasty = Gryf
+		birth_date = 1381.1.1
+		adm = 1
+		dip = 2
+		mil = 3
+	}
+}
+
+1440.4.9 = {
+	monarch = {
+		name = "Christopher III"
+		dynasty = "von Wittelsbach"
+		birth_date = 1416.2.26
+		culture = bavarian
+		adm = 3
+		dip = 6
+		mil = 3
+	}
+	clear_scripted_personalities = yes
+	add_ruler_personality = infertile_personality
+	set_ruler_flag = has_proclaimed_archking_title
+}
+
+1445.9.26 = {
+	queen = {
+		country_of_origin = BRA
+		name = "Dorothea"
+		dynasty = "von Hohenzollern"
+		birth_date = 1430.1.1
+		death_date = 1471.4.11
+		female = yes
+		adm = 5
+		dip = 5
+		mil = 2
+	}
+}
+
+1448.9.1 = {
+	monarch = {
+		name = "Christian I"
+		dynasty = "von Oldenburg"
+		birth_date = 1426.2.1
+		adm = 4
+		dip = 3
+		mil = 2
+	}
+	set_country_flag = christian_elected
+}
+
+1445.9.26 = {
+	queen = {
+		country_of_origin = BRA
+		name = "Dorothea"
+		dynasty = "von Hohenzollern"
+		birth_date = 1430.1.1
+		death_date = 1471.4.11
+		female = yes
+		adm = 5
+		dip = 4
+		mil = 2
+	}
+}
+
+1455.2.2 = {
+	heir = {
+		name = "Hans"
+		monarch_name = "Hans I"
+		dynasty = "von Oldenburg"
+		claim = 95
+		birth_date = 1455.2.2
+		death_date = 1513.2.20
+		adm = 1
+		dip = 3
+		mil = 4
+		leader = { 
+			name = "Hans"
+			type = general
+
+			fire = 2
+			shock = 2
+			manuever = 2
+			siege = 0 
+		}
+	}
+}
+
+1481.5.23 = {
+	monarch = {
+		name = "Hans I"
+		dynasty = "von Oldenburg"
+		birth_date = 1455.2.2
+		adm = 1
+		dip = 3
+		mil = 4
+		leader = { name = "Hans"		type = general	fire = 2	shock = 2	manuever = 2	siege = 0 }
+	}
+	queen = {
+		country_of_origin = SAX
+		name = "Christina"
+		dynasty = "von Wettin"
+		birth_date = 1461.12.25
+		death_date = 1521.12.8
+		female = yes
+		adm = 2
+		dip = 2
+		mil = 3
+	}
+}
+
+1481.7.1 = {
+	heir = {
+		name = "Christian"
+		monarch_name = "Christian II"
+		dynasty = "von Oldenburg"
+		birth_date = 1481.7.1
+		death_date = 1559.1.25
+		claim = 95
+		adm = 1
+		dip = 1
+		mil = 0
+		leader = { name = "Christian II"	type = general	fire = 2	shock = 3	manuever = 2	siege = 1 }
+	}
+}

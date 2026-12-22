@@ -1,0 +1,797 @@
+country_decisions = {
+
+	atlantean_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_atlantis_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = ATL }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			primary_culture = atlantean
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = windward_islands_area
+				area = leeward_islands_area
+				area = dominica_area
+				area = hispaniola_area
+				area = cuba_area
+				area = east_cuba_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			NOT = { exists = KQZ }
+			NOT = { exists = XJK }
+			NOT = { exists = QXV }
+			NOT = { exists = VQX }
+			leeward_islands_area = {
+				type = all
+				owned_by = ROOT
+			}
+			windward_islands_area = {
+				type = all
+				owned_by = ROOT
+			}
+			dominica_area = {
+				type = all
+				owned_by = ROOT
+			}
+			hispaniola_area = {
+				type = all
+				owned_by = ROOT
+			}
+			cuba_area = {
+				type = all
+				owned_by = ROOT
+			}
+			east_cuba_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = ATL
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_atlantis_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	
+	kemetian_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_kemet_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = KEM }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			primary_culture = old_egyptian
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = mississippi_plain_area
+				area = mississippi_area
+				area = west_florida_area
+				area = alabama_area
+				area = north_florida_area
+				area = upper_louisiana_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			mississippi_plain_area = {
+				type = all
+				owned_by = ROOT
+			}
+			mississippi_area = {
+				type = all
+				owned_by = ROOT
+			}
+			west_florida_area = {
+				type = all
+				owned_by = ROOT
+			}
+			alabama_area = {
+				type = all
+				owned_by = ROOT
+			}
+			north_florida_area = {
+				type = all
+				owned_by = ROOT
+			}
+			upper_louisiana_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = KEM
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_kemet_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	amazonian_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_amazons_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = AMZ }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			NOT = { tag = ATL }
+			primary_culture = atlantean
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = grao_para_area
+				area = amapa_area
+				area = guyana_area
+				area = suriname_area
+				area = maranhao_area
+				area = amazon_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			grao_para_area = {
+				type = all
+				owned_by = ROOT
+			}
+			amapa_area = {
+				type = all
+				owned_by = ROOT
+			}
+			guyana_area = {
+				type = all
+				owned_by = ROOT
+			}
+			suriname_area = {
+				type = all
+				owned_by = ROOT
+			}
+			maranhao_area = {
+				type = all
+				owned_by = ROOT
+			}
+			amazon_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = AMZ
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_amazons_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	vinlandian_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_vinland_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = VLD }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			primary_culture = norse
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			culture = norse
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			994 = {
+				owned_by = ROOT
+			}
+			num_of_owned_provinces_with = {
+				culture = norse
+				religion = norse_pagan_reformed
+				value = 30
+			}
+		}
+		effect = {
+			change_tag = VLD
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_vinland_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	eluwankan_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_elu_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = ELU }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			religion = totemism
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			religion = totemism
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			938 = {
+				owned_by = ROOT
+			}
+			num_of_owned_provinces_with = {
+				religion = totemism
+				value = 30
+			}
+		}
+		effect = {
+			change_tag = ELU
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_elu_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	wuyue_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_wuj_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = WUJ }
+			NOT = { tag = PAP }
+			OR = {
+				culture = wu
+				culture = cantonese
+				culture = xibei
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			superregion = north_america_superregion
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			873 = {
+				owned_by = ROOT
+			}
+			num_of_owned_provinces_with = {
+				superregion = north_america_superregion
+				value = 30
+			}
+		}
+		effect = {
+			change_tag = WUJ
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_wuj_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	roninkoku_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_sop_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = SOP }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			religion = shinto
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			religion = shinto
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			2620 = {
+				owned_by = ROOT
+			}
+			num_of_owned_provinces_with = {
+				religion = shinto
+				value = 30
+			}
+		}
+		effect = {
+			change_tag = SOP
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_sop_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	mapuche_empire_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_nit_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = NIT }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			culture = mapuche
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				superregion = andes_superregion
+				superregion = south_america_superregion
+			}
+			
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			787 = {
+				owned_by = ROOT
+			}
+			778 = {
+				owned_by = ROOT
+			}
+			num_of_owned_provinces_with = {
+				OR {
+					superregion = andes_superregion
+					superregion = south_america_superregion
+				}
+				value = 30
+			}
+		}
+		effect = {
+			change_tag = NIT
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_nit_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	Australian_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_australian_Nation_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = AUS }
+			tag = EOR
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 7
+				}
+			}
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		allow = {
+			adm_tech = 8
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			num_of_cities = 25
+			4968 = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_tag = AUS
+			#swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige = 10
+			set_country_flag = formed_australian_Nation_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	
+}
+

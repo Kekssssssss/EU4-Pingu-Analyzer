@@ -1,0 +1,36 @@
+country_decisions = {
+
+	gain_vision = {
+		major = yes
+		color =  { 255 127 36 }
+		potential = {
+			tag = YUK
+			NOT = { has_country_flag = gained_vision_flag }
+		}
+		provinces_to_highlight = {
+		}
+		allow = {
+			is_at_war = no
+		}
+		effect = {
+			set_country_flag = gained_vision_flag
+			china_superregion = {
+				discover_country = YUK
+			}
+			ural_region = {
+				discover_country = YUK
+			}
+			far_east_superregion = {
+				discover_country = YUK
+			}
+			tartary_superregion = {
+				discover_country = YUK
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+
+}

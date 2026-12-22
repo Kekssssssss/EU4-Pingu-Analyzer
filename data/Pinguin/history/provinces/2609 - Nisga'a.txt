@@ -1,0 +1,12 @@
+owner = YKT
+controller = YKT
+add_core = YKT
+culture = yokuts
+religion = totemism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = cotton
+capital = "Nisga'a"
+is_city = yes
+discovered_by = high_american

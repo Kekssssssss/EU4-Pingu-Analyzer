@@ -1,0 +1,12 @@
+owner = QJZ
+controller = QJZ
+add_core = QJZ
+culture = atlantean
+religion = hellenism
+base_tax = 4
+base_production = 4
+base_manpower = 3
+trade_goods = livestock
+capital = "Essequibo"
+is_city = yes
+discovered_by = high_american

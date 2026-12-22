@@ -1,0 +1,12 @@
+owner = QXK
+controller = QXK
+add_core = QXK
+culture = cappadocian_greek
+religion = kemetism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = livestock
+capital = "Missouri"
+is_city = yes
+discovered_by = high_american

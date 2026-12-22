@@ -1,0 +1,16 @@
+#4349 - Laguna
+
+owner = CEB
+controller = CEB
+add_core = CEB
+culture = filipino
+religion = animism
+capital = "Laguna"
+trade_goods = grain
+hre = no
+base_tax = 3
+base_production = 3
+base_manpower = 1
+is_city = yes
+discovered_by = chinese
+

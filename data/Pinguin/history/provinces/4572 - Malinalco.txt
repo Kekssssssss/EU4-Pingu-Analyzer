@@ -1,0 +1,12 @@
+owner = MAT
+controller = MAT
+add_core = MAT
+culture = matlatzinca
+religion = nahuatl
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = livestock
+capital = "Malinalco"
+is_city = yes
+discovered_by = high_american

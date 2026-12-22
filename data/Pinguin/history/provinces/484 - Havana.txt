@@ -1,0 +1,13 @@
+owner = LAC
+controller = LAC
+add_core = LAC
+culture = atlantean
+religion = mesoamerican_religion
+base_tax = 4
+base_production = 2
+base_manpower = 3
+trade_goods = sugar
+capital = "Havana"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

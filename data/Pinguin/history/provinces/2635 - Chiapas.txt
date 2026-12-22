@@ -1,0 +1,12 @@
+owner = ITZ
+controller = ITZ
+add_core = ITZ
+culture = lacandon
+religion = mesoamerican_religion
+base_tax = 4
+base_production = 2
+base_manpower = 3
+trade_goods = cotton
+capital = "Chiapas"
+is_city = yes
+discovered_by = high_american

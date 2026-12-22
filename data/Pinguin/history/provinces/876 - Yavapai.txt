@@ -1,0 +1,12 @@
+owner = JQX
+controller = JQX
+add_core = JQX
+culture = cantonese
+religion = confucianism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = copper
+capital = "Yavapai"
+is_city = yes
+discovered_by = high_american

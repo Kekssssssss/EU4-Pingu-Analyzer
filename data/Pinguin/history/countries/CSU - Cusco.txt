@@ -1,0 +1,75 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = inca
+religion = inti
+technology_group = high_american
+capital = 808	# Cuzco
+fixed_capital = 808 # Cannot move capital away from this province & no power cost to move to it
+
+
+1438.1.1 = {
+	monarch = {
+		name = "Pachacuti"
+		dynasty = "Hanan"
+		birth_date = 1400.1.1
+		adm = 4
+		dip = 3
+		mil = 5
+		leader = { name = "Pachacuti"	type = general	fire = 3	shock = 5	manuever = 4	siege = 2 }
+	}
+	clear_scripted_personalities = yes
+	#add_ruler_personality = legendary_conqueror_personality
+}
+	
+1440.1.1 = {
+	heir = {
+		name = "Tupac-Yupanqui"
+		monarch_name = "Tupac Yupanqui"
+		dynasty = "Hanan"
+		birth_date = 1440.1.1
+		death_date = 1493.1.1
+		claim = 95
+		adm = 5
+		dip = 3
+		mil = 6
+	}
+	clear_scripted_personalities = yes
+	add_ruler_personality = legendary_conqueror_personality
+	add_heir_personality = lawgiver_personality
+}
+
+1471.1.1 = {
+	monarch = {
+		name = "Tupac Yupanqui"
+		dynasty = "Hanan"
+		adm = 5
+		dip = 3
+		mil = 6
+	}
+	clear_scripted_personalities = yes
+	add_ruler_personality = lawgiver_personality
+}
+
+1475.1.1 = {
+	heir = {
+		name = "Huayana Capac"
+		monarch_name = "Huayana Capac"
+		dynasty = "Hanan"
+		birth_date = 1475.1.1 # Approx.
+		death_date = 1527.1.1
+		claim = 95
+		adm = 5
+		dip = 2
+		mil = 3
+	}
+}
+
+1493.1.1 = {
+	monarch = {
+		name = "Huayna-Capac"
+		dynasty = "Hanan"
+		adm = 5
+		dip = 2
+		mil = 3
+	}
+}

@@ -1,0 +1,740 @@
+namespace = respawn_event_space
+
+country_event = {
+	id = respawn_event_space.1
+	title = respawn_event_space.1.t
+	desc = respawn_event_space.1.desc
+	picture = BYZ_GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		NOT = { ai = yes }
+		NOT = { has_country_flag = respawn_complete_flag }
+	}
+	# Crownland, Estates
+	option = {
+		name = respawn_event_space.1.a
+				# Estates
+		trigger = {
+			is_year = 1445
+		}
+		set_country_flag = respawn_complete_flag
+		hidden_effect = {
+			reset_customisation = yes
+		}
+		if = {
+			limit = {
+				has_estate = estate_brahmins
+			}
+			add_estate_loyalty = {
+				estate = estate_brahmins
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_brahmins
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_church
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_maratha
+			}
+			add_estate_loyalty = {
+				estate = estate_maratha
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_maratha
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nobles
+			}
+			add_estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nobles
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_vaisyas
+			}
+			add_estate_loyalty = {
+				estate = estate_vaisyas
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_vaisyas
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_burghers
+			}
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_burghers
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_cossacks
+			}
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_cossacks
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nomadic_tribes
+			}
+			add_estate_loyalty = {
+				estate = estate_nomadic_tribes
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nomadic_tribes
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_dhimmi
+			}
+			add_estate_loyalty = {
+				estate = estate_dhimmi
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_dhimmi
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_jains
+			}
+			add_estate_loyalty = {
+				estate = estate_jains
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_jains
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_janissaries
+			}
+			add_estate_loyalty = {
+				estate = estate_janissaries
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_janissaries
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_eunuchs
+			}
+			add_estate_loyalty = {
+				estate = estate_eunuchs
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_eunuchs
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_qizilbash
+			}
+			add_estate_loyalty = {
+				estate = estate_qizilbash
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_qizilbash
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_ghulams
+			}
+			add_estate_loyalty = {
+				estate = estate_ghulams
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_ghulams
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_rajput
+			}
+			add_estate_loyalty = {
+				estate = estate_rajput
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_rajput
+				share = -5
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = respawn_indicator_1
+				duration = -1
+			}
+		}
+	}
+
+	# Crownland, Estates, Economy
+	option = {
+		name = respawn_event_space.1.b
+		trigger = {
+			is_year = 1445
+		}
+		set_country_flag = respawn_complete_flag
+		hidden_effect = {
+			reset_customisation = yes
+		}
+		if = {
+			limit = {
+				has_estate = estate_brahmins
+			}
+			add_estate_loyalty = {
+				estate = estate_brahmins
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_brahmins
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_church
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_maratha
+			}
+			add_estate_loyalty = {
+				estate = estate_maratha
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_maratha
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nobles
+			}
+			add_estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nobles
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_vaisyas
+			}
+			add_estate_loyalty = {
+				estate = estate_vaisyas
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_vaisyas
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_burghers
+			}
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_burghers
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_cossacks
+			}
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_cossacks
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nomadic_tribes
+			}
+			add_estate_loyalty = {
+				estate = estate_nomadic_tribes
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nomadic_tribes
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_dhimmi
+			}
+			add_estate_loyalty = {
+				estate = estate_dhimmi
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_dhimmi
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_jains
+			}
+			add_estate_loyalty = {
+				estate = estate_jains
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_jains
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_janissaries
+			}
+			add_estate_loyalty = {
+				estate = estate_janissaries
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_janissaries
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_eunuchs
+			}
+			add_estate_loyalty = {
+				estate = estate_eunuchs
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_eunuchs
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_qizilbash
+			}
+			add_estate_loyalty = {
+				estate = estate_qizilbash
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_qizilbash
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_ghulams
+			}
+			add_estate_loyalty = {
+				estate = estate_ghulams
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_ghulams
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_rajput
+			}
+			add_estate_loyalty = {
+				estate = estate_rajput
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_rajput
+				share = -5
+			}
+		}
+		add_treasury = 2000
+		add_inflation = -10
+		add_corruption = -2
+		capital_scope = {
+			add_province_modifier = {
+				name = respawn_indicator_2
+				duration = -1
+			}
+		}
+	}
+	# Crownland, Estates, Economy, Military
+	option = {
+		name = respawn_event_space.1.c
+		trigger = {
+			is_year = 1445
+		}
+		set_country_flag = respawn_complete_flag
+		hidden_effect = {
+			reset_customisation = yes
+		}
+		if = {
+			limit = {
+				has_estate = estate_brahmins
+			}
+			add_estate_loyalty = {
+				estate = estate_brahmins
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_brahmins
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_church
+			}
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_church
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_maratha
+			}
+			add_estate_loyalty = {
+				estate = estate_maratha
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_maratha
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nobles
+			}
+			add_estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nobles
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_vaisyas
+			}
+			add_estate_loyalty = {
+				estate = estate_vaisyas
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_vaisyas
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_burghers
+			}
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_burghers
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_cossacks
+			}
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_cossacks
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_nomadic_tribes
+			}
+			add_estate_loyalty = {
+				estate = estate_nomadic_tribes
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_nomadic_tribes
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_dhimmi
+			}
+			add_estate_loyalty = {
+				estate = estate_dhimmi
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_dhimmi
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_jains
+			}
+			add_estate_loyalty = {
+				estate = estate_jains
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_jains
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_janissaries
+			}
+			add_estate_loyalty = {
+				estate = estate_janissaries
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_janissaries
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_eunuchs
+			}
+			add_estate_loyalty = {
+				estate = estate_eunuchs
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_eunuchs
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_qizilbash
+			}
+			add_estate_loyalty = {
+				estate = estate_qizilbash
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_qizilbash
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_ghulams
+			}
+			add_estate_loyalty = {
+				estate = estate_ghulams
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_ghulams
+				share = -5
+			}
+		}
+		if = {
+			limit = {
+				has_estate = estate_rajput
+			}
+			add_estate_loyalty = {
+				estate = estate_rajput
+				loyalty = 100
+			}
+			change_estate_land_share = {
+				estate = estate_rajput
+				share = -5
+			}
+		}
+		add_treasury = 2000
+		add_inflation = -10
+		add_corruption = -2
+		add_country_modifier = {
+			name = respawn_blobbing_mod
+			duration = 10950
+		}
+		add_country_modifier = {
+			name = respawn_quali_mod
+			duration = 10950
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = respawn_indicator_3
+				duration = -1
+			}
+		}
+	}
+	# Military
+	option = {
+		name = respawn_event_space.1.d
+		trigger = {
+			is_year = 1445
+		}
+		set_country_flag = respawn_complete_flag
+		hidden_effect = {
+			reset_customisation = yes
+		}
+		add_country_modifier = {
+			name = respawn_quali_mod
+			duration = 10950
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = respawn_indicator_4
+				duration = -1
+			}
+		}
+	}
+	# Viper
+	option = {
+		name = respawn_event_space.1.e
+		trigger = {
+			NOT = { is_year = 1445 }
+		}
+		set_country_flag = respawn_complete_flag
+		define_general = {
+			name = "Sam"
+			shock = 2
+			fire = 0
+			manuever = 1
+			siege = 2
+		}
+		add_country_modifier = {
+			name = independence_warrior
+			duration = 3650
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					tag = PUN
+				}
+				persia_region = {
+					discover_country = PUN
+				}
+				arabia_region = {
+					discover_country = PUN
+				}
+				mashriq_region = {
+					discover_country = PUN
+				}
+				caucasia_region = {
+					discover_country = PUN
+				}
+				anatolia_region = {
+					discover_country = PUN
+				}
+				khorasan_region = {
+					discover_country = PUN
+				}
+				arabian_sea_region = {
+					discover_country = PUN
+				}
+				central_asia_region = {
+					discover_country = PUN
+				}
+			}
+		}
+		#add_country_modifier = {
+		#	name = independence_warrior_2
+		#	duration = 14600
+		#}
+	}
+}

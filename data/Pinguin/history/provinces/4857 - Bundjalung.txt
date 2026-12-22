@@ -1,0 +1,23 @@
+#4857 - Bundjalung
+
+latent_trade_goods = {
+	coal
+}
+
+culture = aboriginal
+religion = animism
+capital = "Bundjalung"
+hre = no
+trade_goods = unknown
+base_manpower = 1
+base_tax = 2 
+base_production = 2
+owner = EOR
+controller = EOR
+add_core = EOR
+discovered_by = aboriginal_tech
+
+#add_province_triggered_modifier = reiches_australien
+
+1642.11.24 = { discovered_by = NED } # Abel Tasman
+

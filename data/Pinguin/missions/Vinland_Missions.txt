@@ -1,0 +1,632 @@
+### SLOT A ###
+VLD_slot_1 = {
+    slot = 1
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZXV    # Vinborg
+            tag = VZX    # Skjoldheim
+            tag = KAD    # Kaskadia 
+            tag = KZX    # Bjarnavik
+            tag = JZX    # Draugrfjord
+            tag = XKV    # Ulfrland
+            tag = QKV    # Thorsdalr
+            tag = ZKV    # Ravnaskogr
+            tag = XQV    # Midholl
+            tag = VLD    # Vinland
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+
+    has_country_shield = yes
+
+    #
+    VLD_A1 = {
+        icon = mission_rb_colonise_canada
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { 
+            OR = {
+                area = cote_nord_area
+                area = minnessota_area
+            }
+            has_discovered = ROOT
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = { 
+            OR = {
+                cote_nord_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                minnessota_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+            }
+        }
+        effect = { 
+            change_estate_land_share = {
+                estate = estate_burghers
+                share = -5
+            }
+        }
+    }
+
+    #
+    VLD_A2 = {
+        icon = mission_invade_island
+        required_missions = { VLD_A1 }
+        position = 2
+        provinces_to_highlight = { 
+            OR = {
+                area = newfoundland_area
+                area = red_river_area
+            }
+            has_discovered = ROOT
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = { 
+            OR = {
+                newfoundland_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                red_river_area = {
+                    type = all
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+            }
+        }
+        effect = { 
+            add_adm_power = 50
+            add_dip_power = 50
+            1104 = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                    NOT = { is_core = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+            1105 = {
+                limit = {
+                    NOT = { is_permanent_claim = ROOT }
+                    NOT = { is_core = ROOT }
+                }
+                add_permanent_claim = ROOT
+            }
+        }
+    }
+
+    #
+    VLD_A3 = {
+        icon = mission_rb_settle_the_north
+        required_missions = { VLD_A2 VLD_B3 }
+        position = 4
+        provinces_to_highlight = { 
+            OR = {
+                province_id = 1104
+                province_id = 1105
+            }
+        }
+        trigger = {
+            OR = {
+                1104 = {
+                    owned_by = ROOT
+                    OR = { has_building = dock has_building = drydock }
+                }
+                1105 = {
+                    owned_by = ROOT
+                    OR = { has_building = dock has_building = drydock }
+                }
+            }
+        }
+        effect = { 
+            scandinavia_region = {
+                limit = {
+                    NOT = { is_core = ROOT }
+                    NOT = { is_claim = ROOT }
+                }
+                add_claim = ROOT
+            }
+        }
+    }
+
+    #
+    VLD_A4 = {
+        icon = mission_slay_the_lion
+        required_missions = { VLD_A3 }
+        position = 5
+        provinces_to_highlight = {
+            OR = {
+                region = scandinavia_region
+                region = british_isles_region
+            }
+            
+            NOT = { owned_by = ROOT }
+        }
+        trigger = { 
+            OR = {
+                num_of_owned_provinces_with = {
+                    value = 10
+                    region = scandinavia_region
+                }
+                num_of_owned_provinces_with = {
+                    value = 10
+                    region = british_isles_region
+                }
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = vld_perma_mod_1
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT B ###
+VLD_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZXV    # Vinborg
+            tag = VZX    # Skjoldheim
+            tag = KAD    # Kaskadia 
+            tag = KZX    # Bjarnavik
+            tag = JZX    # Draugrfjord
+            tag = XKV    # Ulfrland
+            tag = QKV    # Thorsdalr
+            tag = ZKV    # Ravnaskogr
+            tag = XQV    # Midholl
+            tag = VLD    # Vinland
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    VLD_B1 = {
+        icon = mission_subjugate_the_merchants
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+            is_in_deficit = no
+            OR = { philosopher = 3 natural_scientist = 3 artist = 3 }
+            splendor = 800
+        }
+        effect = { 
+            add_country_modifier = { name = kem_mod_1 duration = 7300 }
+        }
+    }
+
+    #
+    VLD_B2 = {
+        icon = mam_harness_spice_trade
+        required_missions = { VLD_B1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = { stability = 3 prestige = 70 }
+        effect = { add_splendor = 200 }
+    }
+
+    #
+    VLD_B3 = {
+        icon = mission_crown_of_norway
+        required_missions = { VLD_B2 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+            treasury = 1500
+            NOT = { num_of_loans = 1 }
+            adm_power = 700
+            dip_power = 700
+            mil_power = 700
+        }
+        effect = { add_country_modifier = { name = kem_mod_2 duration = 7300 } }
+    }
+
+    #
+    VLD_B4 = {
+        icon = mission_the_caucasus_rus
+        required_missions = { VLD_C4 }
+        position = 5
+        provinces_to_highlight = { 
+            OR = { province_id = 993 province_id = 1008 }
+        }
+        trigger = {
+            OR = {
+                993 = { owned_by = ROOT province_has_center_of_trade_of_level = 3 }
+                1008 = { owned_by = ROOT province_has_center_of_trade_of_level = 3 }
+            }
+        }
+        effect = { add_years_of_income = 2 }
+    }
+}
+
+
+### SLOT C ###
+VLD_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZXV    # Vinborg
+            tag = VZX    # Skjoldheim
+            tag = KAD    # Kaskadia 
+            tag = KZX    # Bjarnavik
+            tag = JZX    # Draugrfjord
+            tag = XKV    # Ulfrland
+            tag = QKV    # Thorsdalr
+            tag = ZKV    # Ravnaskogr
+            tag = XQV    # Midholl
+            tag = VLD    # Vinland
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    VLD_C1 = {
+        icon = mission_extent_yasak_to_the_east
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = {
+            OR = {
+                AND = { area = trois_rivieres_area area = lower_canada_area }
+                AND = { area = wisconsin_area area = illinois_country_area }
+            }
+            has_discovered = ROOT
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = { 
+            OR = {
+                AND = {
+                    trois_rivieres_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                    lower_canada_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                }
+                AND = {
+                    wisconsin_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                    illinois_country_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                }
+            }
+        }
+        effect = { 
+            huronia_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT }
+            ottawa_valley_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT }
+        }
+    }
+
+    #
+    VLD_C2 = {
+        icon = mission_amur_acquisition
+        required_missions = { VLD_C1 }
+        position = 2
+        provinces_to_highlight = { 
+            OR = {
+                AND = { area = huronia_area area = ottawa_valley_area }
+                area = south_dakota_area
+            }
+            has_discovered = ROOT
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = { 
+            OR = {
+                AND = {
+                    huronia_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                    ottawa_valley_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                }
+                south_dakota_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+            }
+        }
+        effect = { 
+            upper_canada_area = { limit = { NOT = { is_core = ROOT } NOT = { is_permanent_claim = ROOT } } add_permanent_claim = ROOT }
+        }
+    }
+
+    #
+    VLD_C3 = {
+        icon = mission_cocoa
+        required_missions = { VLD_C2 }
+        position = 3
+        provinces_to_highlight = { 
+            OR = { area = upper_canada_area area = central_plains_area }
+            has_discovered = ROOT
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+        }
+        trigger = { 
+            OR = {
+                upper_canada_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+                central_plains_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+            }
+        }
+        effect = { add_country_modifier = { name = kem_mod_3 duration = 7300 } }
+    }
+
+    #
+    VLD_C4 = {
+        icon = mission_norse_faith
+        required_missions = { VLD_B3 VLD_C3 VLD_D3 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = {
+            adm_tech = 8
+        }
+        effect = { add_country_modifier = { name = vld_perma_mod_2 duration = -1 } }
+    }
+
+    #
+    VLD_C5 = {
+        icon = mission_parthenon
+        required_missions = { VLD_C4 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { reform_level = 7 }
+        effect = { remove_government_reform = new_world_state }
+    }
+
+    #
+    VLD_C6 = {
+        icon = mission_northumberland_coast
+        required_missions = { VLD_B4 VLD_D4 VLD_C5 }
+        position = 6
+        provinces_to_highlight = { OR = { province_id = 1 province_id = 245 } }
+        trigger = {
+            OR = {
+                1 = { NOT = { nationalism = 1 } religion = norse_pagan_reformed owned_by = ROOT }
+                245 = { NOT = { nationalism = 1 } religion = norse_pagan_reformed owned_by = ROOT }
+            }
+        }
+        effect = { add_country_modifier = { name = vld_perma_mod_3 duration = -1 } }
+    }
+}
+
+
+### SLOT D ###
+VLD_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZXV    # Vinborg
+            tag = VZX    # Skjoldheim
+            tag = KAD    # Kaskadia 
+            tag = KZX    # Bjarnavik
+            tag = JZX    # Draugrfjord
+            tag = XKV    # Ulfrland
+            tag = QKV    # Thorsdalr
+            tag = ZKV    # Ravnaskogr
+            tag = XQV    # Midholl
+            tag = VLD    # Vinland
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    VLD_D1 = {
+        icon = mission_collect_yasak
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 10
+                development = 10
+                has_tax_building_trigger = yes
+            }
+        }
+        effect = { 
+            change_adm = 1
+            change_dip = 1
+        }
+    }
+
+    #
+    VLD_D2 = {
+        icon = mission_che_botanical_exports
+        required_missions = { VLD_D1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = {
+            num_of_owned_provinces_with = {
+                value = 3
+                development = 20
+                has_trade_building_trigger = yes
+            }
+        }
+        effect = {
+            add_country_modifier = {
+                name = kem_mod_4
+                duration = 7300
+            }
+        }
+    }
+
+    #
+    VLD_D3 = {
+        icon = mission_hessian_jaeger_corps
+        required_missions = { VLD_D2 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+            OR = {
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_manpower_building_trigger = yes
+                }
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_forcelimit_building_trigger = yes
+                } 
+            }
+        }
+        effect = { 
+            if = { 
+                limit = { 
+                    has_dlc = "Rights of Man" 
+                    NOT = { num_of_ruler_traits = { amount = 3 } }
+                } 
+                add_ruler_personality = strict_personality
+            }
+            else = { add_army_tradition = 20 } 
+        }
+    }
+
+    #
+    VLD_D4 = {
+        icon = mission_modernized_vikings
+        required_missions = { VLD_C4 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                value = 10
+                has_building = soldier_households
+                has_tax_building_trigger = yes
+                development = 20
+            }
+        }
+        effect = { 
+            #add_mil_tech = 1
+            add_mil_power = 300
+        }
+    }
+}
+
+
+### SLOT E ###
+VLD_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ZXV    # Vinborg
+            tag = VZX    # Skjoldheim
+            tag = KAD    # Kaskadia 
+            tag = KZX    # Bjarnavik
+            tag = JZX    # Draugrfjord
+            tag = XKV    # Ulfrland
+            tag = QKV    # Thorsdalr
+            tag = ZKV    # Ravnaskogr
+            tag = XQV    # Midholl
+            tag = VLD    # Vinland
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    #
+    VLD_E1 = {
+        icon = mission_land_of_churches
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                religion = norse_pagan_reformed
+                value = 25
+                has_tax_building_trigger = yes
+            }
+        }
+        effect = { 
+            change_dip = 1
+        }
+    }
+
+    #
+    VLD_E2 = {
+        icon = mission_the_sudebnik
+        required_missions = { VLD_E1 }
+        position = 2
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                culture = norse
+                value = 35
+                has_tax_building_trigger = yes
+                development = 10
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = vld_perma_mod_4
+                duration = -1
+            }
+        }
+    }
+
+    #
+    VLD_E3 = {
+        icon = fra_appease_the_princes
+        required_missions = { VLD_D3 VLD_E2 }
+        position = 4
+        provinces_to_highlight = { }
+        trigger = { 
+            OR = {
+                num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                    superregion = europe_superregion
+                    value = 40
+                }
+                custom_trigger_tooltip = {
+                    tooltip = vld_western_ally_tt
+                    any_ally = {
+                        capital_scope = {
+                            superregion = europe_superregion
+                        }
+                        custom_trigger_tooltip = {
+                            tooltip = vld_ally_west
+                            num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                                superregion = europe_superregion
+                                value = 70
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        effect = { 
+            add_country_modifier = {
+                name = vld_perma_mod_5
+                duration = -1
+            }
+        }
+    }
+
+    #
+    VLD_E4 = {
+        icon = unify_piedmont
+        required_missions = { VLD_E3 }
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+                has_building = cathedral
+                value = 20
+            }
+        }
+        effect = { 
+            change_adm = 2
+            change_dip = 2
+            change_mil = 2
+            add_country_modifier = {
+                name = kem_mod_5
+                duration = 7300
+            }
+        }
+    }
+}

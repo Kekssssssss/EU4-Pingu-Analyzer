@@ -1,0 +1,32 @@
+government = monarchy
+add_government_reform = new_world_state
+primary_culture = putun
+religion = mesoamerican_religion
+technology_group = high_american
+capital = 842	# Petén
+
+
+1424.1.1 = {
+	monarch = {
+		name = "Ahkinxok Muluchtzekel"
+		dynasty = "Itza"
+		birth_date = 1392.1.1
+		adm = 4
+		dip = 5
+		mil = 4
+	}
+}
+
+1424.1.1 = {
+	heir = {
+		name = "Ahkinxok Muluchtzekel"
+		monarch_name = "Ahkinxok Muluchtzekel I"
+		dynasty = "Itza"
+		birth_date = 1424.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 2
+		dip = 5
+		mil = 4
+	}
+}

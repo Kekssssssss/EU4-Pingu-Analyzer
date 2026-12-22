@@ -1,0 +1,33 @@
+government = monarchy
+add_government_reform = new_world_state
+government_rank = 1
+technology_group = chinese
+religion = confucianism
+primary_culture = xibei
+capital = 868
+
+1424.1.1 = {
+	monarch = {
+		name = "Ho"
+		dynasty = "Fang"
+		birth_date = 1392.1.1
+		adm = 6
+		dip = 2
+		mil = 2
+	}
+}
+
+1424.1.1 = {
+	heir = {
+		name = "Ho"
+		monarch_name = "Ho II"
+		dynasty = "Fang"
+		birth_date = 1424.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 6
+		dip = 3
+		mil = 3
+	}
+}
+

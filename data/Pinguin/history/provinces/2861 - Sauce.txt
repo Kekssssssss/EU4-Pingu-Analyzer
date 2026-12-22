@@ -1,0 +1,12 @@
+owner = CRA
+controller = CRA
+add_core = CRA
+culture = patagonian
+religion = totemism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = cotton
+capital = "Sauce"
+is_city = yes
+discovered_by = high_american

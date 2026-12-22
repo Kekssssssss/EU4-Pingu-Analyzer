@@ -1,0 +1,12 @@
+owner = COF
+controller = COF
+add_core = COF
+culture = catawba
+religion = totemism
+base_tax = 2
+base_production = 3
+base_manpower = 2
+trade_goods = cocoa
+capital = "Cumberland"
+is_city = yes
+discovered_by = high_american

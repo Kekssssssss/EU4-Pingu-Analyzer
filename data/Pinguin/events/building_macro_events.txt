@@ -1,0 +1,1175 @@
+namespace = macro_event
+
+# ============================================================
+# macro_event.1  PORTAL
+# ============================================================
+country_event = {
+    id = macro_event.1
+    title = macro_event.1.t
+    desc = macro_event.1.desc
+    is_triggered_only = yes
+
+    # PORTAL1 -> DELETE_BUILDINGS
+    option = {
+        name = macro_event.1.a
+        custom_tooltip = macro_event.1.a.tt
+        country_event = {
+            id = macro_event.2
+        }
+    }
+
+    # PORTAL2 -> DELETE_DOCKS
+    option = {
+        name = macro_event.1.b
+        custom_tooltip = macro_event.1.b.tt
+        country_event = {
+            id = macro_event.3
+        }
+    }
+
+    # PORTAL3 -> DELETE_SHIPYARDS
+    option = {
+        name = macro_event.1.c
+        custom_tooltip = macro_event.1.c.tt
+        country_event = {
+            id = macro_event.4
+        }
+    }
+
+    # PORTAL4 -> DELETE_CHURCHES
+    option = {
+        name = macro_event.1.d
+        custom_tooltip = macro_event.1.d.tt
+        country_event = {
+            id = macro_event.5
+        }
+    }
+
+    # PORTAL5 -> DELETE_WORKSHOPS
+    option = {
+        name = macro_event.1.e
+        custom_tooltip = macro_event.1.e.tt
+        country_event = {
+            id = macro_event.6
+        }
+    }
+
+    # PORTAL6 -> DELETE_MANUFACTORIES (placeholder for now)
+    option = {
+        name = macro_event.1.f
+        custom_tooltip = macro_event.1.f.tt
+        country_event = {
+            id = macro_event.7
+        }
+    }
+
+    # PORTAL7 -> DELETE_IMPRESSMENT (placeholder for now)
+    option = {
+        name = macro_event.1.g
+        custom_tooltip = macro_event.1.g.tt
+        country_event = {
+            id = macro_event.8
+        }
+    }
+
+    # PORTAL8 -> Nein danke
+    option = {
+        name = macro_event.1.h
+        custom_tooltip = macro_event.1.h.tt
+    }
+}
+
+# ============================================================
+# macro_event.2  DELETE_BUILDINGS
+# ============================================================
+country_event = {
+    id = macro_event.2
+    title = macro_event.2.t
+    desc = macro_event.2.desc
+    is_triggered_only = yes
+
+    # DELETE_BUILDINGS1 - delete trade buildings outside CoT/Estuary
+    option = { # DELETE_BUILDINGS1 - delete trade buildings outside CoT/Estuary
+    name = macro_event.2.a
+    custom_tooltip = macro_event.2.a.tt
+
+    hidden_effect = {
+        every_owned_province = {
+            limit = {
+                OR = {
+                    has_building = marketplace
+                    has_building = trade_depot
+                    has_building = stock_exchange
+                }
+
+                NOT = {
+                    province_has_center_of_trade_of_level = 1
+                }
+            }
+
+            if = {
+                limit = { has_building = marketplace }
+                remove_building = marketplace
+            }
+            if = {
+                limit = { has_building = trade_depot }
+                remove_building = trade_depot
+            }
+            if = {
+                limit = { has_building = stock_exchange }
+                remove_building = stock_exchange
+            }
+        }
+    }
+}
+
+    # DELETE_BUILDINGS2 - delete cathedrals
+    option = {
+        name = macro_event.2.b
+        custom_tooltip = macro_event.2.b.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = { has_building = cathedral }
+                remove_building = cathedral
+            }
+        }
+    }
+
+    # DELETE_BUILDINGS3 - delete ramparts
+    option = {
+        name = macro_event.2.c
+        custom_tooltip = macro_event.2.c.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = { has_building = ramparts }
+                remove_building = ramparts
+            }
+        }
+    }
+
+    # DELETE_BUILDINGS4 - delete soldier_households outside {grain fish livestock wine}
+    option = {
+        name = macro_event.2.d
+        custom_tooltip = macro_event.2.d.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = { 
+                    has_building = soldier_households
+                    NOT = {
+                        OR = {
+                            trade_goods = grain
+                            trade_goods = fish
+                            trade_goods = livestock
+                            trade_goods = wine
+                        }
+                    }
+                }
+                remove_building = soldier_households
+            }
+        }
+    }
+
+    # DELETE_BUILDINGS5 - delete soldier_households outside goods AND no other manufactory
+    option = {
+        name = macro_event.2.e
+        custom_tooltip = macro_event.2.e.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = { 
+                    has_building = soldier_households
+                    NOT = {
+                        OR = {
+                            trade_goods = grain
+                            trade_goods = fish
+                            trade_goods = livestock
+                            trade_goods = wine
+                        }
+                    }
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+                }
+                remove_building = soldier_households
+            }
+        }
+
+    }
+
+    # Nein danke
+    option = {
+        name = macro_event.2.f
+        custom_tooltip = macro_event.2.f.tt
+    }
+
+    # Zurück zum PORTAL
+    option = {
+        name = macro_event.2.g
+        custom_tooltip = macro_event.2.g.tt
+        country_event = { id = macro_event.1 }
+    }
+}
+
+# ============================================================
+# macro_event.3  DELETE_DOCKS
+# ============================================================
+country_event = {
+    id = macro_event.3
+    title = macro_event.3.t
+    desc = macro_event.3.desc
+    is_triggered_only = yes
+
+    # DELETE_DOCKS1 - delete dock/drydock if no shipyard/grand_shipyard
+    option = {
+        name = macro_event.3.a
+        custom_tooltip = macro_event.3.a.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = dock
+                        has_building = drydock
+                    }
+                    NOT = {
+                        OR = {
+                            has_building = shipyard
+                            has_building = grand_shipyard
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = dock }
+                    remove_building = dock
+                }
+                if = {
+                    limit = { has_building = drydock }
+                    remove_building = drydock
+                }
+            }
+        }
+    }
+
+    # DELETE_DOCKS2 - delete dock/drydock if no "real" manufactory present
+    option = {
+        name = macro_event.3.b
+        custom_tooltip = macro_event.3.b.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = dock
+                        has_building = drydock
+                    }
+
+                    # no "real" manufactory (+1 local goods produced)
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = dock }
+                    remove_building = dock
+                }
+                if = {
+                    limit = { has_building = drydock }
+                    remove_building = drydock
+                }
+            }
+        }
+    }
+
+    # DELETE_DOCKS3 - delete dock/drydock if NOT (barracks-family AND regimental-camp-family)
+    option = {
+        name = macro_event.3.c
+        custom_tooltip = macro_event.3.c.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = dock
+                        has_building = drydock
+                    }
+
+                    NOT = {
+                        AND = {
+                            OR = {
+                                has_building = barracks
+                                has_building = training_fields
+                            }
+                            OR = {
+                                has_building = regimental_camp
+                                has_building = conscription_center
+                            }
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = dock }
+                    remove_building = dock
+                }
+                if = {
+                    limit = { has_building = drydock }
+                    remove_building = drydock
+                }
+            }
+        }
+    }
+
+    # DELETE_DOCKS4 - delete dock/drydock if no manufactory AND NOT (barracks-family AND regimental-camp-family)
+    option = {
+        name = macro_event.3.d
+        custom_tooltip = macro_event.3.d.tt
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = dock
+                        has_building = drydock
+                    }
+
+                    # no "real" manufactory (+1 local goods produced)
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+
+                    # missing full army setup
+                    NOT = {
+                        AND = {
+                            OR = {
+                                has_building = barracks
+                                has_building = training_fields
+                            }
+                            OR = {
+                                has_building = regimental_camp
+                                has_building = conscription_center
+                            }
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = dock }
+                    remove_building = dock
+                }
+                if = {
+                    limit = { has_building = drydock }
+                    remove_building = drydock
+                }
+            }
+        }
+
+    }
+
+    # Nein danke
+    option = {
+        name = macro_event.3.e
+        custom_tooltip = macro_event.3.e.tt
+    }
+
+    # Zurück zum PORTAL
+    option = {
+        name = macro_event.3.f
+        custom_tooltip = macro_event.3.f.tt
+    }
+}
+
+# ============================================================
+# macro_event.4  DELETE_SHIPYARDS
+# ============================================================
+country_event = {
+    id = macro_event.4
+    title = macro_event.4.t
+    desc = macro_event.4.desc
+    is_triggered_only = yes
+
+    # DELETE_SHIPYARDS1 - delete shipyard/grand_shipyard if no dock/drydock
+    option = {
+        name = macro_event.4.a
+        custom_tooltip = macro_event.4.a.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = shipyard
+                        has_building = grand_shipyard
+                    }
+                    NOT = {
+                        OR = {
+                            has_building = dock
+                            has_building = drydock
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = shipyard }
+                    remove_building = shipyard
+                }
+                if = {
+                    limit = { has_building = grand_shipyard }
+                    remove_building = grand_shipyard
+                }
+            }
+        }
+    }
+
+    # DELETE_SHIPYARDS2 - delete shipyard/grand_shipyard if no "real" manufactory present
+    option = {
+        name = macro_event.4.b
+        custom_tooltip = macro_event.4.b.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = shipyard
+                        has_building = grand_shipyard
+                    }
+
+                    # no "real" manufactory (+1 local goods produced)
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = shipyard }
+                    remove_building = shipyard
+                }
+                if = {
+                    limit = { has_building = grand_shipyard }
+                    remove_building = grand_shipyard
+                }
+            }
+        }
+    }
+
+    # DELETE_SHIPYARDS3 - delete shipyard/grand_shipyard if NOT (barracks-family AND regimental-camp-family)
+    # i.e. delete if missing barracks-family OR missing regimental-camp-family
+    option = {
+        name = macro_event.4.c
+        custom_tooltip = macro_event.4.c.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = shipyard
+                        has_building = grand_shipyard
+                    }
+
+                    NOT = {
+                        AND = {
+                            OR = {
+                                has_building = barracks
+                                has_building = training_fields
+                            }
+                            OR = {
+                                has_building = regimental_camp
+                                has_building = conscription_center
+                            }
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = shipyard }
+                    remove_building = shipyard
+                }
+                if = {
+                    limit = { has_building = grand_shipyard }
+                    remove_building = grand_shipyard
+                }
+            }
+        }
+    }
+
+    # DELETE_SHIPYARDS4 - delete shipyard/grand_shipyard if no manufactory AND NOT (barracks-family AND regimental-camp-family)
+    option = {
+        name = macro_event.4.d
+        custom_tooltip = macro_event.4.d.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = shipyard
+                        has_building = grand_shipyard
+                    }
+
+                    # no "real" manufactory (+1 local goods produced)
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+
+                    # missing full army setup
+                    NOT = {
+                        AND = {
+                            OR = {
+                                has_building = barracks
+                                has_building = training_fields
+                            }
+                            OR = {
+                                has_building = regimental_camp
+                                has_building = conscription_center
+                            }
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = shipyard }
+                    remove_building = shipyard
+                }
+                if = {
+                    limit = { has_building = grand_shipyard }
+                    remove_building = grand_shipyard
+                }
+            }
+        }
+    }
+
+    # Nein danke
+    option = {
+        name = macro_event.4.e
+        custom_tooltip = macro_event.4.e.tt
+    }
+
+    # Zurück zum PORTAL
+    option = {
+        name = macro_event.4.f
+        custom_tooltip = macro_event.4.f.tt
+
+        country_event = { id = macro_event.1 }
+    }
+}
+
+
+# ============================================================
+# macro_event.5  DELETE_CHURCHES (temple only)
+# ============================================================
+country_event = {
+    id = macro_event.5
+    title = macro_event.5.t
+    desc = macro_event.5.desc
+    is_triggered_only = yes
+
+    # DELETE_CHURCHES1 - delete all temples
+    option = {
+        name = macro_event.5.a
+        custom_tooltip = macro_event.5.a.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = { has_building = temple }
+                remove_building = temple
+            }
+        }
+    }
+
+    # DELETE_CHURCHES2 - delete temples in dev 10-19
+    option = {
+        name = macro_event.5.b
+        custom_tooltip = macro_event.5.b.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_building = temple
+                    development = 10
+                    NOT = { development = 20 }
+                }
+                remove_building = temple
+            }
+        }
+    }
+
+    # DELETE_CHURCHES3 - delete temples in dev 20-29
+    option = {
+        name = macro_event.5.c
+        custom_tooltip = macro_event.5.c.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_building = temple
+                    development = 20
+                    NOT = { development = 30 }
+                }
+                remove_building = temple
+            }
+        }
+    }
+
+    # DELETE_CHURCHES4 - delete temples in dev 30+
+    option = {
+        name = macro_event.5.d
+        custom_tooltip = macro_event.5.d.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_building = temple
+                    development = 30
+                }
+                remove_building = temple
+            }
+        }
+    }
+
+    # Nein danke
+    option = {
+        name = macro_event.5.e
+        custom_tooltip = macro_event.5.e.tt
+    }
+
+    # Zurück zum PORTAL
+    option = {
+        name = macro_event.5.f
+        custom_tooltip = macro_event.5.f.tt
+
+        country_event = { id = macro_event.1 }
+    }
+}
+
+
+# ============================================================
+# macro_event.6  DELETE_WORKSHOPS
+# ============================================================
+country_event = {
+    id = macro_event.6
+    title = macro_event.6.t
+    desc = macro_event.6.desc
+    is_triggered_only = yes
+
+    # DELETE_WORKSHOPS1 - delete workshop/counting_house if NOT (barracks-family AND regimental-camp-family)
+    option = {
+        name = macro_event.6.a
+        custom_tooltip = macro_event.6.a.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = workshop
+                        has_building = counting_house
+                    }
+
+                    NOT = {
+                        AND = {
+                            OR = {
+                                has_building = barracks
+                                has_building = training_fields
+                            }
+                            OR = {
+                                has_building = regimental_camp
+                                has_building = conscription_center
+                            }
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = workshop }
+                    remove_building = workshop
+                }
+                if = {
+                    limit = { has_building = counting_house }
+                    remove_building = counting_house
+                }
+            }
+        }
+    }
+
+    # DELETE_WORKSHOPS2 - delete workshop/counting_house if no "real" manufactory present
+    option = {
+        name = macro_event.6.b
+        custom_tooltip = macro_event.6.b.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = workshop
+                        has_building = counting_house
+                    }
+
+                    NOT = {
+                        OR = {
+                            has_building = wharf
+                            has_building = weapons
+                            has_building = textile
+                            has_building = plantations
+                            has_building = tradecompany
+                            has_building = farm_estate
+                            has_building = mills
+                            has_building = furnace
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = workshop }
+                    remove_building = workshop
+                }
+                if = {
+                    limit = { has_building = counting_house }
+                    remove_building = counting_house
+                }
+            }
+        }
+    }
+
+    # DELETE_WORKSHOPS3 - delete workshop/counting_house if soldier_households AND no barracks-family
+    option = {
+        name = macro_event.6.c
+        custom_tooltip = macro_event.6.c.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = workshop
+                        has_building = counting_house
+                    }
+
+                    has_building = soldier_households
+
+                    NOT = {
+                        OR = {
+                            has_building = barracks
+                            has_building = training_fields
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = workshop }
+                    remove_building = workshop
+                }
+                if = {
+                    limit = { has_building = counting_house }
+                    remove_building = counting_house
+                }
+            }
+        }
+    }
+
+    # DELETE_WORKSHOPS4 - delete workshop/counting_house if soldier_households AND no regimental-camp-family
+    option = {
+        name = macro_event.6.d
+        custom_tooltip = macro_event.6.d.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = workshop
+                        has_building = counting_house
+                    }
+
+                    has_building = soldier_households
+
+                    NOT = {
+                        OR = {
+                            has_building = regimental_camp
+                            has_building = conscription_center
+                        }
+                    }
+                }
+
+                if = {
+                    limit = { has_building = workshop }
+                    remove_building = workshop
+                }
+                if = {
+                    limit = { has_building = counting_house }
+                    remove_building = counting_house
+                }
+            }
+        }
+    }
+
+    # Nein danke
+    option = {
+        name = macro_event.6.e
+        custom_tooltip = macro_event.6.e.tt
+    }
+
+    # Zurück zum PORTAL
+    option = {
+        name = macro_event.6.f
+        custom_tooltip = macro_event.6.f.tt
+
+        country_event = { id = macro_event.1 }
+    }
+}
+
+
+# ============================================================
+# macro_event.7  DELETE_MANUFACTORIES (placeholder for now)
+# ============================================================
+country_event = {
+    id = macro_event.7
+    title = macro_event.7.t
+    desc = macro_event.7.desc
+    is_triggered_only = yes
+
+    # helper: "real manufactories" = wharf, weapons, textile, plantations, tradecompany, farm_estate, mills, furnace
+
+    # option a: delete all real manufactories in grain, fish, livestock, wine
+    option = {
+        name = macro_event.7.a
+        custom_tooltip = macro_event.7.a.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = grain
+                        trade_goods = fish
+                        trade_goods = livestock
+                        trade_goods = wine
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # option b: delete all real manufactories in grain, fish, livestock, wine, tropical_wood
+    option = {
+        name = macro_event.7.b
+        custom_tooltip = macro_event.7.b.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = grain
+                        trade_goods = fish
+                        trade_goods = livestock
+                        trade_goods = wine
+                        trade_goods = tropical_wood
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # option c: delete all real manufactories in glass, gems, paper IF no state_house is present
+    option = {
+        name = macro_event.7.c
+        custom_tooltip = macro_event.7.c.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    NOT = { has_building = state_house }
+
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = glass
+                        trade_goods = gems
+                        trade_goods = paper
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # option d: delete all real manufactories in grain, fish, livestock, wine, tropical_wood, glass, paper, chinaware IF no soldier_households is present
+    option = {
+        name = macro_event.7.d
+        custom_tooltip = macro_event.7.d.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    NOT = { has_building = soldier_households }
+
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = grain
+                        trade_goods = fish
+                        trade_goods = livestock
+                        trade_goods = wine
+                        trade_goods = tropical_wood
+                        trade_goods = glass
+                        trade_goods = paper
+                        trade_goods = chinaware
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # option e: delete all real manufactories in fish and naval_supplies IF coastal
+    option = {
+        name = macro_event.7.e
+        custom_tooltip = macro_event.7.e.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_port = yes
+
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = fish
+                        trade_goods = naval_supplies
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # option f: delete all real manufactories in fish, naval_supplies, salt, tropical_wood IF coastal
+    option = {
+        name = macro_event.7.f
+        custom_tooltip = macro_event.7.f.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_port = yes
+
+                    OR = {
+                        has_building = wharf
+                        has_building = weapons
+                        has_building = textile
+                        has_building = plantations
+                        has_building = tradecompany
+                        has_building = farm_estate
+                        has_building = mills
+                        has_building = furnace
+                    }
+                    OR = {
+                        trade_goods = fish
+                        trade_goods = naval_supplies
+                        trade_goods = salt
+                        trade_goods = tropical_wood
+                    }
+                }
+
+                if = { limit = { has_building = wharf } remove_building = wharf }
+                if = { limit = { has_building = weapons } remove_building = weapons }
+                if = { limit = { has_building = textile } remove_building = textile }
+                if = { limit = { has_building = plantations } remove_building = plantations }
+                if = { limit = { has_building = tradecompany } remove_building = tradecompany }
+                if = { limit = { has_building = farm_estate } remove_building = farm_estate }
+                if = { limit = { has_building = mills } remove_building = mills }
+            }
+        }
+    }
+
+    # No thanks
+    option = {
+        name = macro_event.7.g
+        custom_tooltip = macro_event.7.g.tt
+    }
+
+    # Back to portal
+    option = {
+        name = macro_event.7.h
+        custom_tooltip = macro_event.7.h.tt
+
+        country_event = { id = macro_event.1 }
+    }
+}
+
+
+# ============================================================
+# macro_event.8  DELETE_IMPRESSMENT (placeholder for now)
+# ============================================================
+country_event = {
+    id = macro_event.8
+    title = macro_event.8.t
+    desc = macro_event.8.desc
+    is_triggered_only = yes
+
+    # option a: delete all impressment offices
+    option = {
+        name = macro_event.8.a
+        custom_tooltip = macro_event.8.a.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = { has_building = impressment_offices }
+                remove_building = impressment_offices
+            }
+        }
+    }
+
+    # option b: delete impressment offices on non-bonus trade goods
+    option = {
+        name = macro_event.8.b
+        custom_tooltip = macro_event.8.b.tt
+
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    has_building = impressment_offices
+                    NOT = {
+                        OR = {
+                            trade_goods = fish
+                            trade_goods = naval_supplies
+                            trade_goods = salt
+                            trade_goods = tropical_wood
+                        }
+                    }
+                }
+                remove_building = impressment_offices
+            }
+        }
+    }
+
+    # No thanks
+    option = {
+        name = macro_event.8.c
+        custom_tooltip = macro_event.8.c.tt
+    }
+
+    # Back to portal
+    option = {
+        name = macro_event.8.d
+        custom_tooltip = macro_event.8.d.tt
+
+        country_event = { id = macro_event.1 }
+    }
+}
+

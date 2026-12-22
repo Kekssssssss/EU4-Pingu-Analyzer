@@ -1,0 +1,19 @@
+government = monarchy
+add_government_reform = feudalism_reform
+technology_group = eastern
+historical_rival = BYZ
+historical_rival = WAL
+primary_culture = bulgarian
+religion = orthodox
+capital = 150	# Sofia
+
+1440.1.1 = {
+	monarch = {
+		name = "Rostislav"
+		dynasty = "Stratimirovic"
+		birth_date = 1410.1.1
+		dip = 4
+		adm = 3
+		mil = 4
+	}
+}

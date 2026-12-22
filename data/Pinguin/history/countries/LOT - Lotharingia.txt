@@ -1,0 +1,18 @@
+government = monarchy
+add_government_reform = feudalism_reform
+government_rank = 2
+technology_group = western
+primary_culture = burgundian
+religion = catholic
+capital = 1878
+
+1443.1.1 = {
+	monarch = {
+		name = "Giorgio Giorgio II"
+		dynasty = "Giorgio"
+		birth_date = 1400.1.1
+		adm = 3
+		dip = 3
+		mil = 3
+	}
+}

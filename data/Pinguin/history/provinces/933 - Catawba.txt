@@ -1,0 +1,12 @@
+owner = ALT
+controller = ALT
+add_core = ALT
+culture = yamasee
+religion = totemism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = wool
+capital = "Catawba"
+is_city = yes
+discovered_by = high_american

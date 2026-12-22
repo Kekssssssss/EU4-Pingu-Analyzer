@@ -1,0 +1,14 @@
+# - Djado
+
+culture = tuareg
+religion = sunni
+capital = "Djado"
+trade_goods = grain
+hre = no
+base_tax = 1 
+base_production = 1
+base_manpower = 1
+owner = AIR
+controller = AIR
+add_core = AIR
+discovered_by = sub_saharan

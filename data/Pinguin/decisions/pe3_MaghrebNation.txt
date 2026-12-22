@@ -1,0 +1,128 @@
+country_decisions = {
+
+	maghreb_nation = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			NOT = { has_country_flag = formed_maghreb_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			OR = {
+				is_free_or_tributary_trigger = yes
+				ai = no
+			}
+			NOT = { exists = MGH }
+			NOT = { has_reform = celestial_empire }
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 5
+				}
+			}
+			culture_group = maghrebi
+			OR = {
+				tag = TUN
+				tag = MOR
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 341
+				region = maghreb_region
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			is_at_war = no
+			owns_core_province = 341 	#Tunis
+			341 = {						#Tunis				
+				is_state = yes
+			}
+			num_of_owned_provinces_with = {
+				region = maghreb_region
+				value = 35
+			}
+		}
+		effect = {
+			set_country_flag = formed_maghreb_flag
+			341 = {
+				move_capital_effect = yes
+			}
+			change_tag = MGH
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_prestige = 25
+			if = {
+				limit = { 
+					NOT = { government = republic }
+					is_revolutionary = no
+				}
+				change_government = republic
+			}
+			change_technology_group = muslim
+			change_unit_type = muslim
+			change_religion = ibadi
+			if = {
+				limit = { NOT = { accepted_culture = moroccan } }
+				add_accepted_culture_or_dip_power = {
+					culture = moroccan
+					dip_reward = yes
+					free = yes
+				}
+			}
+			if = {
+				limit = { NOT = { accepted_culture = tunisian } }
+				add_accepted_culture_or_dip_power = {
+					culture = tunisian
+					dip_reward = yes
+					free = yes
+				}
+			}
+			if = {
+				limit = { NOT = { accepted_culture = algerian } }
+				add_accepted_culture_or_dip_power = {
+					culture = algerian
+					dip_reward = yes
+					free = yes
+				}
+			}
+			if = {
+				limit = { NOT = { accepted_culture = berber } }
+				add_accepted_culture_or_dip_power = {
+					culture = berber
+					dip_reward = yes
+					free = yes
+				}
+			}
+			if = {
+				limit = { 
+					has_custom_ideas = no
+					NOT = { has_idea_group = MGH_ideas }
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = pe3_maghreb_conversion
+				duration = 9125
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

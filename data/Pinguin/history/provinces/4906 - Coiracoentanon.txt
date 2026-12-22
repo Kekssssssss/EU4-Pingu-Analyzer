@@ -1,0 +1,12 @@
+owner = QXK
+controller = QXK
+add_core = QXK
+culture = old_egyptian
+religion = kemetism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = livestock
+capital = "Coiracoentanon"
+is_city = yes
+discovered_by = high_american

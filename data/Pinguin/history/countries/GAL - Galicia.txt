@@ -1,0 +1,18 @@
+government = monarchy
+add_government_reform = feudalism_reform
+primary_culture = galician
+religion = catholic
+technology_group = western
+capital = 206	# Galicia
+
+1420.1.1 = {
+	monarch = {
+		name = "Enrico"
+		monarch_name = "Enrico I"
+		dynasty = "Gallego"
+		birth_date = 1400.1.1
+		dip = 2
+		adm = 6
+		mil = 3
+	}
+}

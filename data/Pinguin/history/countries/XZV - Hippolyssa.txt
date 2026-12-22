@@ -1,0 +1,34 @@
+government = monarchy
+add_government_reform = female_new_world_state
+primary_culture = atlantean
+religion = hellenism
+technology_group = high_american
+capital = 2890	# Marajo
+
+
+1424.1.1 = {
+	monarch = {
+		name = "Megara"
+		dynasty = "Apollonid"
+		birth_date = 1392.1.1
+		adm = 4
+		dip = 5
+		mil = 3
+		female = yes
+	}
+}
+
+1424.1.1 = {
+	heir = {
+		name = "Hippolyta"
+		monarch_name = "Hippolyta I"
+		dynasty = "Apollonid"
+		birth_date = 1424.1.1
+		death_date = 1453.5.29
+		claim = 90
+		adm = 4
+		dip = 3
+		mil = 4
+		female = yes
+	}
+}

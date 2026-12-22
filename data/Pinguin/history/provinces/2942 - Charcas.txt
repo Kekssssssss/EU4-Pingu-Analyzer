@@ -1,0 +1,12 @@
+owner = CLA
+controller = CLA
+add_core = CLA
+culture = aimara
+religion = inti
+base_tax = 2
+base_production = 1
+base_manpower = 3
+trade_goods = iron
+capital = "Charcas"
+is_city = yes
+discovered_by = high_american

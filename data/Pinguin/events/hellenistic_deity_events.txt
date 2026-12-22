@@ -1,0 +1,213 @@
+namespace = hellenistic_deity
+
+country_event = {
+	id = hellenistic_deity.1
+	title = hellenistic_deity.1.t
+	desc = hellenistic_deity.1.desc
+	picture = zeus_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_zeus_blessing }
+		NOT = { had_country_flag = { flag = zeus_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = zeus
+		}
+	}
+	option = {
+		name = hellenistic_deity.1.a
+		change_government_reform_progress = 30
+		if = {
+			limit = { has_personal_deity = zeus }
+			add_country_modifier = {
+				name = hellenistic_zeus_blessing
+				duration = 3650
+			}
+			set_country_flag = zeus_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = hellenistic_deity.2
+	title = hellenistic_deity.2.t
+	desc = hellenistic_deity.2.desc
+	picture = greek_port_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_poseidon_blessing }
+		NOT = { had_country_flag = { flag = poseidon_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = poseidon
+		}
+	}
+	option = {
+		name = hellenistic_deity.2.a
+		add_navy_tradition = 10
+        add_yearly_sailors = 2
+        create_admiral = { tradition = 50 }
+		if = {
+			limit = { has_personal_deity = poseidon }
+			add_country_modifier = {
+				name = hellenistic_poseidon_blessing
+				duration = 3650
+			}
+			set_country_flag = poseidon_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = hellenistic_deity.3
+	title = hellenistic_deity.3.t
+	desc = hellenistic_deity.3.desc
+	picture = greek_city_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_hades_blessing }
+		NOT = { had_country_flag = { flag = hades_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = hades
+		}
+	}
+	option = {
+		name = hellenistic_deity.3.a
+        custom_tooltip = Random_MIL_DEV_TOOLTIP
+
+        hidden_effect = {
+            for = {
+                amount = 3
+                effect = "
+                    random_owned_province = {
+                        limit = {
+                            is_city = yes
+                        }
+                        add_base_manpower = 2
+                    }
+                "
+            }
+        }
+		if = {
+			limit = { has_personal_deity = hades }
+			add_country_modifier = {
+				name = hellenistic_hades_blessing
+				duration = 3650
+			}
+			set_country_flag = hades_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = hellenistic_deity.4
+	title = hellenistic_deity.4.t
+	desc = hellenistic_deity.4.desc
+	picture = artemis_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_artemis_blessing }
+		NOT = { had_country_flag = { flag = artemis_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = artemis
+		}
+	}
+	option = {
+        name = hellenistic_deity.4.a
+        if = {
+            limit = {
+                NOT = { mil = 6 }
+            }
+            change_mil = 1
+        }
+        else = {
+            add_mil_power = 50
+        }
+        if = {
+            limit = { has_personal_deity = artemis }
+            add_country_modifier = {
+                name = hellenistic_artemis_blessing
+                duration = 3650
+            }
+            set_country_flag = artemis_recent_blessing
+        }
+    }
+}
+
+country_event = {
+	id = hellenistic_deity.5
+	title = hellenistic_deity.5.t
+	desc = hellenistic_deity.5.desc
+	picture = hera_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_hera_blessing }
+		NOT = { had_country_flag = { flag = hera_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = hera
+		}
+	}
+	option = {
+		name = hellenistic_deity.5.a
+		change_innovativeness = 3
+        add_years_of_income = 0.33
+		if = {
+			limit = { has_personal_deity = hera }
+			add_country_modifier = {
+				name = hellenistic_hera_blessing
+				duration = 3650
+			}
+			set_country_flag = hera_recent_blessing
+		}
+	}
+}
+
+country_event = {
+	id = hellenistic_deity.6
+	title = hellenistic_deity.6.t
+	desc = hellenistic_deity.6.desc
+	picture = praying_hellenists_event_picture
+	trigger = {
+		religion = hellenism
+		NOT = { has_country_modifier = hellenistic_hephaistos_blessing }
+		NOT = { had_country_flag = { flag = hephaistos_recent_blessing days = 7300 } }
+	}
+	mean_time_to_happen = {
+		months = 288
+		modifier = {
+			factor = 0.5
+			has_personal_deity = hephaistos
+		}
+	}
+	option = {
+		name = hellenistic_deity.6.a
+		add_splendor = 200
+        add_corruption = -2
+		if = {
+			limit = { has_personal_deity = hephaistos }
+			add_country_modifier = {
+				name = hellenistic_hephaistos_blessing
+				duration = 3650
+			}
+			set_country_flag = hephaistos_recent_blessing
+		}
+	}
+}

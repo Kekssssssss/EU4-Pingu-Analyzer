@@ -1,0 +1,13 @@
+owner = XZV
+controller = XZV
+add_core = XZV
+culture = atlantean
+religion = hellenism
+base_tax = 4
+base_production = 4
+base_manpower = 3
+trade_goods = cocoa
+capital = "Grao Para"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

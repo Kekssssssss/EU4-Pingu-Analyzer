@@ -1,0 +1,567 @@
+namespace = yue_harmonization
+
+country_event = { #The Mandate Question
+    id = yue_harmonization.0
+    title = yue_harmonization.0.t
+    desc = yue_harmonization.0.d
+    picture = east_asian_BATTLE_eventPicture
+    is_triggered_only = yes 
+    major = yes
+    #fire_only_once = yes
+
+    trigger = {
+        OR = {
+            tag = YUE
+            tag = YUA
+        }
+        NOT = { has_country_flag = yue_mandate_question_answered }
+    }
+    immediate = {
+		hidden_effect = {
+			china_superregion = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+    #mean_time_to_happen = {
+    #    months = 1
+    #}
+
+    option = { #Claim the Mandate
+        name = yue_harmonization.0.a
+        ai_chance = { factor = 50 }
+        set_country_flag = yue_mandate_question_answered
+        set_country_flag = yue_mandate_claimant_flag
+
+        custom_tooltip = yue_mandate_warning_tt
+
+        add_government_reform = chinese_warlord
+
+        add_country_modifier = {
+            name = claim_mandate_dummy_mod
+            duration = 18250
+        }
+    }
+
+    option = { #Reject the Ambition
+        name = yue_harmonization.0.b
+        ai_chance = { factor = 50 }
+        set_country_flag = yue_mandate_question_answered
+
+        add_country_modifier = {
+            name = yue_rejected_mandate
+            duration = 18250
+        }
+    }
+
+    option = { #Yue Harmonization Path
+        name = yue_harmonization.0.c
+        ai_chance = { factor = 200 }
+        trigger = {
+            tag = YUE
+        }
+        highlight = yes
+        set_country_flag = yue_mandate_question_answered
+        set_country_flag = yue_tolerance_flag
+        custom_tooltip = yue_harmony_reward_tt
+
+        add_country_modifier = {
+            name = yue_harmonization_path
+            duration = -1
+        }
+    }
+}
+
+country_event = { #Shinto
+    id = yue_harmonization.1
+    title = yue_harmonization.1.t
+    desc = yue_harmonization.1.d
+    picture = east_asian_ANGRY_MOB_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 500
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_shinto }
+        NOT = { has_harmonized_with = shinto }
+    }
+
+    option = {
+        name = yue_harmonization.1.a
+        set_country_flag = yue_harmonized_shinto
+        add_harmonized_religion = shinto
+    }
+}
+
+country_event = { #Hinduism
+    id = yue_harmonization.2
+    title = yue_harmonization.2.t
+    desc = yue_harmonization.2.d
+    picture = indiangfx_RELIGIOUS_TURMOIL_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 500
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_hinduism }
+        NOT = { has_harmonized_with = dharmic }
+    }
+
+    option = {
+        name = yue_harmonization.2.a
+        set_country_flag = yue_harmonized_hinduism
+        add_harmonized_religion = hinduism
+    }
+}
+
+country_event = { #Animism
+    id = yue_harmonization.3
+    title = yue_harmonization.3.t
+    desc = yue_harmonization.3.d
+    picture = greek_city_event_picture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 500
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_animism }
+        NOT = { has_harmonized_with = pagan }
+    }
+
+    option = {
+        name = yue_harmonization.3.a
+        set_country_flag = yue_harmonized_animism
+        add_harmonized_religion = animism
+    }
+}
+
+country_event = { #Jewish
+    id = yue_harmonization.4
+    title = yue_harmonization.4.t
+    desc = yue_harmonization.4.d
+    picture = JUDAISM_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 1200
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_jewish }
+        NOT = { has_harmonized_with = jewish_group }
+    }
+
+    option = {
+        name = yue_harmonization.4.a
+        set_country_flag = yue_harmonized_jewish
+        add_harmonized_religion = jewish
+    }
+}
+
+country_event = { #Zoroastrian
+    id = yue_harmonization.5
+    title = yue_harmonization.5.t
+    desc = yue_harmonization.5.d
+    picture = muslimgfx_WOUNDED_SOLDIERS_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 1000
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_zoroastrian }
+        NOT = { has_harmonized_with = zoroastrian_group }
+    }
+
+    option = {
+        name = yue_harmonization.5.a
+        set_country_flag = yue_harmonized_zoroastrian
+        add_harmonized_religion = zoroastrian
+    }
+}
+
+country_event = { #Mahayana
+    id = yue_harmonization.6
+    title = yue_harmonization.6.t
+    desc = yue_harmonization.6.d
+    picture = indiangfx_ADVISOR_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 600
+
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_mahayana }
+        NOT = { has_harmonized_with = mahayana }
+    }
+
+    option = {
+        name = yue_harmonization.6.a
+        set_country_flag = yue_harmonized_mahayana
+        add_harmonized_religion = mahayana
+    }
+}
+
+country_event = { #Vajrayana
+    id = yue_harmonization.7
+    title = yue_harmonization.7.t
+    desc = yue_harmonization.7.d
+    picture = asiangfx_ADVISOR_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 500
+
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_vajrayana }
+        NOT = { has_harmonized_with = vajrayana }
+    }
+
+    option = {
+        name = yue_harmonization.7.a
+        set_country_flag = yue_harmonized_vajrayana
+        add_harmonized_religion = vajrayana
+    }
+}
+
+country_event = { #Theravada
+    id = yue_harmonization.8
+    title = yue_harmonization.8.t
+    desc = yue_harmonization.8.d
+    picture = BUDDHA_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 500
+
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_buddhism }
+        NOT = { has_harmonized_with = buddhism }
+    }
+
+    option = {
+        name = yue_harmonization.8.a
+        set_country_flag = yue_harmonized_buddhism
+        add_harmonized_religion = buddhism
+    }
+}
+
+country_event = { #Sunni / Muslim group
+    id = yue_harmonization.9
+    title = yue_harmonization.9.t
+    desc = yue_harmonization.9.d
+    picture = MOSQUE_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 900
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_sunni }
+        NOT = { has_harmonized_with = muslim }
+    }
+
+    option = {
+        name = yue_harmonization.9.a
+        set_country_flag = yue_harmonized_sunni
+        add_harmonized_religion = sunni
+    }
+}
+
+country_event = { #Coptic / Christian group
+    id = yue_harmonization.10
+    title = yue_harmonization.10.t
+    desc = yue_harmonization.10.d
+    picture = CRUSADER_HORDE_eventPicture
+    fire_only_once = yes
+    mean_time_to_happen = {
+        months = 900
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = buddhism
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = vajrayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = mahayana
+        }
+        modifier = {
+            factor = 0.65
+            has_harmonized_with = pagan
+        }
+    }
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+        NOT = { has_country_flag = yue_harmonized_coptic }
+        NOT = { has_harmonized_with = christian }
+    }
+
+    option = {
+        name = yue_harmonization.10.a
+        set_country_flag = yue_harmonized_coptic
+        add_harmonized_religion = coptic
+    }
+}
+
+country_event = { #Harmony Complete
+    id = yue_harmonization.11
+    title = yue_harmonization.11.t
+    desc = yue_harmonization.11.d
+    picture = CRUSADER_HORDE_eventPicture
+    major = yes
+    fire_only_once = yes
+
+    trigger = {
+        tag = YUE
+        religion = confucianism
+        has_country_flag = yue_tolerance_flag
+
+        has_harmonized_with = shinto
+        has_harmonized_with = dharmic
+        has_harmonized_with = pagan
+        has_harmonized_with = jewish_group
+        has_harmonized_with = zoroastrian_group
+        has_harmonized_with = mahayana
+        has_harmonized_with = vajrayana
+        has_harmonized_with = buddhism
+        has_harmonized_with = muslim
+        has_harmonized_with = christian
+    }
+
+    mean_time_to_happen = {
+        months = 12
+    }
+
+    option = {
+        name = yue_harmonization.11.a
+        add_country_modifier = {
+            name = yue_harmonious_realm
+            duration = -1
+        }
+    }
+}
+
+country_event = { #Failed Mandate Claim
+    id = yue_harmonization.12
+    title = yue_harmonization.12.t
+    desc = yue_harmonization.12.d
+    picture = east_slavic_FAMINE_eventPicture
+    major = yes
+    fire_only_once = yes
+
+    trigger = {
+        OR = {
+            tag = YUE
+            tag = YUA
+        }
+        has_country_flag = yue_mandate_claimant_flag
+        NOT = { has_country_modifier = claim_mandate_dummy_mod }
+        NOT = { is_emperor_of_china = yes }
+    }
+
+    mean_time_to_happen = {
+        months = 1
+    }
+
+    option = {
+        name = yue_harmonization.12.a
+
+        add_country_modifier = {
+            name = lost_mandate_of_heaven_modded
+            duration = 9125
+        }
+    }
+}
+
+country_event = { #Mandate Claim Fulfilled
+	id = yue_harmonization.13
+	title = yue_harmonization.13.t
+	desc = yue_harmonization.13.d
+	picture = east_asian_BATTLE_eventPicture
+	major = yes
+	
+
+	trigger = {
+		OR = {
+			tag = YUE
+			tag = YUA
+		}
+		has_country_flag = yue_mandate_claimant_flag
+		is_emperor_of_china = yes
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	option = {
+		name = yue_harmonization.13.a
+
+		clr_country_flag = yue_mandate_claimant_flag
+
+		add_country_modifier = {
+			name = successful_gambit
+			duration = 3650
+		}
+	}
+}

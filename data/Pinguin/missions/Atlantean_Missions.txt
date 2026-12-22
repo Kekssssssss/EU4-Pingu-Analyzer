@@ -1,0 +1,624 @@
+### SLOT 1 ###
+ATL_slot_1 = { 
+    slot = 1
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ATL
+            tag = ZJQ
+            tag = QXV
+            tag = XJK
+            tag = KQZ
+            tag = VQX
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    ATL_slot_1_1 = {
+        icon = adriatic_access
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = {
+			province_id = 487
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			owns_or_non_sovereign_subject_of = 487
+		}
+        effect = { 
+            add_adm_power = 50
+            add_dip_power = 50
+        }
+    }
+
+    ATL_slot_1_3 = {
+        icon = mission_mayan_conquest
+        required_missions = { ATL_slot_1_1 }
+        position = 4
+        provinces_to_highlight = {
+			province_id = 484
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			owns_or_non_sovereign_subject_of = 484
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_mod_1
+                duration = 7300
+            }
+        }
+    }
+}
+
+
+### SLOT 2 ###
+ATL_slot_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ATL
+            tag = ZJQ
+            tag = QXV
+            tag = XJK
+            tag = KQZ
+            tag = VQX
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    ATL_slot_2_1 = {
+        icon = mission_pue_sky_city
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = {
+			capital_scope = {
+				development = 21
+			}
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_mod_2
+                duration = 7300
+            }
+        }
+    }
+
+    ATL_slot_2_3 = {
+        icon = mam_basrah
+        required_missions = { ATL_slot_2_1 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+			naval_forcelimit = 25
+			num_of_owned_provinces_with = {
+				has_trade_building_trigger = yes
+				value = 5
+			}
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_perma_mod_1
+                duration = -1
+            }
+        }
+    }
+
+    ATL_slot_2_6 = {
+        icon = mission_industrialize_bengal
+        required_missions = { 
+			ATL_slot_1_3 
+			ATL_slot_3_5
+		}
+        position = 5
+        provinces_to_highlight = { 
+			owned_by = ROOT
+			has_manufactory_trigger = no
+		}
+        trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                value = 15
+                has_manufactory_trigger = yes 
+            }
+		 }
+        effect = {
+            add_years_of_income = 2
+        }
+    }
+
+    ATL_slot_2_7 = {
+        icon = mission_coromandel_expansion
+        required_missions = { ATL_slot_2_6 }
+        position = 7
+        provinces_to_highlight = { 
+            province_id = 367
+        }
+        trigger = { 
+            367 = {
+                owned_by = ROOT
+                OR = {
+					has_building = dock
+					has_building = drydock
+				}
+            }
+        }
+        effect = { 
+            france_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+            iberia_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+            add_country_modifier = {
+                name = ATL_mod_3
+                duration = 14600
+            }
+        }
+    }
+
+    ATL_slot_2_8 = {
+        icon = mission_european_politics
+        required_missions = { ATL_slot_2_7 }
+        position = 8
+        provinces_to_highlight = { 
+            AND = {
+                OR = {
+                    region = france_region
+	                region = iberia_region
+                }
+                NOT = { owned_by = ROOT }
+            }
+        }
+        trigger = { 
+            num_of_owned_provinces_with = {
+				value = 15
+				OR = {
+                    region = france_region
+	                region = iberia_region
+                }
+			}
+        }
+        effect = { 
+            add_prestige_or_monarch_power = { amount = 100 }
+        }
+    }
+}
+
+
+### SLOT 3 ###
+ATL_slot_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ATL
+            tag = ZJQ
+            tag = QXV
+            tag = XJK
+            tag = KQZ
+            tag = VQX
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    ATL_slot_3_1 = {
+        icon = bibliotheca_corviana
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+			innovativeness = 20
+		}
+        effect = { 
+            add_prestige_or_monarch_power = { amount = 40 }
+        }
+    }
+
+    ATL_slot_3_2 = {
+        icon = mission_expand_into_the_forest
+        required_missions = { ATL_slot_3_1 }
+        position = 2
+        provinces_to_highlight = {
+			OR = {
+				area = windward_islands_area
+				area = leeward_islands_area
+			}
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			NOT = { num_of_buildings_in_province = 1 }
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				area = windward_islands_area
+				num_of_buildings_in_province = 2
+				value = 2
+			}
+			num_of_owned_provinces_with = {
+				area = leeward_islands_area
+				num_of_buildings_in_province = 2
+				value = 2
+			}
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_mod_4
+                duration = 7300
+            }
+        }
+    }
+
+    ATL_slot_3_3 = {
+        icon = mission_riches_of_golconda
+        required_missions = { ATL_slot_3_2 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = {
+			num_of_owned_provinces_with = {
+				has_production_building_trigger = yes
+				base_production = 4
+				value = 10
+			}
+		}
+        effect = { 
+            change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+            change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+        }
+    }
+
+    ATL_slot_3_5 = {
+        icon = mission_patronize_local_gods
+        required_missions = { 
+			ATL_slot_2_3 
+			ATL_slot_3_3 
+			ATL_slot_4_3
+		}
+        position = 4
+        provinces_to_highlight = { }
+        trigger = { 
+			tag = ATL
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_perma_mod_2
+                duration = -1
+            }
+        }
+    }
+
+    ATL_slot_3_6 = {
+        icon = mission_the_firman
+        required_missions = { ATL_slot_3_5 }
+        position = 6
+        provinces_to_highlight = { }
+        trigger = {
+            reform_level = 7
+        }
+        effect = { 
+            change_government_reform_progress = 100
+        }
+    }
+
+    ATL_slot_3_7 = {
+        icon = mission_persian_lion
+        required_missions = { ATL_slot_3_6 }
+        position = 7
+        provinces_to_highlight = { }
+        trigger = { 
+            crown_land_share = 50
+        }
+        effect = { 
+            add_country_modifier = {
+                name = ATL_perma_mod_3
+                duration = -1
+            }
+        }
+    }
+
+    ATL_slot_3_8 = {
+        icon = sources_of_trade
+        required_missions = { ATL_slot_3_7 }
+        position = 8
+        provinces_to_highlight = { }
+        trigger = {
+            innovativeness = 80
+        }
+        effect = { 
+            remove_government_reform = new_world_state
+        }
+    }
+
+    ATL_slot_3_9 = {
+        icon = mission_parthenon
+        required_missions = { 
+			ATL_slot_2_8 
+			ATL_slot_3_8 
+			ATL_slot_4_8 
+		}
+        position = 9
+        provinces_to_highlight = {
+            NOT = { country_or_non_sovereign_subject_holds = ROOT }
+            province_id = 146
+        }
+        trigger = {
+            146 = {
+                NOT = { nationalism = 1 }
+                religion = hellenism
+                owned_by = ROOT
+            }
+         }
+        effect = { 
+            add_country_modifier = {
+                name = ATL_perma_mod_4
+                duration = -1
+            }
+        }
+    }
+}
+
+
+### SLOT 4 ###
+ATL_slot_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ATL
+            tag = ZJQ
+            tag = QXV
+            tag = XJK
+            tag = KQZ
+            tag = VQX
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    ATL_slot_4_1 = {
+        icon = fra_refine_bombards
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = { }
+        trigger = { 
+			army_professionalism = 0.10
+		}
+        effect = { 
+            add_country_modifier = {
+                name = ATL_mod_5
+                duration = 7300
+            }
+        }
+    }
+
+    ATL_slot_4_3 = {
+        icon = mission_mnd_dai_control_the_army
+        required_missions = { ATL_slot_4_1 }
+        position = 3
+        provinces_to_highlight = { }
+        trigger = { 
+			OR = {
+				has_global_modifier_value = {
+					which = discipline
+					value = 0.1
+				}
+				innovativeness_ideas = 4
+			}
+		}
+        effect = { 
+            change_innovativeness = 5
+        }
+    }
+
+    ATL_slot_4_6 = {
+        icon = ven_standing_army_mission_2
+        required_missions = { 
+			ATL_slot_3_5 
+			ATL_slot_5_3
+		}
+        position = 5
+        provinces_to_highlight = { }
+        trigger = { 
+            num_of_owned_provinces_with = {
+				value = 10
+				has_building = soldier_households
+			}
+            OR = {
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_manpower_building_trigger = yes
+                }
+                num_of_owned_provinces_with = {
+                    value = 25
+                    has_forcelimit_building_trigger = yes
+                } 
+            }
+        }
+        effect = { 
+            add_mercantilism = 5
+            add_yearly_manpower = 2
+        }
+    }
+
+    ATL_slot_4_7 = {
+        icon = mission_claim_the_canaries
+        required_missions = { ATL_slot_4_6 }
+        position = 7
+        provinces_to_highlight = { 
+            province_id = 1096
+        }
+        trigger = { 
+            1096 = {
+                owned_by = ROOT
+                OR = {
+					has_building = dock
+					has_building = drydock
+				}
+            }
+        }
+        effect = {
+            guinea_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+            maghreb_region = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+        }
+    }
+
+    ATL_slot_4_8 = {
+        icon = mission_west_african_ports
+        required_missions = { ATL_slot_4_7 }
+        position = 8
+        provinces_to_highlight = { 
+            AND = {
+                region = maghreb_region
+                region = guinea_region
+                NOT = { owned_by = ROOT }
+            }
+        }
+        trigger = { 
+            OR = {
+                num_of_owned_provinces_with = {
+                    value = 15
+                    region = guinea_region
+                }
+                num_of_owned_provinces_with = {
+                    value = 15
+                    region = maghreb_region
+                }
+            }
+        }
+        effect = {
+            change_price = {
+                trade_goods = slaves
+                key = atlantean_slave_trade
+                value = -0.2
+                duration = 18250
+            }
+            change_price = {
+                trade_goods = sugar
+                key = atlantean_sugar_trade
+                value = 0.4
+                duration = 18250
+            }
+        }
+    }
+}
+
+
+### SLOT 5 ###
+ATL_slot_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+
+    potential = {
+        OR = {
+            tag = ATL
+            tag = ZJQ
+            tag = QXV
+            tag = XJK
+            tag = KQZ
+            tag = VQX
+        }
+        NOT = { map_setup = map_setup_random }
+    }
+    has_country_shield = yes
+
+    ATL_slot_5_1 = {
+        icon = mission_conquer_orissa_mug
+        required_missions = { }
+        position = 1
+        provinces_to_highlight = {
+			OR = {
+				area = hispaniola_area
+				area = dominica_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			hispaniola_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			dominica_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+        effect = { 
+            add_years_of_income = 1
+        }
+    }
+
+    ATL_slot_5_3 = {
+        icon = mission_horde_religion
+        required_missions = { ATL_slot_5_1 }
+        position = 4
+        provinces_to_highlight = {
+			province_id = 492
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			owns_or_non_sovereign_subject_of = 492
+		}
+        effect = { 
+            cap_verde_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+            macaronesia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+        }
+    }
+}

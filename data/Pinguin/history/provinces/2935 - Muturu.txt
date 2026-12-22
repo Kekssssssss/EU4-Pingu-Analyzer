@@ -1,0 +1,16 @@
+owner = ZVX
+controller = ZVX
+add_core = ZVX
+culture = carib
+religion = animism
+base_tax = 3
+base_production = 3
+base_manpower = 3
+trade_goods = cocoa
+capital = "Muturu"
+is_city = yes
+discovered_by = high_american
+latent_trade_goods = {
+    coal
+}
+center_of_trade = 1

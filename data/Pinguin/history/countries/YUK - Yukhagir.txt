@@ -1,0 +1,21 @@
+government = theocracy
+add_government_reform = siberian_theocracy
+government_rank = 2
+primary_culture = tungus
+religion = animism
+technology_group = chinese
+capital = 1061
+add_accepted_culture = buryat
+
+
+1444.11.01 = {
+	monarch = {
+		name = "Kairat"
+		dynasty = "Khal"
+		birth_date = 1424.2.26
+		adm = 3
+		dip = 6
+		mil = 3
+		regent = no
+	}
+}

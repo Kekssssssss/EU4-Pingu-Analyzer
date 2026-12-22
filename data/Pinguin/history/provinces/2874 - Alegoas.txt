@@ -1,0 +1,13 @@
+owner = MPC
+controller = MPC
+add_core = MPC
+culture = mapuche
+religion = totemism
+base_tax = 1
+base_production = 2
+base_manpower = 2
+trade_goods = livestock
+capital = "Alegoas"
+is_city = yes
+discovered_by = high_american
+center_of_trade = 1

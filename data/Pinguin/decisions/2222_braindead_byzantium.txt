@@ -1,0 +1,34 @@
+country_decisions = {
+    braindead_byz = {
+        major = yes
+        color =  { 0 191 255 }
+
+        potential = {
+            ai = yes
+            exists = BYZ
+            tag = BYZ
+            NOT = { has_country_flag = braindead_byz_flag }
+            NOT = {
+                is_year = 1446
+            }
+        }
+
+        allow = {
+            
+        }
+
+        effect = {
+            BYZ = {
+                add_country_modifier = {
+                    name = braindead_byzantium_ffs
+                    duration = -1
+                }
+            }
+            set_country_flag = braindead_byz_flag
+        }
+        ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 1000
+    }
+}

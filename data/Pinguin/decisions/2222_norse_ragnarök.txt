@@ -1,0 +1,54 @@
+country_decisions = {
+    ragnarok = {
+        major = yes
+        color =  { 0 191 255 }
+
+        potential = {
+            religion = norse_pagan_reformed
+            has_country_flag = norse_ragnarok_preparation
+        }
+
+        provinces_to_highlight = {
+        }
+
+        allow = {
+            custom_trigger_tooltip = {
+                tooltip = RAGNAROK_20_YEAR_COOLDOWN
+                OR = {
+                    NOT = { has_country_flag = ragnarok_cooldown }
+                    had_country_flag = {
+                        flag = ragnarok_cooldown
+                        days = 9125 # 25 Jahre
+                    }
+                }
+            }
+        }
+
+        effect = {
+            set_country_flag = ragnarok_cooldown
+
+            custom_tooltip = norse_claim_neighbor_area
+
+            hidden_effect = {
+                every_owned_province = {
+                    every_neighbor_province = {
+                        area = {
+                            limit = {
+                                NOT = { owned_by = ROOT }
+                                NOT = { is_permanent_claim = ROOT }
+                                NOT = { is_claim = ROOT }
+                                NOT = { is_core = ROOT }
+                            }
+                            add_claim = ROOT
+                        }
+                    }
+                }
+            }
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+        ai_importance = 400
+    }
+}

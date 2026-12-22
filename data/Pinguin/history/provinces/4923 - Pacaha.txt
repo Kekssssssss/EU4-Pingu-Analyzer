@@ -1,0 +1,12 @@
+owner = VXQ
+controller = VXQ
+add_core = VXQ
+culture = old_egyptian
+religion = kemetism
+base_tax = 4
+base_production = 2
+base_manpower = 4
+trade_goods = cotton
+capital = "Pacaha"
+is_city = yes
+discovered_by = high_american

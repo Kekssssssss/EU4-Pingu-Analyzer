@@ -1,0 +1,24 @@
+government = monarchy
+add_government_reform = indian_sultanate_reform
+technology_group = indian
+religion = sunni
+primary_culture = panjabi
+capital = 524 #Agra
+religious_school = hanafi_school
+
+1434.6.6 = {
+	monarch = {
+		name = "Babur"
+		dynasty = "Timurid"
+		adm = 5
+		dip = 2
+		mil = 4
+		leader = {	name = "Bábur"	type = general	fire = 5	shock = 5	manuever = 3	siege = 1 }
+	}
+	leader = {	name = "Ustad Ali Quli"	type = general	fire = 2	shock = 2	manuever = 1	siege = 1 death_date = 1531.1.1 }
+	leader = {	name = "Chin Timur Khan" type = general	fire = 2	shock = 3	manuever = 1	siege = 0 death_date = 1531.1.1 }
+	leader = {	name = "Mustafa Rumi"	type = general	fire = 4	shock = 1	manuever = 1	siege = 0  death_date = 1531.1.1 }
+	leader = {	name = "Raja Sanghar Ali Khan" type = general	fire = 1	shock = 2	manuever = 1	siege = 1 death_date = 1531.1.1 }
+
+	add_government_reform = mughal_government
+}
