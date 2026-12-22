@@ -782,7 +782,7 @@ export const BUILTIN_EU4_BASELINE = {
       pap_papal_swiss_guard: { mercenary_discipline: 0.05, land_morale: 0.05 },
       offensive_modifier: { shock_damage: 0.05 },
       defensive_modifier: { defensiveness: 0.15 },
-      march_bonus: { global_manpower_modifier: 0.2, land_forcelimit_modifier: 0.3, defensiveness: 0.2, land_maintenance_modifier: -0.2 },
+      march_bonus: { global_manpower_modifier: 0.25, land_forcelimit_modifier: 0.3, defensiveness: 0.2, land_maintenance_modifier: -0.2 },
       jafari_scholar_modifier: { shock_damage: 0.1 },
       zaidi_scholar_modifier: { shock_damage_received: -0.1 }
     },
@@ -815,6 +815,19 @@ function overlayModLayer(targetDb, layer) {
       continue;
     }
     if (!entries || typeof entries !== 'object' || Array.isArray(entries)) continue;
+    if (cat === 'localisation') {
+      if (!targetDb.categories.localisation || typeof targetDb.categories.localisation !== 'object') {
+        targetDb.categories.localisation = {};
+      }
+      for (const [langKey, langMap] of Object.entries(entries)) {
+        if (!langMap || typeof langMap !== 'object' || Array.isArray(langMap)) continue;
+        targetDb.categories.localisation[langKey] = {
+          ...(targetDb.categories.localisation[langKey] || {}),
+          ...deepClone(langMap)
+        };
+      }
+      continue;
+    }
     if (!targetDb.categories[cat]) targetDb.categories[cat] = {};
     for (const [k, v] of Object.entries(entries)) {
       targetDb.categories[cat][k] = deepClone(v);
@@ -1545,6 +1558,11 @@ export function calculateCountry(country, saveData, activeDb, options = {}) {
     secondaryReligion: country.secondaryReligion || '',
     technologyGroup: country.technologyGroup || 'western',
     unitType: country.unitType || country.technologyGroup || 'western',
+    selectedUnits: {
+      infantry: typeof country.subUnit?.infantry === 'string' ? country.subUnit.infantry : '',
+      cavalry: typeof country.subUnit?.cavalry === 'string' ? country.subUnit.cavalry : '',
+      artillery: typeof country.subUnit?.artillery === 'string' ? country.subUnit.artillery : ''
+    },
     governmentType: country.government?.type || '',
     governmentReforms: country.government?.reforms || [],
     governmentMechanics: country.government?.mechanics || {},

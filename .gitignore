@@ -5,6 +5,10 @@ test-saves/*
 !test-saves/mp_Poland1523_01_02.eu4
 *.zip
 
+# Roh-Ordner von Vanilla/Mod nicht hochladen (fertige JSONs in data/ genügen)
+data/Pinguin/
+data/vanilla/
+
 # System- & Editor-Dateien
 .DS_Store
 Thumbs.db

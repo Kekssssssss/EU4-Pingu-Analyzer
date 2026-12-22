@@ -20,6 +20,7 @@ import {
   initCombatSimulator,
   setCombatLanguage,
   setAvailableCountries,
+  setUnitDatabase,
   stopCombatPlay,
   onCombatViewShown
 } from './combat.js';
@@ -86,6 +87,11 @@ const I18N = {
     subtabMain: 'Main',
     subtabMilitary: 'Military',
     subtabEconomy: 'Economy',
+    subtabUnits: 'Units',
+    colUnitGroup: 'Unit Group',
+    colInfUnit: 'Infantry Unit',
+    colCavUnit: 'Cavalry Unit',
+    colArtUnit: 'Artillery Unit',
     colProvinces: 'Provinces',
     colAvgDev: 'Avg. Dev',
     colTax: 'Tax',
@@ -247,6 +253,11 @@ const I18N = {
     subtabMain: 'Main',
     subtabMilitary: 'Militär',
     subtabEconomy: 'Wirtschaft',
+    subtabUnits: 'Einheiten',
+    colUnitGroup: 'Einheitengruppe',
+    colInfUnit: 'Infanterie-Einheit',
+    colCavUnit: 'Kavallerie-Einheit',
+    colArtUnit: 'Artillerie-Einheit',
     colProvinces: 'Provinzen',
     colAvgDev: 'Ø Entw.',
     colTax: 'Steuern',
@@ -367,6 +378,7 @@ const state = {
   setupCollapsed: false,
   saveData: null,
   vanillaFallback: null,
+  vanillaUnits: null,
   localVanillaDb: null,
   builtInPinguDb: null,
   scannedWorkshopDb: null,
@@ -517,8 +529,24 @@ const OVERVIEW_COLUMNS = {
   manpowerRecovery: { labelKey: 'colMpRecov', getValue: (c) => Number(c.manpowerRecovery || 0), render: (c) => fmtSignedPct(c.manpowerRecovery), cls: (c) => getValueClass(c.manpowerRecovery) },
   armyTradition: { labelKey: 'colArmyTrad', getValue: (c) => Number(c.armyTradition || 0), render: (c) => c.armyTradition.toFixed(1) },
   armyProfessionalism: { labelKey: 'colProf', getValue: (c) => Number(c.armyProfessionalism || 0), render: (c) => `${c.armyProfessionalism.toFixed(1)}%` },
-  avgDrill: { labelKey: 'colAvgDrill', getValue: (c) => Number(c.avgDrill || 0), render: (c) => `${c.avgDrill.toFixed(1)}%` }
+  avgDrill: { labelKey: 'colAvgDrill', getValue: (c) => Number(c.avgDrill || 0), render: (c) => `${c.avgDrill.toFixed(1)}%` },
+  unitType: { labelKey: 'colUnitGroup', getValue: (c) => String(c.unitType || ''), render: (c) => escapeHtml(formatUnitName(c.unitType || c.technologyGroup || '')) },
+  infUnit: { labelKey: 'colInfUnit', getValue: (c) => String(c.selectedUnits?.infantry || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.infantry || '')) },
+  cavUnit: { labelKey: 'colCavUnit', getValue: (c) => String(c.selectedUnits?.cavalry || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.cavalry || '')) },
+  artUnit: { labelKey: 'colArtUnit', getValue: (c) => String(c.selectedUnits?.artillery || ''), render: (c) => escapeHtml(formatUnitName(c.selectedUnits?.artillery || '')) }
 };
+
+function formatUnitName(id) {
+  const s = String(id || '').trim();
+  if (!s) return '—';
+  const info = state.vanillaUnits && state.vanillaUnits[s];
+  if (info) return (state.lang === 'de' ? info.de : info.en) || info.en || s;
+  return s
+    .split('_')
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(' ');
+}
 
 const OVERVIEW_SUBVIEWS = {
   main: [
@@ -536,6 +564,9 @@ const OVERVIEW_SUBVIEWS = {
     'provincesCount', 'development', 'autonomyDevelopment', 'avgDev', 'income', 'taxIncome', 'prodIncome',
     'tradeIncome', 'goldIncome', 'netIncome', 'treasury', 'totalDebt', 'loanCount',
     'inflation', 'avgAutonomy', 'usedGovCap', 'buildingValue', 'innovativeness'
+  ],
+  units: [
+    'unitType', 'infUnit', 'cavUnit', 'artUnit'
   ]
 };
 
@@ -1762,8 +1793,8 @@ function bindEvents() {
       state.overviewSubtab = sub;
       const validKeys = OVERVIEW_SUBVIEWS[sub];
       if (state.sortKey !== 'name' && !validKeys.includes(state.sortKey)) {
-        state.sortKey = sub === 'economy' ? 'income' : 'forcelimit';
-        state.sortDir = 'desc';
+        state.sortKey = sub === 'economy' ? 'income' : (sub === 'units' ? 'name' : 'forcelimit');
+        state.sortDir = sub === 'units' ? 'asc' : 'desc';
       }
       renderOverview();
     });
@@ -1891,15 +1922,17 @@ async function init() {
   if (chkDrill) chkDrill.checked = state.includeDrill;
 
   try {
-    const [vanillaRes, pinguDb] = await Promise.all([
+    const [vanillaRes, pinguRes, unitsRes] = await Promise.all([
       fetch('./data/vanilla_fallback.json'),
-      loadModFromHttpDirectory('./data/Pinguin', {
-        modName: 'Paradoxe Pinguine Mod (data/Pinguin)',
-        workshopId: '3598616100'
-      })
+      fetch('./data/pingu_mod_data.json'),
+      fetch('./data/vanilla_units.json').catch(() => null)
     ]);
     if (vanillaRes.ok) state.vanillaFallback = await vanillaRes.json();
-    state.builtInPinguDb = pinguDb;
+    if (pinguRes.ok) state.builtInPinguDb = await pinguRes.json();
+    if (unitsRes && unitsRes.ok) {
+      state.vanillaUnits = await unitsRes.json();
+      setUnitDatabase(state.vanillaUnits);
+    }
   } catch (err) {
     console.error('Failed to preload Vanilla/Pinguin mod data:', err);
   }

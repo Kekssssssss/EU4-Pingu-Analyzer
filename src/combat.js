@@ -308,35 +308,35 @@ export const RULESETS = {
 };
 
 export const MIL_TECH = {
-  3:  { cw: 20, tac: 0.50, morale: 2.0, flank: 0.00, infF: 0.35, infS: 0.50, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
-  4:  { cw: 20, tac: 0.75, morale: 2.5, flank: 0.00, infF: 0.35, infS: 0.50, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
-  5:  { cw: 22, tac: 0.75, morale: 2.5, flank: 0.00, infF: 0.35, infS: 0.65, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
-  6:  { cw: 22, tac: 1.00, morale: 2.5, flank: 0.00, infF: 0.55, infS: 0.95, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
-  7:  { cw: 24, tac: 1.25, morale: 2.5, flank: 0.00, infF: 0.55, infS: 0.95, cavF: 0.0, cavS: 1.0, artF: 1.0, artS: 0.05 },
-  8:  { cw: 24, tac: 1.25, morale: 2.5, flank: 0.00, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
-  9:  { cw: 25, tac: 1.50, morale: 2.5, flank: 0.00, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
-  10: { cw: 25, tac: 1.50, morale: 2.5, flank: 0.25, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
-  11: { cw: 27, tac: 1.50, morale: 2.5, flank: 0.25, infF: 0.80, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 1.0, artS: 0.05 },
-  12: { cw: 27, tac: 1.75, morale: 2.5, flank: 0.25, infF: 0.80, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 1.0, artS: 0.05 },
-  13: { cw: 27, tac: 1.75, morale: 2.5, flank: 0.25, infF: 0.80, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
-  14: { cw: 29, tac: 1.75, morale: 2.5, flank: 0.25, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
-  15: { cw: 29, tac: 2.00, morale: 3.5, flank: 0.25, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
-  16: { cw: 30, tac: 2.00, morale: 3.5, flank: 0.25, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 2.0, artF: 2.4, artS: 0.25 },
-  17: { cw: 30, tac: 2.00, morale: 3.5, flank: 0.25, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
-  18: { cw: 32, tac: 2.00, morale: 3.5, flank: 0.50, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
-  19: { cw: 32, tac: 2.25, morale: 3.5, flank: 0.50, infF: 1.10, infS: 0.95, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
-  20: { cw: 34, tac: 2.25, morale: 3.5, flank: 0.50, infF: 1.60, infS: 0.95, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
-  21: { cw: 34, tac: 2.50, morale: 3.5, flank: 0.50, infF: 1.60, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
-  22: { cw: 36, tac: 2.50, morale: 3.5, flank: 0.50, infF: 1.60, infS: 1.15, cavF: 1.0, cavS: 3.0, artF: 4.4, artS: 0.35 },
-  23: { cw: 36, tac: 2.75, morale: 3.5, flank: 0.75, infF: 1.60, infS: 1.15, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
-  24: { cw: 38, tac: 3.00, morale: 3.5, flank: 0.75, infF: 1.60, infS: 1.15, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
-  25: { cw: 38, tac: 3.00, morale: 3.5, flank: 0.75, infF: 1.60, infS: 1.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  26: { cw: 40, tac: 3.00, morale: 4.5, flank: 0.75, infF: 1.60, infS: 1.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  27: { cw: 40, tac: 3.00, morale: 4.5, flank: 0.75, infF: 2.10, infS: 1.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  28: { cw: 40, tac: 3.00, morale: 4.5, flank: 0.75, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  29: { cw: 40, tac: 3.00, morale: 4.5, flank: 0.75, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  30: { cw: 40, tac: 3.25, morale: 5.5, flank: 1.00, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
-  31: { cw: 40, tac: 3.25, morale: 5.5, flank: 1.00, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 6.4, artS: 0.45 },
+  3:  { cw: 20, tac: 0.50, morale: 2.5, flank: 0.00, infF: 0.35, infS: 0.50, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
+  4:  { cw: 20, tac: 0.75, morale: 3.0, flank: 0.00, infF: 0.35, infS: 0.50, cavF: 0.0, cavS: 1.0, artF: 0.0, artS: 0.00 },
+  5:  { cw: 22, tac: 0.75, morale: 3.0, flank: 0.00, infF: 0.35, infS: 0.65, cavF: 0.0, cavS: 1.2, artF: 0.0, artS: 0.00 },
+  6:  { cw: 24, tac: 1.00, morale: 3.0, flank: 0.00, infF: 0.55, infS: 0.95, cavF: 0.0, cavS: 1.2, artF: 0.0, artS: 0.00 },
+  7:  { cw: 24, tac: 1.25, morale: 3.0, flank: 0.00, infF: 0.55, infS: 0.95, cavF: 0.0, cavS: 1.2, artF: 1.0, artS: 0.05 },
+  8:  { cw: 24, tac: 1.25, morale: 3.0, flank: 0.00, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
+  9:  { cw: 25, tac: 1.50, morale: 3.0, flank: 0.00, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
+  10: { cw: 25, tac: 1.50, morale: 3.0, flank: 0.25, infF: 0.80, infS: 0.95, cavF: 0.0, cavS: 2.0, artF: 1.0, artS: 0.05 },
+  11: { cw: 27, tac: 1.50, morale: 3.0, flank: 0.25, infF: 0.80, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 1.0, artS: 0.05 },
+  12: { cw: 27, tac: 1.75, morale: 3.0, flank: 0.25, infF: 0.80, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 1.0, artS: 0.05 },
+  13: { cw: 27, tac: 1.75, morale: 3.0, flank: 0.25, infF: 0.80, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
+  14: { cw: 29, tac: 1.75, morale: 3.0, flank: 0.25, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
+  15: { cw: 29, tac: 2.00, morale: 4.0, flank: 0.25, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 1.4, artS: 0.15 },
+  16: { cw: 30, tac: 2.00, morale: 4.0, flank: 0.25, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 2.0, artF: 2.4, artS: 0.25 },
+  17: { cw: 30, tac: 2.00, morale: 4.0, flank: 0.25, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
+  18: { cw: 32, tac: 2.00, morale: 4.0, flank: 0.50, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
+  19: { cw: 32, tac: 2.25, morale: 4.0, flank: 0.50, infF: 1.10, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
+  20: { cw: 34, tac: 2.25, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.15, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
+  21: { cw: 34, tac: 2.50, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.65, cavF: 0.5, cavS: 3.0, artF: 2.4, artS: 0.25 },
+  22: { cw: 36, tac: 2.50, morale: 4.0, flank: 0.50, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 3.0, artF: 4.4, artS: 0.35 },
+  23: { cw: 36, tac: 2.75, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
+  24: { cw: 38, tac: 3.00, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 4.4, artS: 0.35 },
+  25: { cw: 38, tac: 3.00, morale: 4.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  26: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 1.60, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  27: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 1.65, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  28: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  29: { cw: 40, tac: 3.00, morale: 5.0, flank: 0.75, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  30: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.00, infF: 2.10, infS: 2.15, cavF: 1.0, cavS: 4.0, artF: 6.4, artS: 0.45 },
+  31: { cw: 40, tac: 3.25, morale: 6.0, flank: 1.00, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 6.4, artS: 0.45 },
   32: { cw: 40, tac: 3.50, morale: 6.0, flank: 1.00, infF: 3.10, infS: 2.15, cavF: 1.0, cavS: 5.0, artF: 8.4, artS: 0.55 }
 };
 
@@ -502,11 +502,47 @@ export function getAutoPips(tech, group, rulesetKey = 'vanilla') {
   return { inf: baseInf, cav, art, unitName };
 }
 
+let unitDatabase = {};
+
+export function setUnitDatabase(db) {
+  unitDatabase = (db && typeof db === 'object') ? db : {};
+}
+
+function getUnitInfo(id) {
+  if (!id || !unitDatabase) return null;
+  return unitDatabase[id] || null;
+}
+
 export function refreshArmyPips(a, rulesetKey = 'vanilla') {
   if (a.autoPips || !a.pips) {
     const auto = getAutoPips(a.tech, a.group, rulesetKey);
-    a.pips = { inf: auto.inf, cav: auto.cav, art: auto.art };
-    a.unitName = auto.unitName;
+    const pips = { inf: { ...auto.inf }, cav: { ...auto.cav }, art: { ...auto.art } };
+    const sel = a.selectedUnits;
+    const savedNames = [];
+    if (sel) {
+      const lang = combatState.lang === 'de' ? 'de' : 'en';
+      for (const [k, field] of [['inf', 'infantry'], ['cav', 'cavalry'], ['art', 'artillery']]) {
+        const id = sel[field];
+        if (!id) continue;
+        const info = getUnitInfo(id);
+        if (info) {
+          savedNames.push(info[lang] || info.en || formatSavedUnitName(id));
+          // Keep mod's High American nerf overrides in Pinguin ruleset
+          const isHaMod = Boolean(RULESETS[rulesetKey]?.haMod) && k === 'inf' && String(id).startsWith('ha_');
+          if (!isHaMod) {
+            pips[k] = {
+              fOff: info.fOff, fDef: info.fDef,
+              sOff: info.sOff, sDef: info.sDef,
+              mOff: info.mOff, mDef: info.mDef
+            };
+          }
+        } else {
+          savedNames.push(formatSavedUnitName(id));
+        }
+      }
+    }
+    a.pips = pips;
+    a.unitName = savedNames.length > 0 ? savedNames.join(' / ') : auto.unitName;
   }
 }
 
@@ -544,6 +580,16 @@ export function cloneArmy(src, rulesetKey = 'vanilla') {
   a.drill = clamp(a.drill ?? 0, 0, 100);
   refreshArmyPips(a, rulesetKey);
   return a;
+}
+
+function formatSavedUnitName(id) {
+  const s = String(id || '').trim();
+  if (!s) return '';
+  return s
+    .split('_')
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(' ');
 }
 
 export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOverride = null) {
@@ -590,6 +636,13 @@ export function buildPlayerQualityPreset(c, rulesetKey = 'pinguin', isPlayerOver
     autoPips: true
   }, rulesetKey);
 
+  const selUnits = {
+    infantry: typeof c.selectedUnits?.infantry === 'string' ? c.selectedUnits.infantry : '',
+    cavalry: typeof c.selectedUnits?.cavalry === 'string' ? c.selectedUnits.cavalry : '',
+    artillery: typeof c.selectedUnits?.artillery === 'string' ? c.selectedUnits.artillery : ''
+  };
+  army.selectedUnits = selUnits;
+  refreshArmyPips(army, rulesetKey);
   army.id = `player_${c.tag}`;
   army.tag = c.tag;
   army.countryName = String(c.name || c.tag || '');
